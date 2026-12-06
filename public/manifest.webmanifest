@@ -13,13 +13,13 @@
   "theme_color": "#078f98",
   "icons": [
     {
-      "src": "./icons/academy-192.png",
+      "src": "./academy-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/academy-512.png",
+      "src": "./academy-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
