@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Al-Shafie Academy | أكاديمية الشافعي",
+  "short_name": "الشافعي",
+  "description": "دروس ومتابعة للغة الإنجليزية للتوجيهي الفلسطيني",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7fbfb",
+  "theme_color": "#078f98",
+  "icons": [
+    {
+      "src": "./icons/academy.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
