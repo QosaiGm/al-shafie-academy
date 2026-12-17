@@ -1,0 +1,9 @@
+project_id = "prcasfkowelbbtfclexc"
+
+[functions.bunny-playback]
+# The function validates paid requests itself so public preview lessons can be played anonymously.
+verify_jwt = false
+
+[functions.bunny-upload]
+# The function authenticates the caller and checks teacher/admin role before returning a signed upload.
+verify_jwt = true
