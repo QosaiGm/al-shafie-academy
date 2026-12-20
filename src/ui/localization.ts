@@ -1,607 +1,42 @@
-export type Language = 'ar' | 'en'
-
-const translations: Record<string, string> = {
-  'Ø£ÙƒØ§Ø¯ÙŠÙ…ÙŠØ© Ø§Ù„Ø´Ø§ÙØ¹ÙŠ': 'Al-Shafie Academy',
-  'Ø£ÙƒØ§Ø¯ÙŠÙ…ÙŠØ© Ø§Ù„Ø´Ø§ÙØ¹ÙŠ Â· Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ÙŠ Ø§Ù„ÙÙ„Ø³Ø·ÙŠÙ†ÙŠ': 'Al-Shafie Academy Â· Palestinian Tawjihi',
-  'Ù…Ù†Ù‡Ø§Ø¬ Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ÙŠ Ø§Ù„ÙÙ„Ø³Ø·ÙŠÙ†ÙŠ': 'Palestinian Tawjihi curriculum',
-  'Ø§Ù„Ù„ØºØ© Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠØ©': 'English',
-  'Ø§Ù„Ù„ØºØ© Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠØ© â€” Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ÙŠ Ø§Ù„ÙÙ„Ø³Ø·ÙŠÙ†ÙŠ': 'English Â· Palestinian Tawjihi',
-  'Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠ Â· Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ÙŠ Ø§Ù„ÙÙ„Ø³Ø·ÙŠÙ†ÙŠ': 'English Â· Palestinian Tawjihi',
-  'Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠØ©': 'English',
-  'Ù…Ù†Ù‡Ø§Ø¬': 'Curriculum',
-  'Ù…Ø§Ø¯Ø© Â· Ø§Ù„ØµÙ Ø§Ù„Ø«Ø§Ù†ÙŠ Ø¹Ø´Ø±': 'Subject Â· Grade 12',
-  'Ø§Ù„ØµÙ Ø§Ù„Ø«Ø§Ù†ÙŠ Ø¹Ø´Ø± Â· ÙÙ„Ø³Ø·ÙŠÙ†': 'Grade 12 Â· Palestine',
-  'Ø§Ù„Ù„ØºØ©': 'Language',
-  'Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©': 'Home',
-  'Ù…Ø§Ø¯ØªÙŠ Ø§Ù„Ø¯Ø±Ø§Ø³ÙŠØ©': 'My subject',
-  'Ø§Ù„Ù…Ø§Ø¯Ø© ÙˆØ§Ù„Ø¯Ø±ÙˆØ³': 'Subject and lessons',
-  'Ø§Ù„Ù…ÙˆØ§Ø¯ ÙˆØ§Ù„Ø¯Ø±ÙˆØ³': 'Subjects and lessons',
-  'Ø§Ù„Ù…Ø§Ø¯Ø©': 'Subject',
-  'Ø§Ù„Ù…Ø§Ø¯Ø© Ø§Ù„Ù…ØªØ§Ø­Ø©': 'Available subject',
-  'Ù…Ø­ØªÙˆÙ‰ Ø§Ù„Ù…Ø§Ø¯Ø©': 'Course content',
-  'Ø§Ù„Ù…ÙƒØªØ¨Ø©': 'Library',
-  'Ù…ÙƒØªØ¨ØªÙŠ': 'My library',
-  'Ø§Ø®ØªØ¨Ø§Ø±Ø§ØªÙŠ': 'My exams',
-  'Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª': 'Exams',
-  'Ø§Ø®ØªØ¨Ø§Ø±': 'Exam',
-  'Ø§Ù„Ø·Ù„Ø§Ø¨': 'Students',
-  'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø·Ù„Ø§Ø¨': 'Student management',
-  'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø·Ù„Ø§Ø¨ ÙˆØ§Ù„Ù…Ø³Ø§Ø¹Ø¯ÙŠÙ†': 'Students and admin helpers',
-  'Ù„ÙˆØ­Ø© Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©': 'Admin dashboard',
-  'Ù…Ø³Ø§Ø¹Ø¯ Ø¥Ø¯Ø§Ø±ÙŠ': 'Admin helper',
-  'Ù…Ø³Ø§Ø¹Ø¯': 'helpers',
-  'Ù…Ù„ÙØ§Øª Ø§Ù„Ø·Ù„Ø§Ø¨ØŒ Ø¬Ù„Ø³Ø§Øª Ø§Ù„Ø¯Ø®ÙˆÙ„ØŒ Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØ§Øª ÙˆØµÙ„Ø§Ø­ÙŠØ§Øª Ø§Ù„Ù…Ø³Ø§Ø¹Ø¯ÙŠÙ†.': 'Student profiles, sign-in sessions, subscriptions, and helper permissions.',
-  'ØªØ­Ø¯ÙŠØ¯ ÙƒÙ„ Ø§Ù„Ø·Ù„Ø§Ø¨ ÙÙŠ Ø§Ù„Ù†ØªØ§Ø¦Ø¬': 'Select all students in results',
-  'Ù‚ÙÙ„ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„': 'Sign-in lock',
-  'Ù„Ù… ÙŠÙØ³Ø¬Ù‘Ù„ Ø¬Ù‡Ø§Ø² Ø¨Ø¹Ø¯.': 'No device has been registered yet.',
-  'Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ø³Ù…Ø§Ø­ Ø¨ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„': 'Allow sign-in again',
-  'Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ù‚ÙÙ„ Ø¯Ø®ÙˆÙ„': 'No sign-in lock',
-  'ØªØ±Ù‚ÙŠØ© Ø¥Ù„Ù‰ Ù…Ø³Ø§Ø¹Ø¯ Ø¥Ø¯Ø§Ø±ÙŠ': 'Promote to admin helper',
-  'Ø¥Ø²Ø§Ù„Ø© ØµÙ„Ø§Ø­ÙŠØ© Ø§Ù„Ù…Ø³Ø§Ø¹Ø¯': 'Remove helper access',
-  'ØªØ¹Ø°Ù‘Ø± ØªØºÙŠÙŠØ± Ø§Ù„ØµÙ„Ø§Ø­ÙŠØ©': 'Could not change account role',
-  'ØªÙ…Øª ØªØ±Ù‚ÙŠØ© Ø§Ù„Ø­Ø³Ø§Ø¨ Ø¥Ù„Ù‰ Ù…Ø³Ø§Ø¹Ø¯ Ø¥Ø¯Ø§Ø±ÙŠ.': 'The account is now an admin helper.',
-  'ØªÙ…Øª Ø¥Ø²Ø§Ù„Ø© ØµÙ„Ø§Ø­ÙŠØ© Ø§Ù„Ù…Ø³Ø§Ø¹Ø¯ Ø§Ù„Ø¥Ø¯Ø§Ø±ÙŠ.': 'Admin helper access was removed.',
-  'ØªÙ…Øª Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ø³Ù…Ø§Ø­ Ø¨ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„. Ø³ÙŠÙØ³Ø¬Ù‘Ù„ Ø§Ù„Ø¬Ù‡Ø§Ø² Ø¹Ù†Ø¯ Ø¯Ø®ÙˆÙ„Ù‡ Ø§Ù„ØªØ§Ù„ÙŠ.': 'Sign-in is allowed again. The next sign-in will register its device.',
-  'Ù‡Ø°Ø§ Ø§Ù„Ø­Ø³Ø§Ø¨ Ù…Ø±ØªØ¨Ø· Ø¨Ù…ØªØµÙØ­ Ø¢Ø®Ø±. ØªÙˆØ§ØµÙ„ Ù…Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø° Ù„Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ø³Ù…Ø§Ø­ Ø¨ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„.': 'This account is linked to another browser. Ask the teacher to allow sign-in again.',
-  'Ù‡Ø°Ø§ Ø§Ù„Ø­Ø³Ø§Ø¨ Ø§Ø³ØªØ®Ø¯Ù… ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø§Ù„Ù…Ø³Ù…ÙˆØ­. ØªÙˆØ§ØµÙ„ Ù…Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø° Ù„Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ø³Ù…Ø§Ø­ Ø¨ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„.': 'This account has used its allowed sign-in. Ask the teacher to allow sign-in again.',
-  'Ø§Ù„ÙÙŠØ¯ÙŠÙˆÙ‡Ø§Øª ÙˆØ§Ù„Ø¯Ø±ÙˆØ³': 'Videos and lessons',
-  'Ø§Ù„ÙƒØªØ¨ ÙˆØ§Ù„Ù…Ù„ÙØ§Øª': 'Books and files',
-  'Ø±Ø³Ø§Ø¦Ù„ Ø§Ù„Ø¯Ø¹Ù…': 'Support messages',
-  'Ø§Ù„Ø¯Ø¹Ù… Ø§Ù„ÙÙ†ÙŠ': 'Support',
-  'Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª': 'Settings',
-  'Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ø­Ø³Ø§Ø¨': 'Account settings',
-  'Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª ÙˆØ§Ù„Ø£Ø³Ø¹Ø§Ø±': 'Settings and pricing',
-  'Ù„ÙˆØ­Ø© Ø§Ù„Ø£ÙƒØ§Ø¯ÙŠÙ…ÙŠØ©': 'Academy dashboard',
-  'Ù„ÙˆØ­Ø© Ø§Ù„Ø£Ø³ØªØ§Ø°': 'Teacher dashboard',
-  'Ù„ÙˆØ­Ø© Ø§Ù„Ø·Ø§Ù„Ø¨': 'Student dashboard',
-  'Ù…Ø³Ø§Ø­Ø© Ø§Ù„Ø£Ø³ØªØ§Ø°': 'Teacher workspace',
-  'Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„ØªÙˆØ§ØµÙ„': 'Contact details',
-  'Ù…Ù„Ù Ø§Ù„Ø·Ø§Ù„Ø¨': 'Student profile',
-  'Ø­Ø³Ø§Ø¨ÙŠ Ø§Ù„Ø´Ø®ØµÙŠ': 'My account',
-  'Ø­Ø§Ù„Ø© Ø§Ù„Ø­Ø³Ø§Ø¨': 'Account status',
-  'Ù…Ø¸Ù‡Ø± Ø§Ù„Ù…Ù†ØµØ©': 'Appearance',
-  'Ù„ØºØ© Ø§Ù„Ù…Ù†ØµØ©': 'Platform language',
-  'Ø§Ø®ØªØ± Ù„ØºØ© Ø§Ù„Ù…Ù†ØµØ©': 'Choose your platform language.',
-  'Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ø¯Ø§ÙƒÙ† Ù…ÙØ¹Ù‘Ù„. ÙŠÙØ­ÙØ¸ Ø§Ø®ØªÙŠØ§Ø±Ùƒ Ø¹Ù„Ù‰ Ù‡Ø°Ø§ Ø§Ù„Ø¬Ù‡Ø§Ø².': 'Dark mode is on. Your choice is saved on this device.',
-  'Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„ÙØ§ØªØ­ Ù…ÙØ¹Ù‘Ù„. ÙŠÙ…ÙƒÙ†Ùƒ ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø¯Ø§ÙƒÙ† Ù…Ù† Ø§Ù„Ø²Ø±.': 'Light mode is on. You can switch to dark mode here.',
-  'ØªÙØ¹ÙŠÙ„ Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ø¯Ø§ÙƒÙ†': 'Turn on dark mode',
-  'ØªØ¹Ø·ÙŠÙ„ Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ø¯Ø§ÙƒÙ†': 'Turn off dark mode',
-  'ØªØ¨Ø¯ÙŠÙ„ Ø§Ù„Ù„ØºØ©': 'Change language',
-  'Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©': 'Arabic',
-  'English': 'English',
-  'EN': 'EN',
-  'ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„': 'Log in',
-  'ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø®Ø±ÙˆØ¬': 'Log out',
-  'Ø¥Ù†Ø´Ø§Ø¡ Ø­Ø³Ø§Ø¨': 'Create account',
-  'Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„Ø­Ø³Ø§Ø¨': 'Create account',
-  'Ø¥Ù†Ø´Ø§Ø¡ Ø­Ø³Ø§Ø¨ Ø·Ø§Ù„Ø¨': 'Create a student account',
-  'Ø£ÙƒÙ…Ù„ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø·Ø§Ù„Ø¨': 'Complete your student profile',
-  'Ø£Ù‡Ù„Ù‹Ø§ Ø¨Ø¹ÙˆØ¯ØªÙƒ': 'Welcome back',
-  'Ø£Ù‡Ù„Ù‹Ø§ Ø¨Ø¹ÙˆØ¯ØªÙƒØŒ': 'Welcome back,',
-  'Ø·Ø§Ù„Ø¨ Ø¬Ø¯ÙŠØ¯ØŸ': 'New student?',
-  'Ù„Ø¯ÙŠÙƒ Ø­Ø³Ø§Ø¨ØŸ': 'Already have an account?',
-  'Ù†Ø³ÙŠØª ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±ØŸ': 'Forgot password?',
-  'ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±': 'Password',
-  'Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ': 'Email address',
-  'Ø§Ù„Ø§Ø³Ù… ÙƒÙ…Ø§ ÙŠØ¸Ù‡Ø± ÙÙŠ Ø§Ù„Ù…Ø¯Ø±Ø³Ø©': 'Name as it appears at school',
-  'Ø±Ù‚Ù… ÙˆØ§ØªØ³Ø§Ø¨': 'WhatsApp number',
-  'Ø±Ù‚Ù… Ø§Ù„Ø¬ÙˆØ§Ù„': 'Mobile number',
-  'Ø±Ù‚Ù… Ø§Ù„Ù‡Ø§ØªÙ': 'Phone number',
-  'Ø±Ù‚Ù… Ù‡Ø§ØªÙ Ø¥Ø¶Ø§ÙÙŠ': 'Additional phone number',
-  'Ø§Ù„Ù…Ø¯Ø±Ø³Ø©': 'School',
-  'Ø§Ù„Ù…Ø­Ø§ÙØ¸Ø©': 'Governorate',
-  'Ø§Ù„ÙØ±Ø¹': 'Academic stream',
-  'Ø¹Ù„Ù…ÙŠ Ø£Ùˆ Ø£Ø¯Ø¨ÙŠ Ø£Ùˆ ØºÙŠØ±Ù‡': 'Scientific, literary, or other',
-  'Ø§Ø®ØªÙŠØ§Ø±ÙŠ': 'Optional',
-  'Ø£Ø¶Ù Ø¨ÙŠØ§Ù†Ø§ØªÙƒ ÙˆØ±Ù‚Ù… ÙˆØ§ØªØ³Ø§Ø¨ Ù„Ù„ØªÙˆØ§ØµÙ„ Ù…Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø°.': 'Add your details and WhatsApp number so the teacher can contact you.',
-  'Ø£Ø¶Ù Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„ØªÙˆØ§ØµÙ„ ÙˆØ§Ù„Ø¯Ø±Ø§Ø³Ø© Ø­ØªÙ‰ ÙŠØªÙ…ÙƒÙ† Ø§Ù„Ø£Ø³ØªØ§Ø° Ù…Ù† Ù…ØªØ§Ø¨Ø¹Ø© ØªØ³Ø¬ÙŠÙ„Ùƒ.': 'Add your contact and school details so the teacher can review your registration.',
-  'Ø£Ø¯Ø®Ù„ Ø¨ÙŠØ§Ù†Ø§ØªÙƒ Ø¨Ø¯Ù‚Ø© Ù„ÙŠØªÙ…ÙƒÙ† Ø§Ù„Ø£Ø³ØªØ§Ø° Ù…Ù† Ø§Ù„ØªÙˆØ§ØµÙ„ Ù…Ø¹Ùƒ ÙˆÙ…Ø±Ø§Ø¬Ø¹Ø© Ø§Ø´ØªØ±Ø§ÙƒÙƒ.': 'Enter your details so the teacher can contact you and review your subscription.',
-  'Ø³Ø¬Ù‘Ù„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¨Ø­Ø³Ø§Ø¨Ùƒ Ù„Ù…ØªØ§Ø¨Ø¹Ø© Ø¯Ø±ÙˆØ³Ùƒ.': 'Log in to continue to your lessons.',
-  '8 Ø£Ø­Ø±Ù Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„': 'At least 8 characters',
-  'Ø§Ù„Ù…ØªØ§Ø¨Ø¹Ø© Ø¨Ø§Ø³ØªØ®Ø¯Ø§Ù… Google': 'Continue with Google',
-  'Ø£Ùˆ': 'or',
-  'Ø¥ØºÙ„Ø§Ù‚': 'Close',
-  'Ø§Ù„Ù‚Ø§Ø¦Ù…Ø©': 'Menu',
-  'Ø§Ø¨Ø­Ø« ÙÙŠ Ø§Ù„Ù…Ù†ØµØ©': 'Search the platform',
-  'Ø¹Ù† Ø§Ù„Ø£ÙƒØ§Ø¯ÙŠÙ…ÙŠØ©': 'About the academy',
-  'ØªØ¹Ø±Ù‘Ù Ø¹Ù„Ù‰ Ø§Ù„Ù…Ø§Ø¯Ø©': 'Explore the subject',
-  'Ø§Ø³ØªÙƒØ´Ù Ø§Ù„Ù…Ø§Ø¯Ø©': 'Explore the subject',
-  'Ø¹Ø±Ø¶ Ø§Ù„Ù…Ø§Ø¯Ø©': 'View subject',
-  'Ø¹Ø±Ø¶ Ø¨Ø§Ù‚Ø§Øª Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ': 'View subscription plans',
-  'Ø§Ø¨Ø¯Ø£ Ø§Ù„ØªØ³Ø¬ÙŠÙ„': 'Get started',
-  'Ø³Ø¬Ù‘Ù„ Ø­Ø³Ø§Ø¨Ùƒ': 'Create your account',
-  'ÙˆØªÙˆØ§ØµÙ„ Ù…Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø°.': 'and contact your teacher.',
-  'Ø§Ø¨Ø¯Ø£ Ø±Ø­Ù„ØªÙƒ Ø§Ù„ÙŠÙˆÙ…': 'Start your journey today',
-  'Ø®Ø·ÙˆØªÙƒ Ù†Ø­Ùˆ': 'Your next step toward',
-  'Ø¹Ù„Ø§Ù…Ø© ØªÙØ±Ø­Ùƒ.': 'a score to be proud of.',
-  'ØªØ¹Ù„Ù… Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠ Ù„Ù„ØªÙˆØ¬ÙŠÙ‡ÙŠ Ù…Ø¹ Ø£Ø³ØªØ§Ø°ÙƒØŒ Ø¨Ø®Ø·Ø© ÙˆØ§Ø¶Ø­Ø© ÙˆØ¯Ø±ÙˆØ³ Ù…Ø±ØªØ¨Ø© ÙˆÙ…ØªØ§Ø¨Ø¹Ø© ØªØ³Ø§Ø¹Ø¯Ùƒ ØªÙˆØµÙ„ Ù„Ù‡Ø¯ÙÙƒ.': 'Study English for Tawjihi with your teacher through a clear plan, organized lessons, and guidance to help you reach your goal.',
-  'Ø±Ø­Ù„ØªÙƒ Ø§Ù„Ø¯Ø±Ø§Ø³ÙŠØ© Ø¨Ø®Ø·ÙˆØ§Øª ÙˆØ§Ø¶Ø­Ø©': 'A clear path through your studies',
-  'Ø³Ø¬Ù‘Ù„ØŒ ÙØ¹Ù‘Ù„ØŒ ÙˆØ§Ø¨Ø¯Ø£ Ø§Ù„ØªØ¹Ù„Ù‘Ù….': 'Sign up, activate your account, and start learning.',
-  'Ø­Ø³Ø§Ø¨Ùƒ ÙˆØ¯Ø±ÙˆØ³Ùƒ ÙˆØªÙ‚Ø¯Ù‘Ù…Ùƒ Ø§Ù„Ø¯Ø±Ø§Ø³ÙŠ ÙÙŠ Ù…ÙƒØ§Ù† ÙˆØ§Ø­Ø¯ØŒ Ø­Ø³Ø¨ Ø§Ù„Ø¨Ø§Ù‚Ø© Ø§Ù„ØªÙŠ Ø§Ø®ØªØ±ØªÙ‡Ø§.': 'Your account, lessons, and progress in one place, based on the plan you choose.',
-  'Ø£Ù†Ø´Ø¦ Ø­Ø³Ø§Ø¨Ùƒ': 'Create your account',
-  'Ø§Ø®ØªØ± Ø§Ù„Ø¨Ø§Ù‚Ø© ÙˆØ§Ø¯ÙØ¹': 'Choose a plan and pay',
-  'ØªØ§Ø¨Ø¹ Ø­ØµØµÙƒ': 'Attend your lessons',
-  'Ø§Ø¯ÙØ¹ Ø¹Ø¨Ø± Ù…Ø­ÙØ¸Ø© Ø¬ÙˆØ§Ù„ Ø¨Ø§ÙŠ ÙˆØ£Ø±ÙÙ‚ ØµÙˆØ±Ø© Ø§Ù„ÙˆØµÙ„.': 'Pay with Jawwal Pay and upload a receipt.',
-  'Ø¨Ø¹Ø¯ Ø§Ø¹ØªÙ…Ø§Ø¯ Ø§Ù„ÙˆØµÙ„ ÙŠÙØªØ­ Ù„Ùƒ Ø§Ù„Ø£Ø³ØªØ§Ø° Ø¯Ø±ÙˆØ³ Ø§Ù„ÙØµÙ„.': 'Once your receipt is approved, your teacher will unlock the lessons.',
-  'Ø­ØµØµ Ù…Ø±ØªØ¨Ø© Â· Ù…ØªØ§Ø¨Ø¹Ø© Ù…Ù† Ø§Ù„Ø£Ø³ØªØ§Ø°': 'Organized lessons Â· teacher support',
-  'Ø¯Ø±ÙˆØ³ ÙÙŠØ¯ÙŠÙˆ Ù…Ø±ØªØ¨Ø©': 'Organized video lessons',
-  'Ø¯Ø¹Ù… Ù…Ø¨Ø§Ø´Ø± Ù…Ù† Ø§Ù„Ø£Ø³ØªØ§Ø°': 'Direct teacher support',
-  'Ø¨Ø§Ù‚Ø§Øª Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ': 'Subscription plans',
-  'Ø§Ø´ØªØ±Ø§Ùƒ Ø´Ù‡Ø±ÙŠ Ø£Ùˆ Ø§Ù„ÙØµÙ„ Ø§Ù„Ø£ÙˆÙ„ Ø£Ùˆ Ø§Ù„ÙØµÙ„ Ø§Ù„Ø«Ø§Ù†ÙŠ Ø£Ùˆ Ø§Ù„ÙØµÙ„ÙŠÙ†': 'Monthly, first semester, second semester, or both semesters',
-  'Ø§Ø®ØªØ± Ø§Ù„Ø¨Ø§Ù‚Ø© Ø§Ù„Ù…Ù†Ø§Ø³Ø¨Ø© ÙˆØ£Ø±Ø³Ù„ ÙˆØµÙ„ Ø§Ù„Ø¯ÙØ¹': 'Choose a plan and upload your payment receipt',
-  'Ø§Ø®ØªØ± Ø§Ù„Ø¨Ø§Ù‚Ø© Ø§Ù„Ù…Ù†Ø§Ø³Ø¨Ø©': 'Choose a plan',
-  'Ø§Ø®ØªØ± Ø§Ù„ÙØµÙ„ Ø§Ù„Ø¯Ø±Ø§Ø³ÙŠ ÙˆØ£Ø±Ø³Ù„ ÙˆØµÙ„ Ø§Ù„Ø¯ÙØ¹ Ø¹Ø¨Ø± Ø¬ÙˆØ§Ù„ Ø¨Ø§ÙŠ.': 'Choose a semester plan and upload your Jawwal Pay receipt.',
-  'Ø§Ù„ÙØµÙ„ Ø§Ù„Ø¯Ø±Ø§Ø³ÙŠ': 'Semester',
-  'Ø§Ù„ÙØµÙ„ Ø§Ù„Ø£ÙˆÙ„': 'First semester',
-  'Ø§Ù„ÙØµÙ„ Ø§Ù„Ø«Ø§Ù†ÙŠ': 'Second semester',
-  'Ø§Ù„ÙØµÙ„Ø§Ù†': 'Both semesters',
-  'Ø§Ù„ÙØµÙ„Ø§Ù† Ù…Ø¹Ù‹Ø§': 'Both semesters',
-  'Ø§Ù„ÙØµÙ„ÙŠÙ† Ø§Ù„Ø¯Ø±Ø§Ø³ÙŠÙŠÙ† ÙƒØ§Ù…Ù„ÙŠÙ†': 'Both full semesters',
-  'Ø§Ø´ØªØ±Ø§Ùƒ Ø´Ù‡Ø±ÙŠ': 'Monthly subscription',
-  'Ø§Ù„Ø·Ù„Ø¨:': 'Request:',
-  'Ø§Ù„Ø¨Ø§Ù‚Ø©:': 'Plan:',
-  'Ø§Ù„Ø³Ø¹Ø± ÙŠØ­Ø¯Ø¯Ù‡ Ø§Ù„Ø£Ø³ØªØ§Ø°': 'Price set by the teacher',
-  'Ø³Ø¹Ø± Ø§Ù„ÙØµÙ„ Ø§Ù„Ø£ÙˆÙ„': 'First semester price',
-  'Ø³Ø¹Ø± Ø§Ù„ÙØµÙ„ Ø§Ù„Ø«Ø§Ù†ÙŠ': 'Second semester price',
-  'Ø³Ø¹Ø± Ø§Ù„ÙØµÙ„ÙŠÙ† Ù…Ø¹Ù‹Ø§': 'Both semesters price',
-  'Ø³Ø¹Ø± Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø§Ù„Ø´Ù‡Ø±ÙŠ': 'Monthly subscription price',
-  'Ø£Ø³Ø¹Ø§Ø± Ø§Ù„Ø¨Ø§Ù‚Ø§Øª': 'Plan prices',
-  'Ø§Ù„Ø¹Ù…Ù„Ø©': 'Currency',
-  'Ø§Ø®ØªØ± Ø·Ø±ÙŠÙ‚Ø© Ø§Ù„Ø¯ÙØ¹': 'Choose a payment method',
-  'Ø¬ÙˆØ§Ù„ Ø¨Ø§ÙŠ': 'Jawwal Pay',
-  'Ù…Ø­ÙØ¸Ø© Ø¬ÙˆØ§Ù„ Ø¨Ø§ÙŠ': 'Jawwal Pay wallet',
-  'ØªØ­ÙˆÙŠÙ„ Ø¨Ù†ÙƒÙŠ': 'Bank transfer',
-  'ØªØ­ÙˆÙŠÙ„ Ø¨Ù†ÙƒÙŠ Â· Ø¨Ù†Ùƒ ÙÙ„Ø³Ø·ÙŠÙ†': 'Bank transfer Â· Bank of Palestine',
-  'Ø¨Ù†Ùƒ ÙÙ„Ø³Ø·ÙŠÙ†': 'Bank of Palestine',
-  'Ø§Ø³Ù… Ø§Ù„Ø¨Ù†Ùƒ': 'Bank name',
-  'Ø§Ø³Ù… Ø§Ù„Ø­Ø³Ø§Ø¨': 'Account name',
-  'Ø§Ø³Ù… ØµØ§Ø­Ø¨ Ø§Ù„Ø­Ø³Ø§Ø¨': 'Account holder',
-  'Ø§Ø³Ù… Ø§Ù„Ù…Ø­ÙØ¸Ø©': 'Wallet name',
-  'Ø§Ø³Ù… ØµØ§Ø­Ø¨ Ø§Ù„Ù…Ø­ÙØ¸Ø©': 'Wallet holder',
-  'Ø§Ø³Ù… Ø§Ù„Ù…Ø³ØªÙÙŠØ¯': 'Recipient name',
-  'Ø±Ù‚Ù… Ø§Ù„Ø­Ø³Ø§Ø¨': 'Account number',
-  'Ø±Ù‚Ù… Ø§Ù„Ù…Ø­ÙØ¸Ø©': 'Wallet number',
-  'ØªØ¹Ù„ÙŠÙ…Ø§Øª Ø§Ù„ØªØ­ÙˆÙŠÙ„': 'Transfer instructions',
-  'Ù…Ø­ÙØ¸Ø© PalPay': 'PalPay wallet',
-  'ØªÙØ§ØµÙŠÙ„ Ø§Ù„Ø¯ÙØ¹ Â·': 'Payment details Â·',
-  'ØªÙØ§ØµÙŠÙ„ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ': 'Subscription details',
-  'ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ': 'Confirm subscription',
-  'Ø§Ø±ÙÙ‚ ØµÙˆØ±Ø© JPG Ø£Ùˆ PNG Ø£Ùˆ Ù…Ù„Ù PDF Ø¨Ø­Ø¬Ù… Ø£Ù‚Ù„ Ù…Ù† 5 MB.': 'Upload a JPG, PNG, or PDF receipt under 5 MB.',
-  'Ø§Ø¶ØºØ· Ù„Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ù…Ù„Ù Â· JPG Ø£Ùˆ PNG Ø£Ùˆ PDF Ø­ØªÙ‰ 5 MB': 'Choose a file Â· JPG, PNG, or PDF up to 5 MB',
-  'Ù£. Ø£Ø±ÙÙ‚ ØµÙˆØ±Ø© Ø£Ùˆ Ù…Ù„Ù Ø§Ù„ÙˆØµÙ„': '3. Attach your payment receipt',
-  'Ø±ÙØ¹ Ø§Ù„Ù…Ù„Ù Ø¥Ù„Ù‰ Ù…Ø³Ø§Ø­Ø© Ø§Ù„Ø¥ÙŠØµØ§Ù„Ø§Øª': 'Upload the file to receipts storage',
-  'Ø­ÙØ¸ Ø³Ø¬Ù„ ÙˆØµÙ„ Ø§Ù„Ø¯ÙØ¹': 'Save payment receipt',
-  'Ø­ÙØ¸ Ø·Ù„Ø¨ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ù…Ø§Ø¯Ø©': 'Save course enrollment request',
-  'Ø¥Ø±Ø³Ø§Ù„ Ø·Ù„Ø¨ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ': 'Submit subscription request',
-  'Ø¥Ø±Ø³Ø§Ù„': 'Send',
-  'Ø³ØªÙØ¶Ø§Ù Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¯ÙØ¹ Ù„Ø§Ø­Ù‚Ù‹Ø§': 'Payment details will be added later',
-  'Ø³ØªØµÙ„ Ù‡Ø°Ù‡ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ù„Ù„Ø£Ø³ØªØ§Ø° Ù…Ø¹ Ø·Ù„Ø¨Ùƒ': 'This information will be sent to the teacher with your request.',
-  'ÙŠÙ…ÙƒÙ†Ùƒ Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„ØªØ­ÙˆÙŠÙ„ Ø§Ù„Ø¨Ù†ÙƒÙŠ Ø£Ùˆ Ø¥Ø­Ø¯Ù‰ Ø§Ù„Ù…Ø­Ø§ÙØ¸': 'Choose a bank transfer or one of the wallets.',
-  'ØªÙÙØ¹Ù‘Ù„ Ø§Ù„Ø­ØµØµ Ø¨Ø¹Ø¯ Ù…Ø±Ø§Ø¬Ø¹Ø© ÙˆØµÙ„ Ø§Ù„Ø¯ÙØ¹ Ù…Ù† Ø§Ù„Ø£Ø³ØªØ§Ø°.': 'Lessons are unlocked after the teacher reviews your receipt.',
-  'ÙˆØµÙ„ Ø§Ù„Ø¯ÙØ¹': 'Payment receipt',
-  'ÙˆØµÙ„ Ø§Ù„Ø¯ÙØ¹ Ù‚ÙŠØ¯ Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©': 'Receipt under review',
-  'ÙˆØµÙ„ Ø§Ù„Ø¯ÙØ¹ ÙˆØµÙ„ Ù„Ù„Ø£Ø³ØªØ§Ø°ØŒ ÙˆØ¨Ø§Ù†ØªØ¸Ø§Ø± Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©. ØªØ§Ø¨Ø¹ Ø­Ø§Ù„Ø© Ø§Ù„Ø·Ù„Ø¨ Ù…Ù† Ù„ÙˆØ­Ø© Ø§Ù„Ø·Ø§Ù„Ø¨.': 'Your receipt has been sent to the teacher and is awaiting review. Check its status on your dashboard.',
-  'Ø¨Ø§Ù†ØªØ¸Ø§Ø± Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©': 'Awaiting review',
-  'Ø¨Ø§Ù†ØªØ¸Ø§Ø± Ø§Ù„Ø¯ÙØ¹': 'Awaiting payment',
-  'Ù…ÙØ¹Ù‘Ù„': 'Active',
-  'Ù…ÙˆÙ‚ÙˆÙ': 'Suspended',
-  'Ù…Ø±ÙÙˆØ¶': 'Rejected',
-  'Ù…Ø¯Ø±Ø³ Ø§Ù„Ù…Ø§Ø¯Ø©': 'Course teacher',
-  'Ù…Ø¯Ø±Ø³ Ù…Ø¹ØªÙ…Ø¯': 'Verified teacher',
-  'Ø´Ø±Ø­ ÙˆÙ…ØªØ§Ø¨Ø¹Ø© Ù„Ù…Ø§Ø¯Ø© Ø§Ù„Ù„ØºØ© Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠØ© Â· Ø§Ù„Ù…Ù†Ù‡Ø§Ø¬ Ø§Ù„ÙÙ„Ø³Ø·ÙŠÙ†ÙŠ': 'English lessons and support Â· Palestinian curriculum',
-  'Ø¯Ø±ÙˆØ³ Ø§Ù„Ù„ØºØ© Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠØ©': 'English lessons',
-  'Ø¯Ø±ÙˆØ³': 'lessons',
-  'Ø¯Ø±Ø³': 'lesson',
-  'Ø¯Ù‚ÙŠÙ‚Ø©': 'min',
-  'Ø¯Ø±ÙˆØ³ ÙÙŠ Ø§Ù„Ù…Ø§Ø¯Ø©': 'lessons in the course',
-  'Ù…Ø´Ø§Ù‡Ø¯Ø© Ø¢Ù…Ù†Ø©': 'Secure viewing',
-  'ÙˆØ­Ø¯Ø© Ø§Ù„Ø£ÙˆÙ„Ù‰ Â· Ø§Ù„Ø¯Ø±Ø³ Ø§Ù„Ø£ÙˆÙ„': 'Unit 1 Â· Lesson 1',
-  'Ø§Ù„ÙˆØ­Ø¯Ø© Ø§Ù„Ø£ÙˆÙ„Ù‰ Â· Ø§Ù„Ø¯Ø±Ø³ Ø§Ù„Ø£ÙˆÙ„': 'Unit 1 Â· Lesson 1',
-  'Ù‚ÙˆØ§Ø¹Ø¯ Ø§Ù„Ù„ØºØ© Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠØ©': 'English grammar',
-  'Ø¯Ø±Ø³ Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ÙŠ': 'Tawjihi lesson',
-  'Ø­ØµØ© Ø§Ù„Ù„ØºØ© Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠØ©': 'English lesson',
-  'Ø¯Ø±Ø³ Ø¶Ù…Ù† Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ': 'Included with your subscription',
-  'ÙÙŠØ¯ÙŠÙˆ ØªØ¬Ø±ÙŠØ¨ÙŠ Ù…Ø¬Ø§Ù†ÙŠ': 'Free sample video',
-  'Ù‡Ø°Ø§ ÙÙŠØ¯ÙŠÙˆ ØªØ¬Ø±ÙŠØ¨ÙŠ Ù…Ø¬Ø§Ù†ÙŠ Ù…Ù† Ø£ÙƒØ§Ø¯ÙŠÙ…ÙŠØ© Ø§Ù„Ø´Ø§ÙØ¹ÙŠ.': 'This is a free sample from Al-Shafie Academy.',
-  'Ù‡Ø°Ø§ Ø§Ù„Ø¯Ø±Ø³ Ù…Ø®ØµØµ Ù„Ø­Ø³Ø§Ø¨Ùƒ ÙˆÙŠØ¸Ù‡Ø± Ø§Ø³Ù… Ø§Ù„Ø­Ø³Ø§Ø¨ ÙˆÙˆÙ‚Øª Ø§Ù„Ù…Ø´Ø§Ù‡Ø¯Ø© Ù„Ù„Ù…Ø³Ø§Ø¹Ø¯Ø© ÙÙŠ Ø­Ù…Ø§ÙŠØ© Ø§Ù„Ù…Ø­ØªÙˆÙ‰.': 'This lesson is for your account. Your account name and viewing time are shown to help protect the content.',
-  'Ø§Ù„ÙÙŠØ¯ÙŠÙˆ ØºÙŠØ± Ù…ØªØ§Ø­': 'Video unavailable',
-  'Ø¬Ø§Ø±Ù Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† ØµÙ„Ø§Ø­ÙŠØ© Ø§Ù„Ø­ØµØ©â€¦': 'Checking lesson accessâ€¦',
-  'Ø¬Ø§Ø±Ù Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† ØµÙ„Ø§Ø­ÙŠØ© Ø§Ù„Ø£Ø³ØªØ§Ø°â€¦': 'Checking teacher accessâ€¦',
-  'Ù‡Ø°Ù‡ Ø§Ù„ØµÙØ­Ø© Ù„Ù„Ø£Ø³ØªØ§Ø° ÙÙ‚Ø·': 'This page is for teachers only',
-  'ÙƒÙ„ Ø£Ø¯Ø§Ø© ÙÙŠ Ù‚Ø³Ù… Ù…Ø³ØªÙ‚Ù„. Ø§Ø®ØªØ± Ø§Ù„Ù‚Ø³Ù… Ø§Ù„Ù…Ø·Ù„ÙˆØ¨ Ø¨Ø¯Ù„ Ø§Ù„ØªÙ†Ù‚Ù„ Ø¨ÙŠÙ† ØµÙØ­Ø© Ø·ÙˆÙŠÙ„Ø©.': 'Each tool has its own section. Choose a section instead of scrolling through a long page.',
-  'Ø£Ù‚Ø³Ø§Ù… Ù„ÙˆØ­Ø© Ø§Ù„Ø£Ø³ØªØ§Ø°': 'Teacher dashboard sections',
-  'ÙˆØµÙ„Ø§Øª Ø§Ù„Ø¯ÙØ¹': 'Payment receipts',
-  'Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¯ÙØ¹ ÙˆØ§Ù„Ø£Ø³Ø¹Ø§Ø±': 'Payment details and pricing',
-  'Ø£Ø¶Ù Ø¨ÙŠØ§Ù†Ø§Øª ÙƒÙ„ ÙˆØ³ÙŠÙ„Ø©Ø› Ø³ØªØ¸Ù‡Ø± Ù„Ù„Ø·Ø§Ù„Ø¨ Ø¹Ù†Ø¯ Ø§Ø®ØªÙŠØ§Ø±Ù‡Ø§.': 'Add the details for each method. Students will see them when they choose it.',
-  'Ø­ÙØ¸ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª': 'Save settings',
-  'Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø¯Ø±Ø³': 'Add lesson',
-  'Ø£Ø¶Ù Ø¯Ø±Ø³Ù‹Ø§ Ø¬Ø¯ÙŠØ¯Ù‹Ø§ Ø£Ùˆ Ø§Ø¨Ø­Ø« Ø¹Ù† Ø¯Ø±Ø³ ÙˆØ§Ø­Ø°ÙÙ‡ Ù…Ù† Ø§Ù„Ù…Ù†ØµØ©.': 'Add a lesson, search for one, or remove it from the platform.',
-  'Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ø¯Ø±Ø³': 'Lesson title',
-  'ÙˆØµÙ Ø§Ù„Ø¯Ø±Ø³': 'Lesson description',
-  'Ù…Ø¹Ø±Ù‘Ù ÙÙŠØ¯ÙŠÙˆ Bunny': 'Bunny video ID',
-  'Ù…Ø¯Ø© Ø§Ù„Ø¯Ø±Ø³ Ø¨Ø§Ù„Ø¯Ù‚Ø§Ø¦Ù‚': 'Lesson duration in minutes',
-  'Ø¥ØªØ§Ø­Ø© Ù‡Ø°Ø§ Ø§Ù„ÙÙŠØ¯ÙŠÙˆ Ù…Ø¬Ø§Ù†Ù‹Ø§ ÙƒÙ…Ø¹Ø§ÙŠÙ†Ø© Ù‚Ø¨Ù„ Ø§Ù„ØªØ³Ø¬ÙŠÙ„ ÙˆØ§Ù„Ø§Ø´ØªØ±Ø§Ùƒ': 'Make this video a free preview before signup and subscription',
-  'Ø§Ø¨Ø­Ø« Ø¹Ù† Ø¯Ø±Ø³ Ø£Ùˆ ÙˆØµÙÙ‡': 'Search lessons or descriptions',
-  'Ø­Ø°Ù Ø§Ù„Ø¯Ø±Ø³': 'Delete lesson',
-  'Ø­Ø°Ù': 'Delete',
-  'Ù„Ù… ØªØªÙ… Ø¥Ø¶Ø§ÙØ© Ø¯Ø±ÙˆØ³ Ø¨Ø¹Ø¯.': 'No lessons have been added yet.',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¯Ø±ÙˆØ³ ØªØ·Ø§Ø¨Ù‚ Ø§Ù„Ø¨Ø­Ø«.': 'No lessons match your search.',
-  'Ù…Ù„ÙØ§Øª Ø§Ù„Ø·Ù„Ø§Ø¨ØŒ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„ØªÙˆØ§ØµÙ„ØŒ Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØ§Øª ÙˆØ­Ø§Ù„Ø© Ø§Ù„Ø­Ø³Ø§Ø¨.': 'Student profiles, contact details, subscriptions, and account status.',
-  'Ø§Ø¨Ø­Ø« Ø¨Ø§Ù„Ø§Ø³Ù… Ø£Ùˆ ÙˆØ§ØªØ³Ø§Ø¨ Ø£Ùˆ Ø§Ù„Ù…Ø¯Ø±Ø³Ø©': 'Search by name, WhatsApp, or school',
-  'Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ': 'Subscription',
-  'Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ø·Ù„Ø¨ Ø§Ø´ØªØ±Ø§Ùƒ': 'No subscription request',
-  'Ø¥ÙŠÙ‚Ø§Ù Ø§Ù„Ø­Ø³Ø§Ø¨': 'Suspend account',
-  'Ø¥Ø¹Ø§Ø¯Ø© ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø­Ø³Ø§Ø¨': 'Reactivate account',
-  'Ø§Ù†Ø¶Ù…': 'Joined',
-  'Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ø·Ù„Ø§Ø¨ Ù…Ø³Ø¬Ù„ÙˆÙ† Ø¨Ø¹Ø¯.': 'No students have registered yet.',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ Ù†ØªØ§Ø¦Ø¬ Ù„Ù‡Ø°Ø§ Ø§Ù„Ø¨Ø­Ø«.': 'No results found.',
-  'Ø¬Ø§Ø±Ù ØªØ­Ù…ÙŠÙ„ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø·Ù„Ø§Ø¨â€¦': 'Loading student dataâ€¦',
-  'Ø¬Ø§Ø±Ù ØªØ­Ø¯ÙŠØ« Ø­Ø³Ø§Ø¨ Ø§Ù„Ø·Ø§Ù„Ø¨â€¦': 'Updating student accountâ€¦',
-  'ØªÙ… Ø¥ÙŠÙ‚Ø§Ù Ø­Ø³Ø§Ø¨ Ø§Ù„Ø·Ø§Ù„Ø¨.': 'Student account suspended.',
-  'ØªÙ…Øª Ø¥Ø¹Ø§Ø¯Ø© ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø­Ø³Ø§Ø¨.': 'Student account reactivated.',
-  'Ù…ØªØ§Ø¨Ø¹Ø© Ø®Ø·ØªÙƒ': 'Your study plan',
-  'ØªÙ‚Ø¯Ù‘Ù…Ùƒ Ø§Ù„Ø¯Ø±Ø§Ø³ÙŠ': 'Your progress',
-  'Ø­ØµØµÙŠ Ø§Ù„Ù…ÙØ¹Ù‘Ù„Ø©': 'Active courses',
-  'Ù…Ø§Ø¯Ø© Ø¬Ø§Ù‡Ø²Ø© Ù„Ù„Ø¯Ø±Ø§Ø³Ø©': 'Ready to study',
-  'Ø¯Ø±ÙˆØ³ÙŠ Ø§Ù„Ù…ÙƒØªÙ…Ù„Ø©': 'Completed lessons',
-  'ÙƒÙ„ Ø®Ø·ÙˆØ© ØªÙ‚Ø±Ù‘Ø¨Ùƒ Ù„Ù‡Ø¯ÙÙƒ': 'Every step brings you closer to your goal',
-  'Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª Ø¨Ø§Ù†ØªØ¸Ø§Ø±Ùƒ': 'Exams waiting for you',
-  'ØªØ°ÙƒÙŠØ±: Ø§Ø´ØªØ±Ø§ÙƒÙƒ Ø§Ù„Ø´Ù‡Ø±ÙŠ ÙŠÙ†ØªÙ‡ÙŠ': 'Reminder: Your monthly subscription ends',
-  'Ø¬Ø¯Ù‘Ø¯ Ø§Ù„Ø¢Ù†': 'Renew now',
-  'Ø­Ø³Ø§Ø¨Ùƒ Ø¬Ø§Ù‡Ø² Ù„Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ø¨Ø§Ù‚Ø©': 'Your account is ready. Choose a plan.',
-  'Ø³ÙŠØ±Ø§Ø¬Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø° Ø§Ù„ÙˆØµÙ„ ÙˆÙŠØ¹ØªÙ…Ø¯ Ø§Ø´ØªØ±Ø§ÙƒÙƒ Ù‚Ø±ÙŠØ¨Ù‹Ø§.': 'Your teacher will review the receipt and activate your subscription soon.',
-  'ØªÙ… ØªÙØ¹ÙŠÙ„ Ø§Ø´ØªØ±Ø§ÙƒÙƒ': 'Your subscription is active',
-  'Ø§ÙØªØ­ Ø§Ù„Ù…Ø§Ø¯Ø© ÙˆØ§Ø¨Ø¯Ø£ Ù…ØªØ§Ø¨Ø¹Ø© Ø¯Ø±ÙˆØ³Ùƒ.': 'Open your course and start learning.',
-  'ÙŠØ­ØªØ§Ø¬ Ø§Ù„ÙˆØµÙ„ Ø¥Ù„Ù‰ Ù…Ø±Ø§Ø¬Ø¹Ø©': 'Your receipt needs attention',
-  'ØªÙˆØ§ØµÙ„ Ù…Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø° Ø£Ùˆ Ø£Ø±Ø³Ù„ ÙˆØµÙ„Ù‹Ø§ ÙˆØ§Ø¶Ø­Ù‹Ø§.': 'Contact your teacher or upload a clearer receipt.',
-  'Ø§Ù„Ø­Ø³Ø§Ø¨ Ù…ÙˆÙ‚ÙˆÙ Ù…Ø¤Ù‚ØªÙ‹Ø§': 'Your account is temporarily suspended',
-  'ØªÙˆØ§ØµÙ„ Ù…Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø° Ø¹Ø¨Ø± Ø§Ù„Ø¯Ø¹Ù… Ø§Ù„ÙÙ†ÙŠ.': 'Contact your teacher through Support.',
-  'Ù…Ø§ ÙÙŠ Ø§Ø´ØªØ±Ø§Ùƒ Ù…ÙØ¹Ù‘Ù„ Ù„Ø³Ù‡': 'No active subscription yet',
-  'Ø§Ø´ØªØ±Ø§ÙƒÙƒ Ø¨Ø§Ù†ØªØ¸Ø§Ø± Ù…ÙˆØ§ÙÙ‚Ø© Ø§Ù„Ø£Ø³ØªØ§Ø°': 'Your subscription is awaiting teacher approval',
-  'Ø±Ø§Ø­ ØªØ¸Ù‡Ø± Ø§Ù„Ù…Ø§Ø¯Ø© Ù‡ÙˆÙ† Ø¨Ø¹Ø¯ Ø§Ø¹ØªÙ…Ø§Ø¯ ÙˆØµÙ„ Ø§Ù„Ø¯ÙØ¹.': 'Your course will appear here once the receipt is approved.',
-  'Ø§Ø®ØªØ§Ø± Ù…Ø§Ø¯Ø© Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠ ÙˆØ¨Ø§Ù‚Ø© Ø§Ù„ÙØµÙ„ Ù„Ø­ØªÙ‰ ØªØ¨Ø¯Ø£.': 'Choose the English course and a semester plan to get started.',
-  'Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ø¨Ø§Ù‚Ø©': 'Choose a plan',
-  'Ø®Ø·Ø© Ø¯Ø±Ø§Ø³ØªÙƒ': 'Your study plan',
-  'Ù…Ù„Ø®ØµØ§Øª ÙˆÙ…ÙˆØ§Ø¯ Ø§Ù„Ù…Ù‚Ø±Ø± ØªØ¸Ù‡Ø± Ù‡Ù†Ø§ Ø¨Ø¹Ø¯ ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ.': 'Course notes and materials will appear here after your subscription is activated.',
-  'Ø³ØªØ¸Ù‡Ø± Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª ÙˆØ§Ù„Ù†ØªØ§Ø¦Ø¬ ÙÙŠ Ù‡Ø°Ø§ Ø§Ù„Ù‚Ø³Ù….': 'Your exams and results will appear here.',
-  'ØªØ¹Ø¯ÙŠÙ„ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø¹Ø¨Ø± Ø§Ù„Ø¯Ø¹Ù…': 'Update details through Support',
-  'Ù†Ø­Ù† Ù‡Ù†Ø§ Ù„Ù…Ø³Ø§Ø¹Ø¯ØªÙƒ': 'We are here to help',
-  'Ù„Ù„Ù…Ø³Ø§Ø¹Ø¯Ø© ÙÙŠ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø£Ùˆ Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØŒ Ø£Ø±Ø³Ù„ Ø±Ø³Ø§Ù„Ø© Ù„Ù„Ø£Ø³ØªØ§Ø°.': 'For help with logging in or subscribing, send your teacher a message.',
-  'Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ø±Ø³Ø§Ù„Ø©': 'Subject',
-  'Ø§Ù„ØªÙØ§ØµÙŠÙ„': 'Message',
-  'Ø¥Ø±Ø³Ø§Ù„ Ù„Ù„Ø¯Ø¹Ù…': 'Send to Support',
-  'ÙˆØµÙ„Øª Ø±Ø³Ø§Ù„ØªÙƒ Ù„Ù„Ø£Ø³ØªØ§Ø°.': 'Your message has been sent to the teacher.',
-  'Ø±Ø³Ø§Ø¦Ù„ÙŠ Ù„Ù„Ø£Ø³ØªØ§Ø°': 'My messages to the teacher',
-  'Ø¨Ø§Ù†ØªØ¸Ø§Ø± Ø±Ø¯ Ø§Ù„Ø£Ø³ØªØ§Ø°': 'Waiting for the teacherâ€™s reply',
-  'Ø±Ø¯ Ø§Ù„Ø£Ø³ØªØ§Ø°:': 'Teacher reply:',
-  'Ø±Ø¯ Ø³Ø§Ø¨Ù‚:': 'Previous reply:',
-  'Ø§ÙƒØªØ¨ Ø±Ø¯ Ø§Ù„Ø£Ø³ØªØ§Ø°': 'Write a reply',
-  'Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø±Ø¯': 'Send reply',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø±Ø³Ø§Ø¦Ù„ Ø¯Ø¹Ù….': 'No support messages.',
-  'Ø£Ù†Ø´Ø¦ Ø§Ø®ØªØ¨Ø§Ø± Ø§Ø®ØªÙŠØ§Ø± Ù…Ù† Ù…ØªØ¹Ø¯Ø¯ Ø£Ùˆ ØµØ­ ÙˆØ®Ø·Ø£ØŒ Ø«Ù… Ø£Ø¶Ù Ø§Ù„Ø£Ø³Ø¦Ù„Ø© ÙˆØ§Ù†Ø´Ø±Ù‡.': 'Create a multiple-choice or true/false exam, add questions, then publish it.',
-  'Ø¥Ù†Ø´Ø§Ø¡ Ù…Ø³ÙˆØ¯Ø© Ø§Ø®ØªØ¨Ø§Ø±': 'Create exam draft',
-  'Ø§Ø³Ù… Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±': 'Exam title',
-  'Ù…Ø«Ø§Ù„: Ø§Ø®ØªØ¨Ø§Ø± Ø§Ù„ÙˆØ­Ø¯Ø© Ø§Ù„Ø£ÙˆÙ„Ù‰': 'Example: Unit 1 exam',
-  'ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ Ù…Ø³ÙˆØ¯Ø© Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±. Ø£Ø¶Ù Ø§Ù„Ø£Ø³Ø¦Ù„Ø© Ø«Ù… Ø§Ù†Ø´Ø±Ù‡.': 'Exam draft created. Add questions, then publish it.',
-  'Ø¥Ø¶Ø§ÙØ© Ø£Ø³Ø¦Ù„Ø©': 'Add questions',
-  'Ø¥Ø¶Ø§ÙØ© Ø³Ø¤Ø§Ù„': 'Add question',
-  'Ù†Øµ Ø§Ù„Ø³Ø¤Ø§Ù„': 'Question',
-  'Ù†ÙˆØ¹ Ø§Ù„Ø³Ø¤Ø§Ù„': 'Question type',
-  'Ø§Ø®ØªÙŠØ§Ø± Ù…Ù† Ù…ØªØ¹Ø¯Ø¯': 'Multiple choice',
-  'ØµØ­ Ø£Ùˆ Ø®Ø·Ø£': 'True or false',
-  'ØµØ­': 'True',
-  'Ø®Ø·Ø£': 'False',
-  'Ø§Ù„Ø®ÙŠØ§Ø±': 'Option',
-  'Ø§Ù„Ø¥Ø¬Ø§Ø¨Ø© Ø§Ù„ØµØ­ÙŠØ­Ø©': 'Correct answer',
-  'Ø§Ù„Ø®ÙŠØ§Ø± Ø§Ù„Ù…Ø­Ø¯Ø¯': 'Selected exam',
-  'Ø§Ù„Ø¹Ù„Ø§Ù…Ø©': 'Points',
-  'Ø­ÙØ¸ Ø§Ù„Ø³Ø¤Ø§Ù„': 'Save question',
-  'Ø§ÙƒØªØ¨ Ø§Ù„Ø®ÙŠØ§Ø±Ø§Øª Ø§Ù„Ø£Ø±Ø¨Ø¹Ø© ÙˆØ­Ø¯Ø¯ Ø§Ù„Ø¥Ø¬Ø§Ø¨Ø© Ø§Ù„ØµØ­ÙŠØ­Ø©.': 'Enter all four options and select the correct answer.',
-  'Ø£Ø¶Ù Ø³Ø¤Ø§Ù„Ù‹Ø§ ÙˆØ§Ø­Ø¯Ù‹Ø§ Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„ Ù‚Ø¨Ù„ Ù†Ø´Ø± Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±.': 'Add at least one question before publishing.',
-  'ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø³Ø¤Ø§Ù„ ÙˆØ§Ù„Ø¥Ø¬Ø§Ø¨Ø© Ø§Ù„ØµØ­ÙŠØ­Ø©.': 'Question and correct answer added.',
-  'Ù†Ø´Ø± Ù„Ù„Ø·Ù„Ø§Ø¨': 'Publish for students',
-  'Ø¥ÙŠÙ‚Ø§Ù Ø§Ù„Ù†Ø´Ø±': 'Unpublish',
-  'Ù…Ù†Ø´ÙˆØ±': 'Published',
-  'Ù…Ø³ÙˆØ¯Ø©': 'Draft',
-  'ØªÙ… Ù†Ø´Ø± Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø± Ù„Ù„Ø·Ù„Ø§Ø¨ Ø§Ù„Ù…ÙØ¹Ù‘Ù„ÙŠÙ†.': 'Exam published for active students.',
-  'ØªÙ… Ø¥Ø®ÙØ§Ø¡ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø± Ø¹Ù† Ø§Ù„Ø·Ù„Ø§Ø¨.': 'Exam hidden from students.',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª Ø¨Ø¹Ø¯.': 'No exams yet.',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª ØªØ·Ø§Ø¨Ù‚ Ø§Ù„Ø¨Ø­Ø«.': 'No exams match your search.',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª Ù…Ù†Ø´ÙˆØ±Ø© Ù„Ù…ÙˆØ§Ø¯Ùƒ Ø§Ù„Ù…ÙØ¹Ù‘Ù„Ø© Ø­Ø§Ù„ÙŠÙ‹Ø§.': 'There are no published exams for your active courses.',
-  'Ø§Ø¨Ø­Ø« Ø¹Ù† Ø§Ø®ØªØ¨Ø§Ø± Ø¨Ø§Ù„Ø§Ø³Ù…': 'Search exams by name',
-  'Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª Ø§Ù„Ù…ÙˆØ§Ø¯ Ø§Ù„Ù…ÙØ¹Ù‘Ù„Ø© Ù„Ø¯ÙŠÙƒ. ØªÙØµØ­Ø­ Ø£Ø³Ø¦Ù„Ø© Ø§Ù„Ø§Ø®ØªÙŠØ§Ø± Ù…Ù† Ù…ØªØ¹Ø¯Ø¯ ÙˆØ§Ù„ØµØ­ ÙˆØ§Ù„Ø®Ø·Ø£ ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§.': 'Exams for your active courses. Multiple-choice and true/false questions are graded automatically.',
-  'Ø§Ø¨Ø¯Ø£ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±': 'Start exam',
-  'Ø§Ù„Ø¹ÙˆØ¯Ø© Ù„Ù„Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª': 'Back to exams',
-  'ØªØ¯Ø±ÙŠØ¨ ÙˆÙ…Ø±Ø§Ø¬Ø¹Ø©': 'Practice and review',
-  'Ø£Ø¬Ø¨ Ø¹Ù† Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø£Ø³Ø¦Ù„Ø© Ø«Ù… Ø£Ø±Ø³Ù„ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±.': 'Answer every question, then submit your exam.',
-  'Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±': 'Submit exam',
-  'Ø¬Ø§Ø±Ù Ø§Ù„ØªØµØ­ÙŠØ­â€¦': 'Gradingâ€¦',
-  'ØªÙ… ØªØ³Ù„ÙŠÙ… Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±': 'Exam submitted',
-  'ØªÙ… Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø¥Ø¬Ø§Ø¨Ø§Øª.': 'Your answers have been submitted.',
-  'Ù‡Ø°Ø§ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø± Ù„Ø§ ÙŠØ­ØªÙˆÙŠ Ø£Ø³Ø¦Ù„Ø© Ø¨Ø¹Ø¯.': 'This exam has no questions yet.',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ù„ÙØ§Øª ØªØ·Ø§Ø¨Ù‚ Ø§Ù„Ø¨Ø­Ø«.': 'No files match your search.',
-  'Ø§Ù„ÙƒØªØ¨ ÙˆØ§Ù„Ù…Ù„Ø®ØµØ§Øª Ø§Ù„ØªÙŠ Ø£Ø¶Ø§ÙÙ‡Ø§ Ø§Ù„Ø£Ø³ØªØ§Ø° Ù„Ù„Ù…ÙˆØ§Ø¯ Ø§Ù„Ù…Ø´ØªØ±Ùƒ Ø¨Ù‡Ø§.': 'Books and notes added by your teacher for your enrolled course.',
-  'Ø§Ø±ÙØ¹ ÙƒØªØ§Ø¨ PDF Ø£Ùˆ Ù…Ù„Ø®ØµÙ‹Ø§ Ø£Ùˆ Ù…Ù„ÙÙ‹Ø§ ØªØ¹Ù„ÙŠÙ…ÙŠÙ‹Ø§ Ù„ÙŠØ¸Ù‡Ø± Ù„Ù„Ø·Ù„Ø§Ø¨ Ø§Ù„Ù…ÙØ¹Ù‘Ù„ÙŠÙ† Ø¨Ø§Ù„Ù…Ø§Ø¯Ø©.': 'Upload a PDF book, notes, or learning resource for active students.',
-  'Ø§Ø³Ù… Ø§Ù„ÙƒØªØ§Ø¨ Ø£Ùˆ Ø§Ù„Ù…Ù„Ù': 'Book or file name',
-  'Ù…Ø«Ø§Ù„: ÙƒØªØ§Ø¨ Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠ â€” Ø§Ù„ÙØµÙ„ Ø§Ù„Ø£ÙˆÙ„': 'Example: English book â€” Semester 1',
-  'ÙˆØµÙ Ù…Ø®ØªØµØ±': 'Short description',
-  'Ø§Ù„Ù…Ù„Ù': 'File',
-  'PDF Ø£Ùˆ PowerPoint Ø£Ùˆ ØµÙˆØ±Ø© Â· Ø­ØªÙ‰ 25 MB': 'PDF, PowerPoint, or image Â· up to 25 MB',
-  'Ø±ÙØ¹ Ø¥Ù„Ù‰ Ø§Ù„Ù…ÙƒØªØ¨Ø©': 'Upload to library',
-  'Ø¬Ø§Ø±Ù Ø§Ù„Ø±ÙØ¹â€¦': 'Uploadingâ€¦',
-  'ØªÙ… Ø±ÙØ¹ Ø§Ù„Ù…Ù„Ù ÙˆØ¥Ø¶Ø§ÙØªÙ‡ Ø¥Ù„Ù‰ Ù…ÙƒØªØ¨Ø© Ø§Ù„Ø·Ù„Ø§Ø¨.': 'File uploaded to the student library.',
-  'Ø­Ø¬Ù… Ø§Ù„Ù…Ù„Ù ÙŠØ¬Ø¨ Ø£Ù„Ø§ ÙŠØªØ¬Ø§ÙˆØ² 25 MB.': 'The file must be 25 MB or smaller.',
-  'Ù„Ù… ØªÙØ±ÙØ¹ Ù…Ù„ÙØ§Øª Ù„Ù„Ù…ÙƒØªØ¨Ø© Ø¨Ø¹Ø¯.': 'No files have been added to the library yet.',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ù„ÙØ§Øª Ù…ØªØ§Ø­Ø©. Ø³ØªØ¸Ù‡Ø± Ø§Ù„ÙƒØªØ¨ Ø¨Ø¹Ø¯ ØªÙØ¹ÙŠÙ„ Ø§Ø´ØªØ±Ø§ÙƒÙƒ ÙˆØ¥Ø¶Ø§ÙØªÙ‡Ø§ Ù…Ù† Ø§Ù„Ø£Ø³ØªØ§Ø°.': 'No files are available yet. Books appear here after your subscription is activated and your teacher adds them.',
-  'ÙØªØ­ Ø§Ù„Ù…Ù„Ù': 'Open file',
-  'Ø­Ø°Ù Ø§Ù„Ù…Ù„Ù': 'Delete file',
-  'ØªÙ… Ø­Ø°Ù Ø§Ù„Ù…Ù„Ù Ù…Ù† Ù…ÙƒØªØ¨Ø© Ø§Ù„Ø·Ù„Ø§Ø¨.': 'File removed from the student library.',
-  'ØªÙ… Ø­Ø°Ù Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø± ÙˆØ£Ø³Ø¦Ù„ØªÙ‡ ÙˆÙ†ØªØ§Ø¦Ø¬Ù‡.': 'Exam, questions, and results deleted.',
-  'Ù…ÙˆØ§ÙÙ‚Ø© ÙˆØªÙØ¹ÙŠÙ„': 'Approve and activate',
-  'Ø±ÙØ¶ Ø§Ù„Ø·Ù„Ø¨': 'Reject request',
-  'Ø¹Ø±Ø¶ ØµÙˆØ±Ø© Ø§Ù„ÙˆØµÙ„': 'View receipt',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ ÙˆØµÙ„Ø§Øª Ø¨Ø§Ù†ØªØ¸Ø§Ø± Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©.': 'No receipts waiting for review.',
-  'ØªÙ…Øª Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø© ÙˆØªÙØ¹ÙŠÙ„ Ø§Ø´ØªØ±Ø§Ùƒ Ø§Ù„Ø·Ø§Ù„Ø¨.': 'Approved and activated the student subscription.',
-  'ØªÙ… Ø±ÙØ¶ Ø·Ù„Ø¨ Ø§Ù„Ø¯ÙØ¹.': 'Payment request rejected.',
-  'Ø¬Ø§Ø±Ù ØªØ­Ø¯ÙŠØ« Ø·Ù„Ø¨ Ø§Ù„Ø¯ÙØ¹â€¦': 'Updating payment requestâ€¦',
-  'Ø¬Ø§Ø±Ù Ø§Ù„Ø­ÙØ¸â€¦': 'Savingâ€¦',
-  'Ø­ÙØ¸ ÙˆÙ…ØªØ§Ø¨Ø¹Ø©': 'Save and continue',
-  'ÙŠØ±Ø¬Ù‰ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±â€¦': 'Please waitâ€¦',
-  'Ø¬Ø§Ø±Ù Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø·Ù„Ø¨â€¦': 'Submitting requestâ€¦',
-  'Ø¬Ø§Ø±Ù Ø§Ù„ØªØ­ÙˆÙŠÙ„ Ø¥Ù„Ù‰ Googleâ€¦': 'Redirecting to Googleâ€¦',
-  'ØªØ¹Ø°Ù‘Ø±': 'Could not',
-  'ØªØ¹Ø°Ù‘Ø±Øª': 'Could not',
-  'Ø®Ø·Ø£ ØºÙŠØ± Ù…Ø¹Ø±ÙˆÙ': 'Unknown error',
-  'Ø§Ø®ØªØ§Ø±ÙŠ Ø§Ù„Ø¨Ø§Ù‚Ø© Ø§Ù„Ù…Ù†Ø§Ø³Ø¨Ø©': 'Choose a plan',
-  'ØªØ­ØªØ§Ø¬ Ù…Ø³Ø§Ø¹Ø¯Ø©ØŸ ØªÙˆØ§ØµÙ„ Ù…Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø°': 'Need help? Contact your teacher',
-  'Ø§Ù†ØªÙ‡Øª Ù…Ø¯Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ': 'Subscription expired',
-  'Ø§Ø´ØªØ±Ø§ÙƒÙƒ Ø§Ù„Ø´Ù‡Ø±ÙŠ Ø§Ù†ØªÙ‡Ù‰': 'Your monthly subscription has expired',
-  'ØªØ¬Ø¯ÙŠØ¯ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ': 'Renew subscription',
-  'ØªØ¬Ø¯ÙŠØ¯ Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø§Ù„Ø´Ù‡Ø±ÙŠ': 'Renew monthly subscription',
-  'ØªÙˆÙ‚Ù‘Ù Ø§Ù„ÙˆØµÙˆÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ø¯Ø±ÙˆØ³ ÙˆØ§Ù„Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª ÙˆØ§Ù„Ù…ÙƒØªØ¨Ø©. Ø¬Ø¯Ù‘Ø¯ Ø§Ø´ØªØ±Ø§ÙƒÙƒ Ø§Ù„Ø´Ù‡Ø±ÙŠ ÙˆØ£Ø±Ø³Ù„ Ø§Ù„ÙˆØµÙ„ØŒ ÙˆÙŠÙØ¹Ù‘Ù„ Ø§Ù„Ø£Ø³ØªØ§Ø° Ø¯Ø®ÙˆÙ„Ùƒ Ø¨Ø¹Ø¯ Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©.': 'Access to lessons, exams, and the library has paused. Renew your monthly subscription and upload the receipt. Your teacher will restore access after review.',
-  'ÙˆØµÙˆÙ„ Ù„Ù„Ù…Ø­ØªÙˆÙ‰ Ø§Ù„Ù…Ø¯ÙÙˆØ¹ Ù„Ù…Ø¯Ø© Ø´Ù‡Ø± Ù…Ù† ØªØ§Ø±ÙŠØ® Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø©': 'Access to paid content for one month from approval',
-  'Ø£Ø±Ø³Ù„ Ø±Ø³Ø§Ù„Ø© Ù„Ù„Ø£Ø³ØªØ§Ø°.': 'Send your teacher a message.',
-  'Ø¯Ø±ÙˆØ³ Ù…Ù†Ø¸Ù…Ø© Ù„Ù…Ø§Ø¯Ø© Ø§Ù„Ù„ØºØ© Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠØ© Ø­Ø³Ø¨ Ø§Ù„Ù…Ù†Ù‡Ø§Ø¬ Ø§Ù„ÙÙ„Ø³Ø·ÙŠÙ†ÙŠØŒ Ù…Ø¹ Ù…ØªØ§Ø¨Ø¹Ø© Ø§Ù„Ø·Ø§Ù„Ø¨ ÙˆØ§Ù…ØªØ­Ø§Ù†Ø§Øª ÙˆÙ…Ø±Ø§Ø¬Ø¹Ø©.': 'Organized English lessons based on the Palestinian curriculum, with student support, exams, and review.',
-  'Ø§Ù„Ù…Ø­ÙØ¸Ø©': 'Wallet',
-  'Ø±Ù‚Ù…': 'Number',
-  'ÙƒØ§Ù…Ù„Ø©': 'Full',
-  'Ø§Ù„ÙŠÙˆÙ…': 'today',
-  'Ø¨Ø¹Ø¯': 'in',
-  'Ø£ÙŠØ§Ù…': 'days',
-  'Ø§Ø³Ù… Ø§Ù„Ù…Ø¯Ø±Ø³Ø©': 'School name',
-  'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¯Ø±ÙˆØ³:': 'Could not load lessons:',
-  'ØªØ¹Ø°Ù‘Ø±Øª Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø¯Ø±Ø³:': 'Could not add lesson:',
-  'ØªØ¹Ø°Ù‘Ø± Ø­Ø°Ù Ø§Ù„Ø¯Ø±Ø³:': 'Could not delete lesson:',
-  'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ø¯ÙØ¹:': 'Could not load payment requests:',
-  'ØªØ¹Ø°Ù‘Ø± Ø­ÙØ¸ Ø¨ÙŠØ§Ù†Ø§ØªÙƒ:': 'Could not save your details:',
-  'ØªØ¹Ø°Ù‘Ø± ÙØªØ­ Ø§Ù„ÙˆØµÙ„:': 'Could not open the receipt:',
-  'ØªØ¹Ø°Ù‘Ø± Ø¨Ø¯Ø¡ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¹Ø¨Ø± Google:': 'Could not start Google sign-in:',
-  'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø·Ù„Ø§Ø¨:': 'Could not load students:',
-  'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª:': 'Could not load exams:',
-  'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø£Ø³Ø¦Ù„Ø©:': 'Could not load questions:',
-  'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ù…Ù„ÙØ§Øª Ø§Ù„Ù…ÙƒØªØ¨Ø©:': 'Could not load library files:',
-  'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ù…ÙƒØªØ¨Ø©:': 'Could not load the library:',
-  'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±:': 'Could not load the exam:',
-  'ØªØ¹Ø°Ù‘Ø± Ø­Ø°Ù Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±:': 'Could not delete the exam:',
-  'ØªØ¹Ø°Ù‘Ø± Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø³Ø¤Ø§Ù„:': 'Could not add the question:',
-  'ØªØ¹Ø°Ù‘Ø± Ø±ÙØ¹ Ø§Ù„ÙƒØªØ§Ø¨ Ø£Ùˆ Ø§Ù„Ù…Ù„Ù:': 'Could not upload the book or file:',
-  'ØªØ¹Ø°Ù‘Ø± Ø­Ø°Ù Ø§Ù„Ù…Ù„Ù:': 'Could not delete the file:',
-  'ØªØ¹Ø°Ù‘Ø± ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±:': 'Could not update the exam:',
-  'ØªØ¹Ø°Ù‘Ø± ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø­Ø³Ø§Ø¨:': 'Could not update the account:',
-  'ØªØ¹Ø°Ù‘Ø± Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø¥Ø¬Ø§Ø¨Ø§Øª:': 'Could not submit your answers:',
-  'ØªØ¹Ø°Ù‘Ø± ÙØªØ­ Ø§Ù„Ù…Ù„Ù:': 'Could not open the file:',
-  'Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø± Ø§Ù„Ù…Ø­Ø¯Ø¯': 'Selected exam',
-  'Ø§Ø®ØªØ± Ø§Ù„Ù…Ø§Ø¯Ø©': 'Choose a subject',
-  'Ø§Ø³Ù… Ø§Ù„Ø·Ø§Ù„Ø¨': 'Student name',
-  'Ù‡Ø§ØªÙ Ø¥Ø¶Ø§ÙÙŠ': 'Additional phone',
-  'ÙˆØ§ØªØ³Ø§Ø¨': 'WhatsApp',
-  'ØªÙ… Ø¥Ø±Ø³Ø§Ù„ Ø±Ø³Ø§Ù„Ø© Ø§Ø³ØªØ¹Ø§Ø¯Ø© ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±.': 'Password reset email sent.',
-  'ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„Ø­Ø³Ø§Ø¨. Ø§ÙØ­Øµ Ø¨Ø±ÙŠØ¯Ùƒ Ù„ØªØ£ÙƒÙŠØ¯Ù‡ØŒ Ø«Ù… Ø³Ø¬Ù‘Ù„ Ø§Ù„Ø¯Ø®ÙˆÙ„.': 'Account created. Check your email to verify it, then log in.',
-  'ØªØ¹Ø¯ÙŠÙ„ Ø§Ù„Ø§Ø³Ù…': 'Edit name',
-  'Ø­ÙØ¸ Ø§Ù„Ø§Ø³Ù…': 'Save name',
-  'Ø¥Ù„ØºØ§Ø¡': 'Cancel',
-  'ØªØºÙŠÙŠØ± ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±': 'Change password',
-  'ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©': 'New password',
-  'Ø­Ø°Ù Ø­Ø³Ø§Ø¨ÙŠ Ù†Ù‡Ø§Ø¦ÙŠÙ‹Ø§': 'Permanently delete my account',
-  'Ø£Ø¯Ø®Ù„ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± Ø§Ù„Ø­Ø§Ù„ÙŠØ©. Ø¨Ø¹Ø¯ Ø§Ù„ØªØ­Ù‚Ù‚ Ø§Ù†ØªØ¸Ø± 30 Ø«Ø§Ù†ÙŠØ© Ø«Ù… Ø£ÙƒÙ‘Ø¯ Ø§Ù„Ø­Ø°Ù.': 'Enter your current password. After verification, wait 30 seconds before confirming deletion.',
-  'ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± Ø§Ù„Ø­Ø§Ù„ÙŠØ©': 'Current password',
-  'Ø§Ù„ØªØ­Ù‚Ù‚ ÙˆØ¨Ø¯Ø¡ Ø§Ù„Ø¹Ø¯ Ø§Ù„ØªÙ†Ø§Ø²Ù„ÙŠ': 'Verify and start countdown',
-  'Ø§Ù†ØªÙ‡Ù‰ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±. ÙŠÙ…ÙƒÙ†Ùƒ Ø§Ù„Ø¢Ù† ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø­Ø°Ù.': 'The wait is over. You can now confirm deletion.',
-  'ØªØ£ÙƒÙŠØ¯ Ø­Ø°Ù Ø§Ù„Ø­Ø³Ø§Ø¨': 'Confirm account deletion',
-  'Ø¬Ø§Ø±Ù Ø­Ø°Ù Ø§Ù„Ø­Ø³Ø§Ø¨â€¦': 'Deleting accountâ€¦',
-  'Ø¬Ø§Ø±Ù Ø­Ø°Ù Ø§Ù„Ø­Ø³Ø§Ø¨ Ø§Ù„Ø­Ø§Ù„ÙŠâ€¦': 'Deleting current accountâ€¦',
-  'Ø­Ø°Ù Ø§Ù„Ø­Ø³Ø§Ø¨': 'Delete account',
-  'ØªØ­Ø¯ÙŠØ¯ Ø§Ù„ÙƒÙ„ ÙÙŠ Ø§Ù„Ù†ØªØ§Ø¦Ø¬': 'Select all results',
-  'ØªØ­Ø¯ÙŠØ¯ Ù„Ù„Ø­Ø°Ù': 'Select for deletion',
-  'Ø­Ø°Ù Ø§Ù„Ù…Ø­Ø¯Ø¯': 'Delete selected',
-  'Ø§Ù„Ù…ØªØ¨Ù‚ÙŠ': 'Remaining',
-  'Ø­Ø³Ø§Ø¨': 'accounts',
-  'Ø³ÙŠØªÙ… Ø­Ø°Ù Ø­Ø³Ø§Ø¨Ø§Øª Ù†Ù‡Ø§Ø¦ÙŠÙ‹Ø§ØŒ ÙˆØ§Ø­Ø¯Ù‹Ø§ ØªÙ„Ùˆ Ø§Ù„Ø¢Ø®Ø±ØŒ Ù…Ø¹ Ø§Ù†ØªØ¸Ø§Ø± 30 Ø«Ø§Ù†ÙŠØ© Ù‚Ø¨Ù„ ÙƒÙ„ Ø­Ø°Ù. Ù…ØªØ§Ø¨Ø¹Ø©ØŸ': 'accounts will be permanently deleted one by one, with a 30-second wait before each deletion. Continue?',
-  'ØªÙ… Ø­Ø°Ù Ø­Ø³Ø§Ø¨ Ø·Ø§Ù„Ø¨.': 'Student account deleted.',
-  'Ø§Ù„Ø§Ø³Ù… Ø§Ù„ÙƒØ§Ù…Ù„': 'Full name',
-  'Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø­Ø³Ø§Ø¨': 'Account details',
-  'ØªÙ… Ø­ÙØ¸ Ø§Ù„Ø§Ø³Ù….': 'Name saved.',
-  'ØªØ¹Ø°Ù‘Ø± Ø­Ø°Ù Ø§Ù„Ø­Ø³Ø§Ø¨:': 'Could not delete account:',
-  'ØªØ¹Ø°Ù‘Ø± Ø­ÙØ¸ Ø§Ù„Ø§Ø³Ù…:': 'Could not save name:',
-  'ØªØ¹Ø°Ù‘Ø± ØªØºÙŠÙŠØ± ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±:': 'Could not change password:',
-  'ØªØ¹Ø°Ù‘Ø± Ø­Ø°Ù Ø§Ù„Ø­Ø³Ø§Ø¨': 'Could not delete account',
-  'Ù„Ø§ ÙŠØªÙˆÙØ± Ø¨Ø±ÙŠØ¯ Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ Ù„Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„ØªØ­Ù‚Ù‚.': 'No email address is available for password verification.',
-  'ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± ØºÙŠØ± ØµØ­ÙŠØ­Ø©.': 'Incorrect password.',
-  'Ø­Ø°Ù Ø­Ø³Ø§Ø¨ Ø·Ø§Ù„Ø¨ Ù†Ù‡Ø§Ø¦ÙŠÙ‹Ø§ØŸ Ø³ÙŠØ¨Ø¯Ø£ Ø§Ù†ØªØ¸Ø§Ø± 30 Ø«Ø§Ù†ÙŠØ©.': 'Permanently delete this student account? A 30-second countdown will start.',
-  'Â· ÙˆØ§ØªØ³Ø§Ø¨': 'Â· WhatsApp',
-  'Ø£Ø¯Ø®Ù„ Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø­Ø³Ø§Ø¨': 'Enter your account email',
-  'Ø§Ø®ØªØ± Ù„ØºØ© Ø§Ù„Ù…Ù†ØµØ©.': 'Choose your platform language.',
-  'Ø§Ø³Ù…Ø­ Ø¨Ø§Ù„Ù†ÙˆØ§ÙØ° Ø§Ù„Ù…Ù†Ø¨Ø«Ù‚Ø© Ù„ÙØªØ­ ØµÙˆØ±Ø© Ø§Ù„ÙˆØµÙ„.': 'Allow pop-ups to view the receipt.',
-  'Ø§Ø´ØªØ±Ø§Ùƒ Ù…ÙØ¹Ù‘Ù„': 'Active subscription',
-  'Ø§Ø´ØªØ±Ùƒ ÙÙŠ Ø§Ù„Ø¨Ø§Ù‚Ø©': 'Subscribe to this plan',
-  'Ø§Ù„Ø¨Ù†Ùƒ': 'Bank',
-  'Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø§Ù„Ø­Ø§Ù„ÙŠ': 'Checking your active subscription',
-  'Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ù…Ù„Ù': 'Checking the file',
-  'Ø§Ù„Ø¯Ø±ÙˆØ³ Ø¨Ø§Ù†ØªØ¸Ø§Ø±Ùƒ': 'Your lessons are waiting',
-  'Ø§Ù„Ø´Ø§ÙØ¹ÙŠ': 'Al-Shafie',
-  'Ø§Ù„Ø¹ÙˆØ¯Ø© Ù„Ù„Ù…Ø§Ø¯Ø©': 'Back to the course',
-  'ØªØ¹Ù„Ù…Ùƒ Ù…Ù†Ø¸Ù…': 'Stay on track',
-  'ØªÙ… Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø±Ø¯.': 'Reply sent.',
-  'ØªÙ… Ø­Ø°Ù Ø§Ù„Ø¯Ø±Ø³ Ù…Ù† Ø§Ù„Ù…Ù†ØµØ©. Ø§Ù„ÙÙŠØ¯ÙŠÙˆ Ø§Ù„Ø£ØµÙ„ÙŠ Ù…Ø§ Ø²Ø§Ù„ ÙÙŠ Bunny Stream.': 'Lesson removed from the platform. The original video remains in Bunny Stream.',
-  'ØªÙ… Ø­ÙØ¸ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¯ÙØ¹ ÙˆØ§Ù„Ø£Ø³Ø¹Ø§Ø±.': 'Payment details and prices saved.',
-  'ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø¯Ø±Ø³.': 'Lesson added.',
-  'Ø¯Ø±Ø³ Ù…Ø­Ù…ÙŠ': 'Protected lesson',
-  'Ø¯Ù‚ÙŠÙ‚Ø© Â·': 'min Â·',
-  'Ø±ÙØ¶': 'Reject',
-  'Ø³Ø¬Ù‘Ù„ ÙˆØ§Ø®ØªØ± Ø§Ù„Ø¨Ø§Ù‚Ø©': 'Sign up and choose a plan',
-  'Ø¶Ù…Ù† Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ': 'Included with subscription',
-  'Ø·Ø§Ù„Ø¨': 'student',
-  'Ø·Ø§Ù„Ø¨ Ø§Ù„ØªÙˆØ¬ÙŠÙ‡ÙŠ': 'Tawjihi student',
-  'Ù…Ø§Ø¯Ø© Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠ': 'English course',
-  'Ù…Ø±ÙƒØ² Ø§Ù„Ø¯Ø¹Ù…': 'Help center',
-  'Ù…Ø³Ø§ Ø§Ù„Ø®ÙŠØ±ØŒ': 'Good evening,',
-  'Ù…Ø¹Ø§ÙŠÙ†Ø© Ù…Ø¬Ø§Ù†ÙŠØ©': 'Free preview',
-  'ÙˆØ¶Ø¹ Ø§Ù„Ù…Ø¹Ø§ÙŠÙ†Ø© Â· ÙØ¹Ù‘Ù„ Supabase Ù„ØªØ´ØºÙŠÙ„ Ø§Ù„Ø­Ø³Ø§Ø¨Ø§Øª ÙˆØ§Ù„Ø¯ÙØ¹.': 'Preview mode Â· Connect Supabase to enable accounts and payments.',
-  'Ø·Ø§Ù„Ø¨ Ø¨Ø¯ÙˆÙ† Ø§Ø³Ù…': 'Student without a name',
-  'Ø¹Ù„Ø§Ù…Ø©': 'points',
-  'Ù…Ù„Ù': 'file',
-  'Ù…Ù„Ù ØªØ¹Ù„ÙŠÙ…ÙŠ': 'Learning resource',
-  'Ù…ÙˆØ§Ø±Ø¯Ùƒ Ø§Ù„Ø¯Ø±Ø§Ø³ÙŠØ©': 'Your learning resources',
-  'Â· Ø£Ø¬Ø¨ Ø¹Ù† Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø£Ø³Ø¦Ù„Ø© Ø«Ù… Ø£Ø±Ø³Ù„ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±.': 'Â· Answer all questions, then submit your exam.',
-  'Ø§Ø¨Ø­Ø« Ø¹Ù† ÙƒØªØ§Ø¨ Ø£Ùˆ Ù…Ù„Ù': 'Search books or files',
-  'Ø§Ø³Ù…Ø­ Ø¨Ø§Ù„Ù†ÙˆØ§ÙØ° Ø§Ù„Ù…Ù†Ø¨Ø«Ù‚Ø© Ù„ÙØªØ­ Ø§Ù„Ù…Ù„Ù.': 'Allow pop-ups to open the file.',
-  'Ø¬Ø§Ø±Ù Ø­Ø°Ù Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±â€¦': 'Deleting examâ€¦',
-  'Ø³Ø¤Ø§Ù„ Â·': 'Question Â·',
-  'â† Ø§Ù„Ø¹ÙˆØ¯Ø© Ù„Ù„Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª': 'â† Back to exams',
-  'Ø§Ù„Ø¥Ø¹Ù„Ø§Ù†Ø§Øª': 'Announcements',
-  'Ø¢Ø®Ø± Ø§Ù„ØªØ­Ø¯ÙŠØ«Ø§Øª': 'Latest updates',
-  'Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª': 'Notifications',
-  'Ø§Ù„Ø¯Ø±ÙˆØ³ ÙˆØ§Ù„Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª ÙˆØ§Ù„Ù…Ù„ÙØ§Øª ÙˆØ§Ù„Ø¥Ø¹Ù„Ø§Ù†Ø§Øª Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©': 'New lessons, exams, files, and announcements',
-  'ØªÙ… Ø±ÙØ¹ Ø¯Ø±Ø³ Ø¬Ø¯ÙŠØ¯': 'A new lesson was uploaded',
-  'ØªÙ… Ù†Ø´Ø± Ø§Ø®ØªØ¨Ø§Ø± Ø¬Ø¯ÙŠØ¯': 'A new exam was published',
-  'ØªÙ…Øª Ø¥Ø¶Ø§ÙØ© ÙƒØªØ§Ø¨ Ø£Ùˆ Ù…Ù„Ù Ø¯Ø±Ø§Ø³ÙŠ': 'A new book or study file was added',
-  'Ø¥Ø¹Ù„Ø§Ù† Ø¬Ø¯ÙŠØ¯ Ù…Ù† Ø§Ù„Ø£Ø³ØªØ§Ø°': 'A new announcement from your teacher',
-  'Ø§Ù†Ø´Ø± ØªÙ†Ø¨ÙŠÙ‡Ù‹Ø§ ÙŠØ¸Ù‡Ø± Ù„Ù„Ø·Ù„Ø§Ø¨ ÙÙŠ Ù„ÙˆØ­Ø© Ø§Ù„Ø·Ø§Ù„Ø¨ ÙˆÙ‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øª.': 'Post an update for students on their dashboard and notification list.',
-  'Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ø¥Ø¹Ù„Ø§Ù†': 'Announcement title',
-  'Ù†Øµ Ø§Ù„Ø¥Ø¹Ù„Ø§Ù†': 'Announcement text',
-  'Ù…Ø«Ø§Ù„: Ù…ÙˆØ¹Ø¯ Ø§Ù„Ø­ØµØ© Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©': 'Example: Time of the next lesson',
-  'Ø§ÙƒØªØ¨ Ø§Ù„ØªÙØ§ØµÙŠÙ„ Ø§Ù„ØªÙŠ ØªØ±ÙŠØ¯ Ø¥Ø¨Ù„Ø§Øº Ø§Ù„Ø·Ù„Ø§Ø¨ Ø¨Ù‡Ø§': 'Write the details you want students to know',
-  'Ù†Ø´Ø± Ø§Ù„Ø¥Ø¹Ù„Ø§Ù†': 'Publish announcement',
-  'Ø¬Ø§Ø±Ù Ø§Ù„Ù†Ø´Ø±â€¦': 'Publishingâ€¦',
-  'ØªÙ… Ù†Ø´Ø± Ø§Ù„Ø¥Ø¹Ù„Ø§Ù† Ù„Ù„Ø·Ù„Ø§Ø¨.': 'Announcement published for students.',
-  'Ø­Ø°Ù Ø§Ù„Ø¥Ø¹Ù„Ø§Ù†': 'Delete announcement',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¥Ø¹Ù„Ø§Ù†Ø§Øª Ù…Ù†Ø´ÙˆØ±Ø©.': 'No announcements have been published.',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ ØªØ­Ø¯ÙŠØ«Ø§Øª Ø¬Ø¯ÙŠØ¯Ø© Ø­Ø§Ù„ÙŠÙ‹Ø§.': 'There are no new updates right now.',
-  'Ø¬Ø§Ø±Ù ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¥Ø´Ø¹Ø§Ø±Ø§Øªâ€¦': 'Loading notificationsâ€¦',
-  'Ø¹Ø¯Ø¯ Ø§Ù„Ø¥Ø¹Ù„Ø§Ù†Ø§Øª': 'Announcements',
-  'Ù…Ø§ ÙÙŠ Ø¥Ø¹Ù„Ø§Ù†Ø§Øª Ø¬Ø¯ÙŠØ¯Ø© Ø­Ø§Ù„ÙŠÙ‹Ø§. Ø±Ø§Ø¬Ø¹ Ù‡Ø°Ø§ Ø§Ù„Ù‚Ø³Ù… Ù„Ø£ÙŠ ØªØ­Ø¯ÙŠØ« Ù…Ù† Ø§Ù„Ø£Ø³ØªØ§Ø°.': 'There are no announcements right now. Check here for updates from your teacher.',
-  'Ø§Ù„ØªØ³Ø¬ÙŠÙ„ ØºÙŠØ± Ù…ØªØ§Ø­ Ø­Ø§Ù„ÙŠÙ‹Ø§': 'Enrollment is unavailable right now',
-  'Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ø§Ø¯Ø© Ù…Ù†Ø´ÙˆØ±Ø© ØµØ§Ù„Ø­Ø© Ù„Ø¨Ø¯Ø¡ Ø·Ù„Ø¨ Ø§Ù„Ø¯ÙØ¹. Ø­Ø¯Ù‘Ø« Ø§Ù„ØµÙØ­Ø© Ø£Ùˆ ØªÙˆØ§ØµÙ„ Ù…Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø°.': 'There is no published course available for payment. Refresh the page or contact your teacher.',
-  'Ø¬Ø§Ø±Ù ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ù…Ø§Ø¯Ø©â€¦': 'Loading courseâ€¦',
-  'Ø¬Ø§Ø±Ù ÙØªØ­ ØµÙØ­Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø§Ù„ØµØ­ÙŠØ­Ø©â€¦': 'Opening the correct subscription pageâ€¦',
-  'Ø§Ù„Ù…Ø§Ø¯Ø© ØºÙŠØ± Ù…ØªØ§Ø­Ø© Ù„Ù„Ø§Ø´ØªØ±Ø§Ùƒ Ø­Ø§Ù„ÙŠÙ‹Ø§': 'This course is not open for enrollment',
-}
-
-const englishToArabic = new Map<string, string>()
-for (const [arabic, english] of Object.entries(translations)) {
-  if (!englishToArabic.has(english)) englishToArabic.set(english, arabic)
-}
-
-function translateDynamic(value: string, language: Language): string | undefined {
-  if (language === 'en') {
-    const dynamicPrefixes: Array<[string, string]> = [
-      ['ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¯Ø±ÙˆØ³:', 'Could not load lessons:'],
-      ['ØªØ¹Ø°Ù‘Ø±Øª Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø¯Ø±Ø³:', 'Could not add lesson:'],
-      ['ØªØ¹Ø°Ù‘Ø± Ø­Ø°Ù Ø§Ù„Ø¯Ø±Ø³:', 'Could not delete lesson:'],
-      ['ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ø¯ÙØ¹:', 'Could not load payment requests:'],
-      ['ØªØ¹Ø°Ù‘Ø± Ø­ÙØ¸ Ø¨ÙŠØ§Ù†Ø§ØªÙƒ:', 'Could not save your details:'],
-      ['ØªØ¹Ø°Ù‘Ø± ÙØªØ­ Ø§Ù„ÙˆØµÙ„:', 'Could not open the receipt:'],
-      ['ØªØ¹Ø°Ù‘Ø± Ø¨Ø¯Ø¡ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¹Ø¨Ø± Google:', 'Could not start Google sign-in:'],
-      ['ØªØ¹Ø°Ù‘Ø± ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø·Ù„Ø¨:', 'Could not update the request:'],
-      ['ØªØ¹Ø°Ù‘Ø± ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø­Ø³Ø§Ø¨:', 'Could not update the account:'],
-      ['ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø·Ù„Ø§Ø¨:', 'Could not load students:'],
-      ['ØªØ¹Ø°Ù‘Ø± Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø³Ø¤Ø§Ù„:', 'Could not add the question:'],
-      ['ØªØ¹Ø°Ù‘Ø± Ø±ÙØ¹ Ø§Ù„ÙƒØªØ§Ø¨ Ø£Ùˆ Ø§Ù„Ù…Ù„Ù:', 'Could not upload the book or file:'],
-      ['ØªØ¹Ø°Ù‘Ø± Ø­Ø°Ù Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±:', 'Could not delete the exam:'],
-      ['ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª:', 'Could not load exams:'],
-      ['ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø£Ø³Ø¦Ù„Ø©:', 'Could not load questions:'],
-      ['ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ù…Ù„ÙØ§Øª Ø§Ù„Ù…ÙƒØªØ¨Ø©:', 'Could not load library files:'],
-      ['ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ù…ÙƒØªØ¨Ø©:', 'Could not load the library:'],
-      ['ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±:', 'Could not load the exam:'],
-      ['ØªØ¹Ø°Ù‘Ø± Ø­Ø°Ù Ø§Ù„Ù…Ù„Ù:', 'Could not delete the file:'],
-      ['ØªØ¹Ø°Ù‘Ø± ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±:', 'Could not update the exam:'],
-      ['ØªØ¹Ø°Ù‘Ø± Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø¥Ø¬Ø§Ø¨Ø§Øª:', 'Could not submit your answers:'],
-      ['ØªØ¹Ø°Ù‘Ø± ÙØªØ­ Ø§Ù„Ù…Ù„Ù:', 'Could not open the file:'],
-    ]
-    for (const [prefix, replacement] of dynamicPrefixes) if (value.startsWith(prefix)) return replacement + value.slice(prefix.length)
-    const confirmLesson = value.match(/^Ø­Ø°Ù Ø§Ù„Ø¯Ø±Ø³ Â«(.+)Â» Ù…Ù† Ø§Ù„Ù…Ù†ØµØ©ØŸ/)
-    if (confirmLesson) return `Delete lesson â€œ${confirmLesson[1]}â€ from the platform? Associated student progress and files will also be removed. The original video will remain in Bunny Stream.`
-    const confirmExam = value.match(/^Ø­Ø°Ù Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø± Â«(.+)Â»ØŸ/)
-    if (confirmExam) return `Delete exam â€œ${confirmExam[1]}â€? Its questions and attempt results will also be deleted.`
-    const confirmFile = value.match(/^Ø­Ø°Ù Ø§Ù„Ù…Ù„Ù Â«(.+)Â»ØŸ/)
-    if (confirmFile) return `Delete file â€œ${confirmFile[1]}â€?`
-  }
-  if (language === 'ar') {
-    const dynamicPrefixes: Array<[string, string]> = [
-      ['Could not load lessons:', 'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¯Ø±ÙˆØ³:'],
-      ['Could not add lesson:', 'ØªØ¹Ø°Ù‘Ø±Øª Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø¯Ø±Ø³:'],
-      ['Could not delete lesson:', 'ØªØ¹Ø°Ù‘Ø± Ø­Ø°Ù Ø§Ù„Ø¯Ø±Ø³:'],
-      ['Could not load payment requests:', 'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ø¯ÙØ¹:'],
-      ['Could not save your details:', 'ØªØ¹Ø°Ù‘Ø± Ø­ÙØ¸ Ø¨ÙŠØ§Ù†Ø§ØªÙƒ:'],
-      ['Could not open the receipt:', 'ØªØ¹Ø°Ù‘Ø± ÙØªØ­ Ø§Ù„ÙˆØµÙ„:'],
-      ['Could not start Google sign-in:', 'ØªØ¹Ø°Ù‘Ø± Ø¨Ø¯Ø¡ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¹Ø¨Ø± Google:'],
-      ['Could not update the request:', 'ØªØ¹Ø°Ù‘Ø± ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø·Ù„Ø¨:'],
-      ['Could not update the account:', 'ØªØ¹Ø°Ù‘Ø± ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø­Ø³Ø§Ø¨:'],
-      ['Could not load students:', 'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø·Ù„Ø§Ø¨:'],
-      ['Could not add the question:', 'ØªØ¹Ø°Ù‘Ø± Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ø³Ø¤Ø§Ù„:'],
-      ['Could not upload the book or file:', 'ØªØ¹Ø°Ù‘Ø± Ø±ÙØ¹ Ø§Ù„ÙƒØªØ§Ø¨ Ø£Ùˆ Ø§Ù„Ù…Ù„Ù:'],
-      ['Could not delete the exam:', 'ØªØ¹Ø°Ù‘Ø± Ø­Ø°Ù Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±:'],
-      ['Could not load exams:', 'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª:'],
-      ['Could not load questions:', 'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø£Ø³Ø¦Ù„Ø©:'],
-      ['Could not load library files:', 'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ù…Ù„ÙØ§Øª Ø§Ù„Ù…ÙƒØªØ¨Ø©:'],
-      ['Could not load the library:', 'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ù…ÙƒØªØ¨Ø©:'],
-      ['Could not load the exam:', 'ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±:'],
-      ['Could not delete the file:', 'ØªØ¹Ø°Ù‘Ø± Ø­Ø°Ù Ø§Ù„Ù…Ù„Ù:'],
-      ['Could not update the exam:', 'ØªØ¹Ø°Ù‘Ø± ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø§Ø®ØªØ¨Ø§Ø±:'],
-      ['Could not submit your answers:', 'ØªØ¹Ø°Ù‘Ø± Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø¥Ø¬Ø§Ø¨Ø§Øª:'],
-      ['Could not open the file:', 'ØªØ¹Ø°Ù‘Ø± ÙØªØ­ Ø§Ù„Ù…Ù„Ù:'],
-    ]
-    for (const [prefix, replacement] of dynamicPrefixes) if (value.startsWith(prefix)) return replacement + value.slice(prefix.length)
-  }
-  return undefined
-}
-
-export function translateText(value: string, language: Language): string {
-  const leading = value.match(/^\s*/)?.[0] ?? ''
-  const trailing = value.match(/\s*$/)?.[0] ?? ''
-  const key = value.trim()
-  if (!key) return value
-  const translated = language === 'en'
-    ? translations[key] ?? translateDynamic(key, language)
-    : englishToArabic.get(key) ?? translateDynamic(key, language)
-  return translated ? `${leading}${translated}${trailing}` : value
-}
-
-function translateAttributes(element: Element, language: Language) {
-  for (const attribute of ['placeholder', 'title', 'aria-label']) {
-    const value = element.getAttribute(attribute)
-    if (!value) continue
-    const translated = translateText(value, language)
-    if (translated !== value) element.setAttribute(attribute, translated)
-  }
-}
-
-function translateNode(node: Node, language: Language) {
-  if (node.nodeType === Node.TEXT_NODE) {
-    const value = node.nodeValue ?? ''
-    const translated = translateText(value, language)
-    if (translated !== value) node.nodeValue = translated
-    return
-  }
-  if (!(node instanceof Element) || node.closest('[data-no-translate]')) return
-  translateAttributes(node, language)
-  for (const child of Array.from(node.childNodes)) translateNode(child, language)
-}
-
-export function localizeDom(root: Node, language: Language) {
-  translateNode(root, language)
-}
-
-export function formatLocale(): string {
-  return document.documentElement.lang === 'en' ? 'en-PS' : 'ar-PS'
-}
+YªçŠx³¬uç%j·Â+ar‰ì¶ë•ë_¢ºÞjË"‚v›•ëÚ®&›•ëj¹âžðjÇ^rV«yÜ"¶(žËn±é^µú+­æ¬²('i¹^½ªâi¹^±•áÁ½ÉÐÑåÁ”1…¹Õ…”€ô€…Èœð€•¸œ()½¹ÍÐÑÉ…¹Í±…Ñ¥½¹ÌèI•½ÉñÍÑÉ¥¹œ°ÍÑÉ¥¹œø€ôì(€€ŸbfbŸb¿f+ff+b¤ƒbŸfbÓbŸfbçf(œè€°µM¡…™¥”…‘•µäœ°(€€ŸbfbŸb¿f+ff+b¤ƒbŸfbÓbŸfbçf(ƒ
+ÜƒbŸfb«f#b³f+ff(ƒbŸfffbÏbßf+ff(œè€°µM¡…™¥”…‘•µäƒ
+ÜA…±•ÍÑ¥¹¥…¸Q…Ý©¥¡¤œ°(€€ŸfffbŸb°ƒbŸfb«f#b³f+ff(ƒbŸfffbÏbßf+ff(œè€A…±•ÍÑ¥¹¥…¸Q…Ý©¥¡¤ÕÉÉ¥Õ±Õ´œ°(€€ŸbŸffbëb¤ƒbŸfb—fb³ff+bËf+b¤œè€¹±¥Í œ°(€€ŸbŸffbëb¤ƒbŸfb—fb³ff+bËf+b¤ƒŠPƒbŸfb«f#b³f+ff(ƒbŸfffbÏbßf+ff(œè€¹±¥Í ƒ
+ÜA…±•ÍÑ¥¹¥…¸Q…Ý©¥¡¤œ°(€€ŸbŸfb—fb³ff+bËf(ƒ
+ÜƒbŸfb«f#b³f+ff(ƒbŸfffbÏbßf+ff(œè€¹±¥Í ƒ
+ÜA…±•ÍÑ¥¹¥…¸Q…Ý©¥¡¤œ°(€€ŸbŸfb—fb³ff+bËf+b¤œè€¹±¥Í œ°(€€ŸfffbŸb°œè€ÕÉÉ¥Õ±Õ´œ°(€€ŸfbŸb¿b¤ƒ
+ÜƒbŸfb×fƒbŸfb¯bŸff(ƒbçbÓbÄœè€MÕ‰©•Ðƒ
+ÜÉ…‘”€ÄÈœ°(€€ŸbŸfb×fƒbŸfb¯bŸff(ƒbçbÓbÄƒ
+ÜƒffbÏbßf+fœè€É…‘”€ÄÈƒ
+ÜA…±•ÍÑ¥¹”œ°(€€ŸbŸffbëb¤œè€1…¹Õ…”œ°(€€ŸbŸfbÇb›f+bÏf+b¤œè€!½µ”œ°(€€ŸfbŸb¿b«f(ƒbŸfb¿bÇbŸbÏf+b¤œè€5äÍÕ‰©•Ðœ°(€€ŸbŸffbŸb¿b¤ƒf#bŸfb¿bÇf#bÌœè€MÕ‰©•Ð…¹±•ÍÍ½¹Ìœ°(€€ŸbŸfff#bŸb¼ƒf#bŸfb¿bÇf#bÌœè€MÕ‰©•ÑÌ…¹±•ÍÍ½¹Ìœ°(€€ŸbŸffbŸb¿b¤œè€MÕ‰©•Ðœ°(€€ŸbŸffbŸb¿b¤ƒbŸffb«bŸb·b¤œè€Ù…¥±…‰±”ÍÕ‰©•Ðœ°(€€Ÿfb·b«f#f$ƒbŸffbŸb¿b¤œè€½ÕÉÍ”½¹Ñ•¹Ðœ°(€€ŸbŸfffb«b£b¤œè€1¥‰É…Éäœ°(€€Ÿffb«b£b«f(œè€5ä±¥‰É…Éäœ°(€€ŸbŸb»b«b£bŸbÇbŸb«f(œè€5ä•á…µÌœ°(€€ŸbŸfbŸb»b«b£bŸbÇbŸb¨œè€á…µÌœ°(€€ŸbŸb»b«b£bŸbÄœè€á…´œ°(€€ŸbŸfbßfbŸb œè€MÑÕ‘•¹ÑÌœ°(€€Ÿb—b¿bŸbÇb¤ƒbŸfbßfbŸb œè€MÑÕ‘•¹Ðµ…¹…•µ•¹Ðœ°(€€Ÿb—b¿bŸbÇb¤ƒbŸfbßfbŸb ƒf#bŸffbÏbŸbçb¿f+fœè€MÑÕ‘•¹ÑÌ…¹…‘µ¥¸¡•±Á•ÉÌœ°(€€Ÿff#b·b¤ƒbŸfb—b¿bŸbÇb¤œè€‘µ¥¸‘…Í¡‰½…Éœ°(€€ŸfbÏbŸbçb¼ƒb—b¿bŸbÇf(œè€‘µ¥¸¡•±Á•Èœ°(€€ŸfbÏbŸbçb¼œè€¡•±Á•ÉÌœ°(€€ŸfffbŸb¨ƒbŸfbßfbŸb£b0ƒb³fbÏbŸb¨ƒbŸfb¿b»f#fb0ƒbŸfbŸbÓb«bÇbŸfbŸb¨ƒf#b×fbŸb·f+bŸb¨ƒbŸffbÏbŸbçb¿f+f¸œè€MÑÕ‘•¹ÐÁÉ½™¥±•Ì°Í¥¸µ¥¸Í•ÍÍ¥½¹Ì°ÍÕ‰ÍÉ¥ÁÑ¥½¹Ì°…¹¡•±Á•ÈÁ•Éµ¥ÍÍ¥½¹Ì¸œ°(€€Ÿb«b·b¿f+b¼ƒffƒbŸfbßfbŸb ƒff(ƒbŸffb«bŸb›b°œè€M•±•Ð…±°ÍÑÕ‘•¹ÑÌ¥¸É•ÍÕ±ÑÌœ°(€€Ÿfffƒb«bÏb³f+fƒbŸfb¿b»f#fœè€M¥¸µ¥¸±½¬œ°(€€Ÿffƒf+f?bÏb³fGfƒb³fbŸbÈƒb£bçb¼¸œè€9¼‘•Ù¥”¡…Ì‰••¸É•¥ÍÑ•É•å•Ð¸œ°(€€Ÿb—bçbŸb¿b¤ƒbŸfbÏfbŸb´ƒb£b«bÏb³f+fƒbŸfb¿b»f#fœè€±±½ÜÍ¥¸µ¥¸……¥¸œ°(€€Ÿfbœƒf+f#b³b¼ƒfffƒb¿b»f#fœè€9¼Í¥¸µ¥¸±½¬œ°(€€Ÿb«bÇff+b¤ƒb—ff$ƒfbÏbŸbçb¼ƒb—b¿bŸbÇf(œè€AÉ½µ½Ñ”Ñ¼…‘µ¥¸¡•±Á•Èœ°(€€Ÿb—bËbŸfb¤ƒb×fbŸb·f+b¤ƒbŸffbÏbŸbçb¼œè€I•µ½Ù”¡•±Á•È…•ÍÌœ°(€€Ÿb«bçbÃfGbÄƒb«bëf+f+bÄƒbŸfb×fbŸb·f+b¤œè€½Õ±¹½Ð¡…¹”…½Õ¹ÐÉ½±”œ°(€€Ÿb«fb¨ƒb«bÇff+b¤ƒbŸfb·bÏbŸb ƒb—ff$ƒfbÏbŸbçb¼ƒb—b¿bŸbÇf(¸œè€Q¡”…½Õ¹Ð¥Ì¹½Ü…¸…‘µ¥¸¡•±Á•È¸œ°(€€Ÿb«fb¨ƒb—bËbŸfb¤ƒb×fbŸb·f+b¤ƒbŸffbÏbŸbçb¼ƒbŸfb—b¿bŸbÇf(¸œè€‘µ¥¸¡•±Á•È…•ÍÌÝ…ÌÉ•µ½Ù•¸œ°(€€Ÿb«fb¨ƒb—bçbŸb¿b¤ƒbŸfbÏfbŸb´ƒb£b«bÏb³f+fƒbŸfb¿b»f#f¸ƒbÏf+f?bÏb³fGfƒbŸfb³fbŸbÈƒbçfb¼ƒb¿b»f#ffƒbŸfb«bŸff(¸œè€M¥¸µ¥¸¥Ì…±±½Ý•……¥¸¸Q¡”¹•áÐÍ¥¸µ¥¸Ý¥±°É•¥ÍÑ•È¥ÑÌ‘•Ù¥”¸œ°(€€ŸfbÃbœƒbŸfb·bÏbŸb ƒfbÇb«b£bÜƒb£fb«b×fb´ƒb‹b»bÄ¸ƒb«f#bŸb×fƒfbäƒbŸfbbÏb«bŸbÀƒfb—bçbŸb¿b¤ƒbŸfbÏfbŸb´ƒb£b«bÏb³f+fƒbŸfb¿b»f#f¸œè€Q¡¥Ì…½Õ¹Ð¥Ì±¥¹­•Ñ¼…¹½Ñ¡•È‰É½ÝÍ•È¸Í¬Ñ¡”Ñ•…¡•ÈÑ¼…±±½ÜÍ¥¸µ¥¸……¥¸¸œ°(€€ŸfbÃbœƒbŸfb·bÏbŸb ƒbŸbÏb«b»b¿fƒb«bÏb³f+fƒbŸfb¿b»f#fƒbŸffbÏff#b´¸ƒb«f#bŸb×fƒfbäƒbŸfbbÏb«bŸbÀƒfb—bçbŸb¿b¤ƒbŸfbÏfbŸb´ƒb£b«bÏb³f+fƒbŸfb¿b»f#f¸œè€Q¡¥Ì…½Õ¹Ð¡…ÌÕÍ•¥ÑÌ…±±½Ý•Í¥¸µ¥¸¸Í¬Ñ¡”Ñ•…¡•ÈÑ¼…±±½ÜÍ¥¸µ¥¸……¥¸¸œ°(€€ŸbŸfff+b¿f+f#fbŸb¨ƒf#bŸfb¿bÇf#bÌœè€Y¥‘•½Ì…¹±•ÍÍ½¹Ìœ°(€€ŸbŸffb«b ƒf#bŸffffbŸb¨œè€	½½­Ì…¹™¥±•Ìœ°(€€ŸbÇbÏbŸb›fƒbŸfb¿bçfœè€MÕÁÁ½ÉÐµ•ÍÍ…•Ìœ°(€€ŸbŸfb¿bçfƒbŸffff(œè€MÕÁÁ½ÉÐœ°(€€ŸbŸfb—bçb¿bŸb¿bŸb¨œè€M•ÑÑ¥¹Ìœ°(€€Ÿb—bçb¿bŸb¿bŸb¨ƒbŸfb·bÏbŸb œè€½Õ¹ÐÍ•ÑÑ¥¹Ìœ°(€€ŸbŸfb—bçb¿bŸb¿bŸb¨ƒf#bŸfbbÏbçbŸbÄœè€M•ÑÑ¥¹Ì…¹ÁÉ¥¥¹œœ°(€€Ÿff#b·b¤ƒbŸfbfbŸb¿f+ff+b¤œè€…‘•µä‘…Í¡‰½…Éœ°(€€Ÿff#b·b¤ƒbŸfbbÏb«bŸbÀœè€Q•…¡•È‘…Í¡‰½…Éœ°(€€Ÿff#b·b¤ƒbŸfbßbŸfb œè€MÑÕ‘•¹Ð‘…Í¡‰½…Éœ°(€€ŸfbÏbŸb·b¤ƒbŸfbbÏb«bŸbÀœè€Q•…¡•ÈÝ½É­ÍÁ…”œ°(€€Ÿb£f+bŸfbŸb¨ƒbŸfb«f#bŸb×fœè€½¹Ñ…Ð‘•Ñ…¥±Ìœ°(€€ŸfffƒbŸfbßbŸfb œè€MÑÕ‘•¹ÐÁÉ½™¥±”œ°(€€Ÿb·bÏbŸb£f(ƒbŸfbÓb»b×f(œè€5ä…½Õ¹Ðœ°(€€Ÿb·bŸfb¤ƒbŸfb·bÏbŸb œè€½Õ¹ÐÍÑ…ÑÕÌœ°(€€ŸfbãfbÄƒbŸfffb×b¤œè€ÁÁ•…É…¹”œ°(€€Ÿfbëb¤ƒbŸfffb×b¤œè€A±…Ñ™½É´±…¹Õ…”œ°(€€ŸbŸb»b«bÄƒfbëb¤ƒbŸfffb×b¤œè€¡½½Í”å½ÕÈÁ±…Ñ™½É´±…¹Õ…”¸œ°(€€ŸbŸff#bÛbäƒbŸfb¿bŸffƒffbçfGf¸ƒf+f?b·fbàƒbŸb»b«f+bŸbÇfƒbçff$ƒfbÃbœƒbŸfb³fbŸbÈ¸œè€…É¬µ½‘”¥Ì½¸¸e½ÕÈ¡½¥”¥ÌÍ…Ù•½¸Ñ¡¥Ì‘•Ù¥”¸œ°(€€ŸbŸff#bÛbäƒbŸffbŸb«b´ƒffbçfGf¸ƒf+ffffƒb«fbçf+fƒbŸfb¿bŸffƒffƒbŸfbËbÄ¸œè€1¥¡Ðµ½‘”¥Ì½¸¸e½Ô…¸ÍÝ¥Ñ Ñ¼‘…É¬µ½‘”¡•É”¸œ°(€€Ÿb«fbçf+fƒbŸff#bÛbäƒbŸfb¿bŸffœè€QÕÉ¸½¸‘…É¬µ½‘”œ°(€€Ÿb«bçbßf+fƒbŸff#bÛbäƒbŸfb¿bŸffœè€QÕÉ¸½™˜‘…É¬µ½‘”œ°(€€Ÿb«b£b¿f+fƒbŸffbëb¤œè€¡…¹”±…¹Õ…”œ°(€€ŸbŸfbçbÇb£f+b¤œè€É…‰¥Œœ°(€€¹±¥Í œè€¹±¥Í œ°(€€8œè€8œ°(€€Ÿb«bÏb³f+fƒbŸfb¿b»f#fœè€1½œ¥¸œ°(€€Ÿb«bÏb³f+fƒbŸfb»bÇf#b°œè€1½œ½ÕÐœ°(€€Ÿb—fbÓbŸb„ƒb·bÏbŸb œè€É•…Ñ”…½Õ¹Ðœ°(€€Ÿb—fbÓbŸb„ƒbŸfb·bÏbŸb œè€É•…Ñ”…½Õ¹Ðœ°(€€Ÿb—fbÓbŸb„ƒb·bÏbŸb ƒbßbŸfb œè€É•…Ñ”„ÍÑÕ‘•¹Ð…½Õ¹Ðœ°(€€Ÿbfffƒb£f+bŸfbŸb¨ƒbŸfbßbŸfb œè€½µÁ±•Ñ”å½ÕÈÍÑÕ‘•¹ÐÁÉ½™¥±”œ°(€€Ÿbfff/bœƒb£bçf#b¿b«fœè€]•±½µ”‰…¬œ°(€€Ÿbfff/bœƒb£bçf#b¿b«fb0œè€]•±½µ”‰…¬°œ°(€€ŸbßbŸfb ƒb³b¿f+b¿b|œè€9•ÜÍÑÕ‘•¹Ðüœ°(€€Ÿfb¿f+fƒb·bÏbŸb£b|œè€±É•…‘ä¡…Ù”…¸…½Õ¹Ðüœ°(€€ŸfbÏf+b¨ƒfffb¤ƒbŸffbÇf#bÇb|œè€½É½ÐÁ…ÍÍÝ½Éüœ°(€€Ÿfffb¤ƒbŸffbÇf#bÄœè€A…ÍÍÝ½Éœ°(€€ŸbŸfb£bÇf+b¼ƒbŸfb—ffb«bÇf#ff(œè€µ…¥°…‘‘É•ÍÌœ°(€€ŸbŸfbŸbÏfƒffbœƒf+bãfbÄƒff(ƒbŸffb¿bÇbÏb¤œè€9…µ”…Ì¥Ð…ÁÁ•…ÉÌ…ÐÍ¡½½°œ°(€€ŸbÇffƒf#bŸb«bÏbŸb œè€]¡…ÑÍÁÀ¹Õµ‰•Èœ°(€€ŸbÇffƒbŸfb³f#bŸfœè€5½‰¥±”¹Õµ‰•Èœ°(€€ŸbÇffƒbŸffbŸb«fœè€A¡½¹”¹Õµ‰•Èœ°(€€ŸbÇffƒfbŸb«fƒb—bÛbŸff(œè€‘‘¥Ñ¥½¹…°Á¡½¹”¹Õµ‰•Èœ°(€€ŸbŸffb¿bÇbÏb¤œè€M¡½½°œ°(€€ŸbŸffb·bŸfbãb¤œè€½Ù•É¹½É…Ñ”œ°(€€ŸbŸffbÇbäœè€…‘•µ¥ŒÍÑÉ•…´œ°(€€Ÿbçfff(ƒbf ƒbb¿b£f(ƒbf ƒbëf+bÇfœè€M¥•¹Ñ¥™¥Œ°±¥Ñ•É…Éä°½È½Ñ¡•Èœ°(€€ŸbŸb»b«f+bŸbÇf(œè€=ÁÑ¥½¹…°œ°(€€ŸbbÛfƒb£f+bŸfbŸb«fƒf#bÇffƒf#bŸb«bÏbŸb ƒffb«f#bŸb×fƒfbäƒbŸfbbÏb«bŸbÀ¸œè€‘å½ÕÈ‘•Ñ…¥±Ì…¹]¡…ÑÍÁÀ¹Õµ‰•ÈÍ¼Ñ¡”Ñ•…¡•È…¸½¹Ñ…Ðå½Ô¸œ°(€€ŸbbÛfƒfbçff#fbŸb¨ƒbŸfb«f#bŸb×fƒf#bŸfb¿bÇbŸbÏb¤ƒb·b«f$ƒf+b«fffƒbŸfbbÏb«bŸbÀƒffƒfb«bŸb£bçb¤ƒb«bÏb³f+ff¸œè€‘å½ÕÈ½¹Ñ…Ð…¹Í¡½½°‘•Ñ…¥±ÌÍ¼Ñ¡”Ñ•…¡•È…¸É•Ù¥•Üå½ÕÈÉ•¥ÍÑÉ…Ñ¥½¸¸œ°(€€Ÿbb¿b»fƒb£f+bŸfbŸb«fƒb£b¿fb¤ƒff+b«fffƒbŸfbbÏb«bŸbÀƒffƒbŸfb«f#bŸb×fƒfbçfƒf#fbÇbŸb³bçb¤ƒbŸbÓb«bÇbŸff¸œè€¹Ñ•Èå½ÕÈ‘•Ñ…¥±ÌÍ¼Ñ¡”Ñ•…¡•È…¸½¹Ñ…Ðå½Ô…¹É•Ù¥•Üå½ÕÈÍÕ‰ÍÉ¥ÁÑ¥½¸¸œ°(€€ŸbÏb³fGfƒbŸfb¿b»f#fƒb£b·bÏbŸb£fƒffb«bŸb£bçb¤ƒb¿bÇf#bÏf¸œè€1½œ¥¸Ñ¼½¹Ñ¥¹Õ”Ñ¼å½ÕÈ±•ÍÍ½¹Ì¸œ°(€€œàƒbb·bÇfƒbçff$ƒbŸfbffœè€Ð±•…ÍÐ€à¡…É…Ñ•ÉÌœ°(€€ŸbŸffb«bŸb£bçb¤ƒb£bŸbÏb«b»b¿bŸf½½±”œè€½¹Ñ¥¹Õ”Ý¥Ñ ½½±”œ°(€€Ÿbf œè€½Èœ°(€€Ÿb—bëfbŸfœè€±½Í”œ°(€€ŸbŸffbŸb›fb¤œè€5•¹Ôœ°(€€ŸbŸb£b·b¬ƒff(ƒbŸfffb×b¤œè€M•…É Ñ¡”Á±…Ñ™½É´œ°(€€ŸbçfƒbŸfbfbŸb¿f+ff+b¤œè€‰½ÕÐÑ¡”……‘•µäœ°(€€Ÿb«bçbÇfGfƒbçff$ƒbŸffbŸb¿b¤œè€áÁ±½É”Ñ¡”ÍÕ‰©•Ðœ°(€€ŸbŸbÏb«fbÓfƒbŸffbŸb¿b¤œè€áÁ±½É”Ñ¡”ÍÕ‰©•Ðœ°(€€ŸbçbÇbØƒbŸffbŸb¿b¤œè€Y¥•ÜÍÕ‰©•Ðœ°(€€ŸbçbÇbØƒb£bŸfbŸb¨ƒbŸfbŸbÓb«bÇbŸfœè€Y¥•ÜÍÕ‰ÍÉ¥ÁÑ¥½¸Á±…¹Ìœ°(€€ŸbŸb£b¿bŒƒbŸfb«bÏb³f+fœè€•ÐÍÑ…ÉÑ•œ°(€€ŸbÏb³fGfƒb·bÏbŸb£fœè€É•…Ñ”å½ÕÈ…½Õ¹Ðœ°(€€Ÿf#b«f#bŸb×fƒfbäƒbŸfbbÏb«bŸbÀ¸œè€…¹½¹Ñ…Ðå½ÕÈÑ•…¡•È¸œ°(€€ŸbŸb£b¿bŒƒbÇb·fb«fƒbŸff+f#fœè€MÑ…ÉÐå½ÕÈ©½ÕÉ¹•äÑ½‘…äœ°(€€Ÿb»bßf#b«fƒfb·f œè€e½ÕÈ¹•áÐÍÑ•ÀÑ½Ý…Éœ°(€€ŸbçfbŸfb¤ƒb«fbÇb·f¸œè€„Í½É”Ñ¼‰”ÁÉ½Õ½˜¸œ°(€€Ÿb«bçffƒbŸfb—fb³ff+bËf(ƒffb«f#b³f+ff(ƒfbäƒbbÏb«bŸbÃfb0ƒb£b»bßb¤ƒf#bŸbÛb·b¤ƒf#b¿bÇf#bÌƒfbÇb«b£b¤ƒf#fb«bŸb£bçb¤ƒb«bÏbŸbçb¿fƒb«f#b×fƒffb¿ff¸œè€MÑÕ‘ä¹±¥Í ™½ÈQ…Ý©¥¡¤Ý¥Ñ å½ÕÈÑ•…¡•ÈÑ¡É½Õ „±•…ÈÁ±…¸°½É…¹¥é•±•ÍÍ½¹Ì°…¹Õ¥‘…¹”Ñ¼¡•±Àå½ÔÉ•… å½ÕÈ½…°¸œ°(€€ŸbÇb·fb«fƒbŸfb¿bÇbŸbÏf+b¤ƒb£b»bßf#bŸb¨ƒf#bŸbÛb·b¤œè€±•…ÈÁ…Ñ Ñ¡É½Õ å½ÕÈÍÑÕ‘¥•Ìœ°(€€ŸbÏb³fGfb0ƒfbçfGfb0ƒf#bŸb£b¿bŒƒbŸfb«bçffGf¸œè€M¥¸ÕÀ°…Ñ¥Ù…Ñ”å½ÕÈ…½Õ¹Ð°…¹ÍÑ…ÉÐ±•…É¹¥¹œ¸œ°(€€Ÿb·bÏbŸb£fƒf#b¿bÇf#bÏfƒf#b«fb¿fGffƒbŸfb¿bÇbŸbÏf(ƒff(ƒffbŸfƒf#bŸb·b¿b0ƒb·bÏb ƒbŸfb£bŸfb¤ƒbŸfb«f(ƒbŸb»b«bÇb«fbœ¸œè€e½ÕÈ…½Õ¹Ð°±•ÍÍ½¹Ì°…¹ÁÉ½É•ÍÌ¥¸½¹”Á±…”°‰…Í•½¸Ñ¡”Á±…¸å½Ô¡½½Í”¸œ°(€€ŸbfbÓb˜ƒb·bÏbŸb£fœè€É•…Ñ”å½ÕÈ…½Õ¹Ðœ°(€€ŸbŸb»b«bÄƒbŸfb£bŸfb¤ƒf#bŸb¿fbäœè€¡½½Í”„Á±…¸…¹Á…äœ°(€€Ÿb«bŸb£bäƒb·b×b×fœè€ÑÑ•¹å½ÕÈ±•ÍÍ½¹Ìœ°(€€ŸbŸb¿fbäƒbçb£bÄƒfb·fbãb¤ƒb³f#bŸfƒb£bŸf(ƒf#bbÇffƒb×f#bÇb¤ƒbŸff#b×f¸œè€A…äÝ¥Ñ )…ÝÝ…°A…ä…¹ÕÁ±½…„É••¥ÁÐ¸œ°(€€Ÿb£bçb¼ƒbŸbçb«fbŸb¼ƒbŸff#b×fƒf+fb«b´ƒffƒbŸfbbÏb«bŸbÀƒb¿bÇf#bÌƒbŸffb×f¸œè€=¹”å½ÕÈÉ••¥ÁÐ¥Ì…ÁÁÉ½Ù•°å½ÕÈÑ•…¡•ÈÝ¥±°Õ¹±½¬Ñ¡”±•ÍÍ½¹Ì¸œ°(€€Ÿb·b×bÔƒfbÇb«b£b¤ƒ
+Üƒfb«bŸb£bçb¤ƒffƒbŸfbbÏb«bŸbÀœè€=É…¹¥é•±•ÍÍ½¹Ìƒ
+ÜÑ•…¡•ÈÍÕÁÁ½ÉÐœ°(€€Ÿb¿bÇf#bÌƒff+b¿f+f ƒfbÇb«b£b¤œè€=É…¹¥é•Ù¥‘•¼±•ÍÍ½¹Ìœ°(€€Ÿb¿bçfƒfb£bŸbÓbÄƒffƒbŸfbbÏb«bŸbÀœè€¥É•ÐÑ•…¡•ÈÍÕÁÁ½ÉÐœ°(€€Ÿb£bŸfbŸb¨ƒbŸfbŸbÓb«bÇbŸfœè€MÕ‰ÍÉ¥ÁÑ¥½¸Á±…¹Ìœ°(€€ŸbŸbÓb«bÇbŸfƒbÓfbÇf(ƒbf ƒbŸffb×fƒbŸfbf#fƒbf ƒbŸffb×fƒbŸfb¯bŸff(ƒbf ƒbŸffb×ff+fœè€5½¹Ñ¡±ä°™¥ÉÍÐÍ•µ•ÍÑ•È°Í•½¹Í•µ•ÍÑ•È°½È‰½Ñ Í•µ•ÍÑ•ÉÌœ°(€€ŸbŸb»b«bÄƒbŸfb£bŸfb¤ƒbŸfffbŸbÏb£b¤ƒf#bbÇbÏfƒf#b×fƒbŸfb¿fbäœè€¡½½Í”„Á±…¸…¹ÕÁ±½…å½ÕÈÁ…åµ•¹ÐÉ••¥ÁÐœ°(€€ŸbŸb»b«bÄƒbŸfb£bŸfb¤ƒbŸfffbŸbÏb£b¤œè€¡½½Í”„Á±…¸œ°(€€ŸbŸb»b«bÄƒbŸffb×fƒbŸfb¿bÇbŸbÏf(ƒf#bbÇbÏfƒf#b×fƒbŸfb¿fbäƒbçb£bÄƒb³f#bŸfƒb£bŸf(¸œè€¡½½Í”„Í•µ•ÍÑ•ÈÁ±…¸…¹ÕÁ±½…å½ÕÈ)…ÝÝ…°A…äÉ••¥ÁÐ¸œ°(€€ŸbŸffb×fƒbŸfb¿bÇbŸbÏf(œè€M•µ•ÍÑ•Èœ°(€€ŸbŸffb×fƒbŸfbf#fœè€¥ÉÍÐÍ•µ•ÍÑ•Èœ°(€€ŸbŸffb×fƒbŸfb¯bŸff(œè€M•½¹Í•µ•ÍÑ•Èœ°(€€ŸbŸffb×fbŸfœè€	½Ñ Í•µ•ÍÑ•ÉÌœ°(€€ŸbŸffb×fbŸfƒfbçf/bœœè€	½Ñ Í•µ•ÍÑ•ÉÌœ°(€€ŸbŸffb×ff+fƒbŸfb¿bÇbŸbÏf+f+fƒfbŸfff+fœè€	½Ñ ™Õ±°Í•µ•ÍÑ•ÉÌœ°(€€ŸbŸbÓb«bÇbŸfƒbÓfbÇf(œè€5½¹Ñ¡±äÍÕ‰ÍÉ¥ÁÑ¥½¸œ°(€€ŸbŸfbßfb èœè€I•ÅÕ•ÍÐèœ°(€€ŸbŸfb£bŸfb¤èœè€A±…¸èœ°(€€ŸbŸfbÏbçbÄƒf+b·b¿b¿fƒbŸfbbÏb«bŸbÀœè€AÉ¥”Í•Ð‰äÑ¡”Ñ•…¡•Èœ°(€€ŸbÏbçbÄƒbŸffb×fƒbŸfbf#fœè€¥ÉÍÐÍ•µ•ÍÑ•ÈÁÉ¥”œ°(€€ŸbÏbçbÄƒbŸffb×fƒbŸfb¯bŸff(œè€M•½¹Í•µ•ÍÑ•ÈÁÉ¥”œ°(€€ŸbÏbçbÄƒbŸffb×ff+fƒfbçf/bœœè€	½Ñ Í•µ•ÍÑ•ÉÌÁÉ¥”œ°(€€ŸbÏbçbÄƒbŸfbŸbÓb«bÇbŸfƒbŸfbÓfbÇf(œè€5½¹Ñ¡±äÍÕ‰ÍÉ¥ÁÑ¥½¸ÁÉ¥”œ°(€€ŸbbÏbçbŸbÄƒbŸfb£bŸfbŸb¨œè€A±…¸ÁÉ¥•Ìœ°(€€ŸbŸfbçffb¤œè€ÕÉÉ•¹äœ°(€€ŸbŸb»b«bÄƒbßbÇf+fb¤ƒbŸfb¿fbäœè€¡½½Í”„Á…åµ•¹Ðµ•Ñ¡½œ°(€€Ÿb³f#bŸfƒb£bŸf(œè€)…ÝÝ…°A…äœ°(€€Ÿfb·fbãb¤ƒb³f#bŸfƒb£bŸf(œè€)…ÝÝ…°A…äÝ…±±•Ðœ°(€€Ÿb«b·f#f+fƒb£fff(œè€	…¹¬ÑÉ…¹Í™•Èœ°(€€Ÿb«b·f#f+fƒb£fff(ƒ
+Üƒb£ffƒffbÏbßf+fœè€	…¹¬ÑÉ…¹Í™•Èƒ
+Ü	…¹¬½˜A…±•ÍÑ¥¹”œ°(€€Ÿb£ffƒffbÏbßf+fœè€	…¹¬½˜A…±•ÍÑ¥¹”œ°(€€ŸbŸbÏfƒbŸfb£ffœè€	…¹¬¹…µ”œ°(€€ŸbŸbÏfƒbŸfb·bÏbŸb œè€½Õ¹Ð¹…µ”œ°(€€ŸbŸbÏfƒb×bŸb·b ƒbŸfb·bÏbŸb œè€½Õ¹Ð¡½±‘•Èœ°(€€ŸbŸbÏfƒbŸffb·fbãb¤œè€]…±±•Ð¹…µ”œ°(€€ŸbŸbÏfƒb×bŸb·b ƒbŸffb·fbãb¤œè€]…±±•Ð¡½±‘•Èœ°(€€ŸbŸbÏfƒbŸffbÏb«ff+b¼œè€I•¥Á¥•¹Ð¹…µ”œ°(€€ŸbÇffƒbŸfb·bÏbŸb œè€½Õ¹Ð¹Õµ‰•Èœ°(€€ŸbÇffƒbŸffb·fbãb¤œè€]…±±•Ð¹Õµ‰•Èœ°(€€Ÿb«bçff+fbŸb¨ƒbŸfb«b·f#f+fœè€QÉ…¹Í™•È¥¹ÍÑÉÕÑ¥½¹Ìœ°(€€Ÿfb·fbãb¤A…±A…äœè€A…±A…äÝ…±±•Ðœ°(€€Ÿb«fbŸb×f+fƒbŸfb¿fbäƒ
+Üœè€A…åµ•¹Ð‘•Ñ…¥±Ìƒ
+Üœ°(€€Ÿb«fbŸb×f+fƒbŸfbŸbÓb«bÇbŸfœè€MÕ‰ÍÉ¥ÁÑ¥½¸‘•Ñ…¥±Ìœ°(€€Ÿb«bff+b¼ƒbŸfbŸbÓb«bÇbŸfœè€½¹™¥É´ÍÕ‰ÍÉ¥ÁÑ¥½¸œ°(€€ŸbŸbÇffƒb×f#bÇb¤)Aƒbf A9ƒbf ƒfffAƒb£b·b³fƒbffƒff€Ô5¸œè€UÁ±½…„)A°A9°½ÈAÉ••¥ÁÐÕ¹‘•È€Ô5¸œ°(€€ŸbŸbÛbëbÜƒfbŸb»b«f+bŸbÄƒbŸffffƒ
+Ü)Aƒbf A9ƒbf Aƒb·b«f$€Ô5œè€¡½½Í”„™¥±”ƒ
+Ü)A°A9°½ÈAÕÀÑ¼€Ô5œ°(€€ŸfŒ¸ƒbbÇffƒb×f#bÇb¤ƒbf ƒfffƒbŸff#b×fœè€œÌ¸ÑÑ… å½ÕÈÁ…åµ•¹ÐÉ••¥ÁÐœ°(€€ŸbÇfbäƒbŸffffƒb—ff$ƒfbÏbŸb·b¤ƒbŸfb—f+b×bŸfbŸb¨œè€UÁ±½…Ñ¡”™¥±”Ñ¼É••¥ÁÑÌÍÑ½É…”œ°(€€Ÿb·fbàƒbÏb³fƒf#b×fƒbŸfb¿fbäœè€M…Ù”Á…åµ•¹ÐÉ••¥ÁÐœ°(€€Ÿb·fbàƒbßfb ƒb«bÏb³f+fƒbŸffbŸb¿b¤œè€M…Ù”½ÕÉÍ”•¹É½±±µ•¹ÐÉ•ÅÕ•ÍÐœ°(€€Ÿb—bÇbÏbŸfƒbßfb ƒbŸfbŸbÓb«bÇbŸfœè€MÕ‰µ¥ÐÍÕ‰ÍÉ¥ÁÑ¥½¸É•ÅÕ•ÍÐœ°(€€Ÿb—bÇbÏbŸfœè€M•¹œ°(€€ŸbÏb«f?bÛbŸfƒb£f+bŸfbŸb¨ƒbŸfb¿fbäƒfbŸb·ff/bœœè€A…åµ•¹Ð‘•Ñ…¥±ÌÝ¥±°‰”…‘‘•±…Ñ•Èœ°(€€ŸbÏb«b×fƒfbÃfƒbŸfb£f+bŸfbŸb¨ƒffbbÏb«bŸbÀƒfbäƒbßfb£fœè€Q¡¥Ì¥¹™½Éµ…Ñ¥½¸Ý¥±°‰”Í•¹ÐÑ¼Ñ¡”Ñ•…¡•ÈÝ¥Ñ å½ÕÈÉ•ÅÕ•ÍÐ¸œ°(€€Ÿf+ffffƒbŸb»b«f+bŸbÄƒbŸfb«b·f#f+fƒbŸfb£fff(ƒbf ƒb—b·b¿f$ƒbŸffb·bŸfbàœè€¡½½Í”„‰…¹¬ÑÉ…¹Í™•È½È½¹”½˜Ñ¡”Ý…±±•ÑÌ¸œ°(€€Ÿb«f?fbçfGfƒbŸfb·b×bÔƒb£bçb¼ƒfbÇbŸb³bçb¤ƒf#b×fƒbŸfb¿fbäƒffƒbŸfbbÏb«bŸbÀ¸œè€1•ÍÍ½¹Ì…É”Õ¹±½­•…™Ñ•ÈÑ¡”Ñ•…¡•ÈÉ•Ù¥•ÝÌå½ÕÈÉ••¥ÁÐ¸œ°(€€Ÿf#b×fƒbŸfb¿fbäœè€A…åµ•¹ÐÉ••¥ÁÐœ°(€€Ÿf#b×fƒbŸfb¿fbäƒff+b¼ƒbŸffbÇbŸb³bçb¤œè€I••¥ÁÐÕ¹‘•ÈÉ•Ù¥•Üœ°(€€Ÿf#b×fƒbŸfb¿fbäƒf#b×fƒffbbÏb«bŸbÃb0ƒf#b£bŸfb«bãbŸbÄƒbŸffbÇbŸb³bçb¤¸ƒb«bŸb£bäƒb·bŸfb¤ƒbŸfbßfb ƒffƒff#b·b¤ƒbŸfbßbŸfb ¸œè€e½ÕÈÉ••¥ÁÐ¡…Ì‰••¸Í•¹ÐÑ¼Ñ¡”Ñ•…¡•È…¹¥Ì…Ý…¥Ñ¥¹œÉ•Ù¥•Ü¸¡•¬¥ÑÌÍÑ…ÑÕÌ½¸å½ÕÈ‘…Í¡‰½…É¸œ°(€€Ÿb£bŸfb«bãbŸbÄƒbŸffbÇbŸb³bçb¤œè€Ý…¥Ñ¥¹œÉ•Ù¥•Üœ°(€€Ÿb£bŸfb«bãbŸbÄƒbŸfb¿fbäœè€Ý…¥Ñ¥¹œÁ…åµ•¹Ðœ°(€€ŸffbçfGfœè€Ñ¥Ù”œ°(€€Ÿff#ff#fœè€MÕÍÁ•¹‘•œ°(€€ŸfbÇff#bØœè€I•©•Ñ•œ°(€€Ÿfb¿bÇbÌƒbŸffbŸb¿b¤œè€½ÕÉÍ”Ñ•…¡•Èœ°(€€Ÿfb¿bÇbÌƒfbçb«fb¼œè€Y•É¥™¥•Ñ•…¡•Èœ°(€€ŸbÓbÇb´ƒf#fb«bŸb£bçb¤ƒffbŸb¿b¤ƒbŸffbëb¤ƒbŸfb—fb³ff+bËf+b¤ƒ
+ÜƒbŸffffbŸb°ƒbŸfffbÏbßf+ff(œè€¹±¥Í ±•ÍÍ½¹Ì…¹ÍÕÁÁ½ÉÐƒ
+ÜA…±•ÍÑ¥¹¥…¸ÕÉÉ¥Õ±Õ´œ°(€€Ÿb¿bÇf#bÌƒbŸffbëb¤ƒbŸfb—fb³ff+bËf+b¤œè€¹±¥Í ±•ÍÍ½¹Ìœ°(€€Ÿb¿bÇf#bÌœè€±•ÍÍ½¹Ìœ°(€€Ÿb¿bÇbÌœè€±•ÍÍ½¸œ°(€€Ÿb¿ff+fb¤œè€µ¥¸œ°(€€Ÿb¿bÇf#bÌƒff(ƒbŸffbŸb¿b¤œè€±•ÍÍ½¹Ì¥¸Ñ¡”½ÕÉÍ”œ°(€€ŸfbÓbŸfb¿b¤ƒb‹ffb¤œè€M•ÕÉ”Ù¥•Ý¥¹œœ°(€€Ÿf#b·b¿b¤ƒbŸfbf#ff$ƒ
+ÜƒbŸfb¿bÇbÌƒbŸfbf#fœè€U¹¥Ð€Äƒ
+Ü1•ÍÍ½¸€Äœ°(€€ŸbŸff#b·b¿b¤ƒbŸfbf#ff$ƒ
+ÜƒbŸfb¿bÇbÌƒbŸfbf#fœè€U¹¥Ð€Äƒ
+Ü1•ÍÍ½¸€Äœ°(€€Ÿff#bŸbçb¼ƒbŸffbëb¤ƒbŸfb—fb³ff+bËf+b¤œè€¹±¥Í É…µµ…Èœ°(€€Ÿb¿bÇbÌƒbŸfb«f#b³f+ff(œè€Q…Ý©¥¡¤±•ÍÍ½¸œ°(€€Ÿb·b×b¤ƒbŸffbëb¤ƒbŸfb—fb³ff+bËf+b¤œè€¹±¥Í ±•ÍÍ½¸œ°(€€Ÿb¿bÇbÌƒbÛffƒbŸfbŸbÓb«bÇbŸfœè€%¹±Õ‘•Ý¥Ñ å½ÕÈÍÕ‰ÍÉ¥ÁÑ¥½¸œ°(€€Ÿff+b¿f+f ƒb«b³bÇf+b£f(ƒfb³bŸff(œè€É•”Í…µÁ±”Ù¥‘•¼œ°(€€ŸfbÃbœƒff+b¿f+f ƒb«b³bÇf+b£f(ƒfb³bŸff(ƒffƒbfbŸb¿f+ff+b¤ƒbŸfbÓbŸfbçf(¸œè€Q¡¥Ì¥Ì„™É•”Í…µÁ±”™É½´°µM¡…™¥”…‘•µä¸œ°(€€ŸfbÃbœƒbŸfb¿bÇbÌƒfb»b×bÔƒfb·bÏbŸb£fƒf#f+bãfbÄƒbŸbÏfƒbŸfb·bÏbŸb ƒf#f#fb¨ƒbŸffbÓbŸfb¿b¤ƒfffbÏbŸbçb¿b¤ƒff(ƒb·fbŸf+b¤ƒbŸffb·b«f#f$¸œè€Q¡¥Ì±•ÍÍ½¸¥Ì™½Èå½ÕÈ…½Õ¹Ð¸e½ÕÈ…½Õ¹Ð¹…µ”…¹Ù¥•Ý¥¹œÑ¥µ”…É”Í¡½Ý¸Ñ¼¡•±ÀÁÉ½Ñ•ÐÑ¡”½¹Ñ•¹Ð¸œ°(€€ŸbŸfff+b¿f+f ƒbëf+bÄƒfb«bŸb´œè€Y¥‘•¼Õ¹…Ù…¥±…‰±”œ°(€€Ÿb³bŸbÇf4ƒbŸfb«b·ffƒffƒb×fbŸb·f+b¤ƒbŸfb·b×b§Š˜œè€¡•­¥¹œ±•ÍÍ½¸…•ÍÏŠ˜œ°(€€Ÿb³bŸbÇf4ƒbŸfb«b·ffƒffƒb×fbŸb·f+b¤ƒbŸfbbÏb«bŸbÃŠ˜œè€¡•­¥¹œÑ•…¡•È…•ÍÏŠ˜œ°(€€ŸfbÃfƒbŸfb×fb·b¤ƒffbbÏb«bŸbÀƒffbÜœè€Q¡¥ÌÁ…”¥Ì™½ÈÑ•…¡•ÉÌ½¹±äœ°(€€Ÿffƒbb¿bŸb¤ƒff(ƒfbÏfƒfbÏb«ff¸ƒbŸb»b«bÄƒbŸffbÏfƒbŸffbßff#b ƒb£b¿fƒbŸfb«fffƒb£f+fƒb×fb·b¤ƒbßf#f+fb¤¸œè€… Ñ½½°¡…Ì¥ÑÌ½Ý¸Í•Ñ¥½¸¸¡½½Í”„Í•Ñ¥½¸¥¹ÍÑ•…½˜ÍÉ½±±¥¹œÑ¡É½Õ „±½¹œÁ…”¸œ°(€€ŸbfbÏbŸfƒff#b·b¤ƒbŸfbbÏb«bŸbÀœè€Q•…¡•È‘…Í¡‰½…ÉÍ•Ñ¥½¹Ìœ°(€€Ÿf#b×fbŸb¨ƒbŸfb¿fbäœè€A…åµ•¹ÐÉ••¥ÁÑÌœ°(€€Ÿb£f+bŸfbŸb¨ƒbŸfb¿fbäƒf#bŸfbbÏbçbŸbÄœè€A…åµ•¹Ð‘•Ñ…¥±Ì…¹ÁÉ¥¥¹œœ°(€€ŸbbÛfƒb£f+bŸfbŸb¨ƒffƒf#bÏf+fb§blƒbÏb«bãfbÄƒffbßbŸfb ƒbçfb¼ƒbŸb»b«f+bŸbÇfbœ¸œè€‘Ñ¡”‘•Ñ…¥±Ì™½È•… µ•Ñ¡½¸MÑÕ‘•¹ÑÌÝ¥±°Í•”Ñ¡•´Ý¡•¸Ñ¡•ä¡½½Í”¥Ð¸œ°(€€Ÿb·fbàƒbŸfb—bçb¿bŸb¿bŸb¨œè€M…Ù”Í•ÑÑ¥¹Ìœ°(€€Ÿb—bÛbŸfb¤ƒbŸfb¿bÇbÌœè€‘±•ÍÍ½¸œ°(€€ŸbbÛfƒb¿bÇbÏf/bœƒb³b¿f+b¿f/bœƒbf ƒbŸb£b·b¬ƒbçfƒb¿bÇbÌƒf#bŸb·bÃffƒffƒbŸfffb×b¤¸œè€‘„±•ÍÍ½¸°Í•…É ™½È½¹”°½ÈÉ•µ½Ù”¥Ð™É½´Ñ¡”Á±…Ñ™½É´¸œ°(€€Ÿbçff#bŸfƒbŸfb¿bÇbÌœè€1•ÍÍ½¸Ñ¥Ñ±”œ°(€€Ÿf#b×fƒbŸfb¿bÇbÌœè€1•ÍÍ½¸‘•ÍÉ¥ÁÑ¥½¸œ°(€€ŸfbçbÇfGfƒff+b¿f+f 	Õ¹¹äœè€	Õ¹¹äÙ¥‘•¼%œ°(€€ŸbÇfbäƒbŸfff+b¿f+f ƒffƒb³fbŸbËfœè€UÁ±½…„Ù¥‘•¼™É½´å½ÕÈ‘•Ù¥”œ°(€€ŸbŸb»b«bÄƒff+b¿f+f ƒfbÇfbçfƒfb£bŸbÓbÇb¤ƒb—ff$	Õ¹¹äMÑÉ•…´ƒb£bÓffƒb‹ff¸œè€¡½½Í”„Ù¥‘•¼Ñ¼ÕÁ±½…‘¥É•Ñ±ä…¹Í•ÕÉ•±äÑ¼	Õ¹¹äMÑÉ•…´¸œ°(€€Ÿbf ƒfbçbÇfGfƒff+b¿f+f 	Õ¹¹äƒff#b³f#b¼œè€=ÈÕÍ”…¸•á¥ÍÑ¥¹œ	Õ¹¹äÙ¥‘•¼%œ°(€€ŸbŸb»b«f+bŸbÇf(ƒbçfb¼ƒbÇfbäƒfffƒb³b¿f+b¼œè€=ÁÑ¥½¹…°Ý¡•¸ÕÁ±½…‘¥¹œ„¹•Ü™¥±”œ°(€€Ÿbb¿b»fU%ƒffbÜƒb—bÃbœƒfbŸfƒbŸfff+b¿f+f ƒfbÇff#bçf/bœƒfbÏb£ff/bœ¸œè€¹Ñ•ÈÑ¡”U%½¹±ä¥˜Ñ¡”Ù¥‘•¼Ý…Ì…±É•…‘äÕÁ±½…‘•¸œ°(€€ŸbÇfbäƒbŸfff+b¿f+f ƒf#b—bÛbŸfb¤ƒbŸfb¿bÇbÌœè€UÁ±½…Ù¥‘•¼…¹…‘±•ÍÍ½¸œ°(€€Ÿb«bÏb³f+fbŸb¨ƒbŸfb¿b»f#fœè€M¥¸µ¥¹Ìœ°(€€Ÿbçb¿b¼ƒfbÇbŸb¨ƒbŸfb¿b»f#fƒbŸffbÏff#b·b¤œè€±±½Ý•Í¥¸µ¥¹Ìœ°(€€Ÿb·fbàƒbŸfbçb¿b¼œè€M…Ù”±¥µ¥Ðœ°(€€Ÿb³fbÏb¤ƒf#bŸb·b¿b¤ƒfbçfGbŸfb¤ƒff(ƒffƒfbÇb¤¸œè€=¹±ä½¹”…Ñ¥Ù”Í•ÍÍ¥½¸…Ð„Ñ¥µ”¸œ°(€€ŸfffƒbŸfb³fbŸbÈœè€•Ù¥”±½¬œ°(€€Ÿb—bçbŸb¿b¤ƒbŸfbÏfbŸb´ƒb«b×ffGbÄƒbçb¿bŸb¼ƒbŸfb¿b»f#f¸œè€I•Í•ÑÑ¥¹œ…•ÍÌ±•…ÉÌÑ¡”Í¥¸µ¥¸½Õ¹Ñ•È¸œ°(€€Ÿfb¿b¤ƒbŸfb¿bÇbÌƒb£bŸfb¿fbŸb›fœè€1•ÍÍ½¸‘ÕÉ…Ñ¥½¸¥¸µ¥¹ÕÑ•Ìœ°(€€Ÿb—b«bŸb·b¤ƒfbÃbœƒbŸfff+b¿f+f ƒfb³bŸff/bœƒffbçbŸf+fb¤ƒfb£fƒbŸfb«bÏb³f+fƒf#bŸfbŸbÓb«bÇbŸfœè€5…­”Ñ¡¥ÌÙ¥‘•¼„™É•”ÁÉ•Ù¥•Ü‰•™½É”Í¥¹ÕÀ…¹ÍÕ‰ÍÉ¥ÁÑ¥½¸œ°(€€ŸbŸb£b·b¬ƒbçfƒb¿bÇbÌƒbf ƒf#b×ffœè€M•…É ±•ÍÍ½¹Ì½È‘•ÍÉ¥ÁÑ¥½¹Ìœ°(€€Ÿb·bÃfƒbŸfb¿bÇbÌœè€•±•Ñ”±•ÍÍ½¸œ°(€€Ÿb·bÃfœè€•±•Ñ”œ°(€€Ÿffƒb«b«fƒb—bÛbŸfb¤ƒb¿bÇf#bÌƒb£bçb¼¸œè€9¼±•ÍÍ½¹Ì¡…Ù”‰••¸…‘‘•å•Ð¸œ°(€€Ÿfbœƒb«f#b³b¼ƒb¿bÇf#bÌƒb«bßbŸb£fƒbŸfb£b·b¬¸œè€9¼±•ÍÍ½¹Ìµ…Ñ å½ÕÈÍ•…É ¸œ°(€€ŸfffbŸb¨ƒbŸfbßfbŸb£b0ƒb£f+bŸfbŸb¨ƒbŸfb«f#bŸb×fb0ƒbŸfbŸbÓb«bÇbŸfbŸb¨ƒf#b·bŸfb¤ƒbŸfb·bÏbŸb ¸œè€MÑÕ‘•¹ÐÁÉ½™¥±•Ì°½¹Ñ…Ð‘•Ñ…¥±Ì°ÍÕ‰ÍÉ¥ÁÑ¥½¹Ì°…¹…½Õ¹ÐÍÑ…ÑÕÌ¸œ°(€€ŸbŸb£b·b¬ƒb£bŸfbŸbÏfƒbf ƒf#bŸb«bÏbŸb ƒbf ƒbŸffb¿bÇbÏb¤œè€M•…É ‰ä¹…µ”°]¡…ÑÍÁÀ°½ÈÍ¡½½°œ°(€€ŸbŸfbŸbÓb«bÇbŸfœè€MÕ‰ÍÉ¥ÁÑ¥½¸œ°(€€Ÿfbœƒf+f#b³b¼ƒbßfb ƒbŸbÓb«bÇbŸfœè€9¼ÍÕ‰ÍÉ¥ÁÑ¥½¸É•ÅÕ•ÍÐœ°(€€Ÿb—f+fbŸfƒbŸfb·bÏbŸb œè€MÕÍÁ•¹…½Õ¹Ðœ°(€€Ÿb—bçbŸb¿b¤ƒb«fbçf+fƒbŸfb·bÏbŸb œè€I•…Ñ¥Ù…Ñ”…½Õ¹Ðœ°(€€ŸbŸfbÛfœè€)½¥¹•œ°(€€Ÿfbœƒf+f#b³b¼ƒbßfbŸb ƒfbÏb³ff#fƒb£bçb¼¸œè€9¼ÍÑÕ‘•¹ÑÌ¡…Ù”É•¥ÍÑ•É•å•Ð¸œ°(€€Ÿfbœƒb«f#b³b¼ƒfb«bŸb›b°ƒffbÃbœƒbŸfb£b·b¬¸œè€9¼É•ÍÕ±ÑÌ™½Õ¹¸œ°(€€Ÿb³bŸbÇf4ƒb«b·ff+fƒb£f+bŸfbŸb¨ƒbŸfbßfbŸb£Š˜œè€1½…‘¥¹œÍÑÕ‘•¹Ð‘…Ñ‡Š˜œ°(€€Ÿb³bŸbÇf4ƒb«b·b¿f+b¬ƒb·bÏbŸb ƒbŸfbßbŸfb£Š˜œè€UÁ‘…Ñ¥¹œÍÑÕ‘•¹Ð…½Õ¹ÓŠ˜œ°(€€Ÿb«fƒb—f+fbŸfƒb·bÏbŸb ƒbŸfbßbŸfb ¸œè€MÑÕ‘•¹Ð…½Õ¹ÐÍÕÍÁ•¹‘•¸œ°(€€Ÿb«fb¨ƒb—bçbŸb¿b¤ƒb«fbçf+fƒbŸfb·bÏbŸb ¸œè€MÑÕ‘•¹Ð…½Õ¹ÐÉ•…Ñ¥Ù…Ñ•¸œ°(€€Ÿfb«bŸb£bçb¤ƒb»bßb«fœè€e½ÕÈÍÑÕ‘äÁ±…¸œ°(€€Ÿb«fb¿fGffƒbŸfb¿bÇbŸbÏf(œè€e½ÕÈÁÉ½É•ÍÌœ°(€€Ÿb·b×b×f(ƒbŸfffbçfGfb¤œè€Ñ¥Ù”½ÕÉÍ•Ìœ°(€€ŸfbŸb¿b¤ƒb³bŸfbËb¤ƒffb¿bÇbŸbÏb¤œè€I•…‘äÑ¼ÍÑÕ‘äœ°(€€Ÿb¿bÇf#bÏf(ƒbŸfffb«ffb¤œè€½µÁ±•Ñ•±•ÍÍ½¹Ìœ°(€€Ÿffƒb»bßf#b¤ƒb«fbÇfGb£fƒffb¿ffœè€Ù•ÉäÍÑ•À‰É¥¹Ìå½Ô±½Í•ÈÑ¼å½ÕÈ½…°œ°(€€ŸbŸb»b«b£bŸbÇbŸb¨ƒb£bŸfb«bãbŸbÇfœè€á…µÌÝ…¥Ñ¥¹œ™½Èå½Ôœ°(€€Ÿb«bÃff+bÄèƒbŸbÓb«bÇbŸffƒbŸfbÓfbÇf(ƒf+fb«ff(œè€I•µ¥¹‘•Èèe½ÕÈµ½¹Ñ¡±äÍÕ‰ÍÉ¥ÁÑ¥½¸•¹‘Ìœ°(€€Ÿb³b¿fGb¼ƒbŸfb‹fœè€I•¹•Ü¹½Üœ°(€€Ÿb·bÏbŸb£fƒb³bŸfbÈƒfbŸb»b«f+bŸbÄƒbŸfb£bŸfb¤œè€e½ÕÈ…½Õ¹Ð¥ÌÉ•…‘ä¸¡½½Í”„Á±…¸¸œ°(€€ŸbÏf+bÇbŸb³bäƒbŸfbbÏb«bŸbÀƒbŸff#b×fƒf#f+bçb«fb¼ƒbŸbÓb«bÇbŸffƒfbÇf+b£f/bœ¸œè€e½ÕÈÑ•…¡•ÈÝ¥±°É•Ù¥•ÜÑ¡”É••¥ÁÐ…¹…Ñ¥Ù…Ñ”å½ÕÈÍÕ‰ÍÉ¥ÁÑ¥½¸Í½½¸¸œ°(€€Ÿb«fƒb«fbçf+fƒbŸbÓb«bÇbŸffœè€e½ÕÈÍÕ‰ÍÉ¥ÁÑ¥½¸¥Ì…Ñ¥Ù”œ°(€€ŸbŸfb«b´ƒbŸffbŸb¿b¤ƒf#bŸb£b¿bŒƒfb«bŸb£bçb¤ƒb¿bÇf#bÏf¸œè€=Á•¸å½ÕÈ½ÕÉÍ”…¹ÍÑ…ÉÐ±•…É¹¥¹œ¸œ°(€€Ÿf+b·b«bŸb°ƒbŸff#b×fƒb—ff$ƒfbÇbŸb³bçb¤œè€e½ÕÈÉ••¥ÁÐ¹••‘Ì…ÑÑ•¹Ñ¥½¸œ°(€€Ÿb«f#bŸb×fƒfbäƒbŸfbbÏb«bŸbÀƒbf ƒbbÇbÏfƒf#b×ff/bœƒf#bŸbÛb·f/bœ¸œè€½¹Ñ…Ðå½ÕÈÑ•…¡•È½ÈÕÁ±½…„±•…É•ÈÉ••¥ÁÐ¸œ°(€€ŸbŸfb·bÏbŸb ƒff#ff#fƒfb“fb«f/bœœè€e½ÕÈ…½Õ¹Ð¥ÌÑ•µÁ½É…É¥±äÍÕÍÁ•¹‘•œ°(€€Ÿb«f#bŸb×fƒfbäƒbŸfbbÏb«bŸbÀƒbçb£bÄƒbŸfb¿bçfƒbŸffff(¸œè€½¹Ñ…Ðå½ÕÈÑ•…¡•ÈÑ¡É½Õ MÕÁÁ½ÉÐ¸œ°(€€Ÿfbœƒff(ƒbŸbÓb«bÇbŸfƒffbçfGfƒfbÏfœè€9¼…Ñ¥Ù”ÍÕ‰ÍÉ¥ÁÑ¥½¸å•Ðœ°(€€ŸbŸbÓb«bÇbŸffƒb£bŸfb«bãbŸbÄƒff#bŸffb¤ƒbŸfbbÏb«bŸbÀœè€e½ÕÈÍÕ‰ÍÉ¥ÁÑ¥½¸¥Ì…Ý…¥Ñ¥¹œÑ•…¡•È…ÁÁÉ½Ù…°œ°(€€ŸbÇbŸb´ƒb«bãfbÄƒbŸffbŸb¿b¤ƒff#fƒb£bçb¼ƒbŸbçb«fbŸb¼ƒf#b×fƒbŸfb¿fbä¸œè€e½ÕÈ½ÕÉÍ”Ý¥±°…ÁÁ•…È¡•É”½¹”Ñ¡”É••¥ÁÐ¥Ì…ÁÁÉ½Ù•¸œ°(€€ŸbŸb»b«bŸbÄƒfbŸb¿b¤ƒbŸfb—fb³ff+bËf(ƒf#b£bŸfb¤ƒbŸffb×fƒfb·b«f$ƒb«b£b¿bŒ¸œè€¡½½Í”Ñ¡”¹±¥Í ½ÕÉÍ”…¹„Í•µ•ÍÑ•ÈÁ±…¸Ñ¼•ÐÍÑ…ÉÑ•¸œ°(€€ŸbŸb»b«f+bŸbÄƒbŸfb£bŸfb¤œè€¡½½Í”„Á±…¸œ°(€€Ÿb»bßb¤ƒb¿bÇbŸbÏb«fœè€e½ÕÈÍÑÕ‘äÁ±…¸œ°(€€Ÿffb»b×bŸb¨ƒf#ff#bŸb¼ƒbŸfffbÇbÄƒb«bãfbÄƒffbœƒb£bçb¼ƒb«fbçf+fƒbŸfbŸbÓb«bÇbŸf¸œè€½ÕÉÍ”¹½Ñ•Ì…¹µ…Ñ•É¥…±ÌÝ¥±°…ÁÁ•…È¡•É”…™Ñ•Èå½ÕÈÍÕ‰ÍÉ¥ÁÑ¥½¸¥Ì…Ñ¥Ù…Ñ•¸œ°(€€ŸbÏb«bãfbÄƒbŸfbŸb»b«b£bŸbÇbŸb¨ƒf#bŸffb«bŸb›b°ƒff(ƒfbÃbœƒbŸffbÏf¸œè€e½ÕÈ•á…µÌ…¹É•ÍÕ±ÑÌÝ¥±°…ÁÁ•…È¡•É”¸œ°(€€Ÿb«bçb¿f+fƒbŸfb£f+bŸfbŸb¨ƒbçb£bÄƒbŸfb¿bçfœè€UÁ‘…Ñ”‘•Ñ…¥±ÌÑ¡É½Õ MÕÁÁ½ÉÐœ°(€€Ÿfb·fƒffbœƒffbÏbŸbçb¿b«fœè€]”…É”¡•É”Ñ¼¡•±Àœ°(€€ŸfffbÏbŸbçb¿b¤ƒff(ƒb«bÏb³f+fƒbŸfb¿b»f#fƒbf ƒbŸfbŸbÓb«bÇbŸfb0ƒbbÇbÏfƒbÇbÏbŸfb¤ƒffbbÏb«bŸbÀ¸œè€½È¡•±ÀÝ¥Ñ ±½¥¹œ¥¸½ÈÍÕ‰ÍÉ¥‰¥¹œ°Í•¹å½ÕÈÑ•…¡•È„µ•ÍÍ…”¸œ°(€€Ÿbçff#bŸfƒbŸfbÇbÏbŸfb¤œè€MÕ‰©•Ðœ°(€€ŸbŸfb«fbŸb×f+fœè€5•ÍÍ…”œ°(€€Ÿb—bÇbÏbŸfƒffb¿bçfœè€M•¹Ñ¼MÕÁÁ½ÉÐœ°(€€Ÿf#b×fb¨ƒbÇbÏbŸfb«fƒffbbÏb«bŸbÀ¸œè€e½ÕÈµ•ÍÍ…”¡…Ì‰••¸Í•¹ÐÑ¼Ñ¡”Ñ•…¡•È¸œ°(€€ŸbÇbÏbŸb›ff(ƒffbbÏb«bŸbÀœè€5äµ•ÍÍ…•ÌÑ¼Ñ¡”Ñ•…¡•Èœ°(€€Ÿb£bŸfb«bãbŸbÄƒbÇb¼ƒbŸfbbÏb«bŸbÀœè€]…¥Ñ¥¹œ™½ÈÑ¡”Ñ•…¡•ËŠeÌÉ•Á±äœ°(€€ŸbÇb¼ƒbŸfbbÏb«bŸbÀèœè€Q•…¡•ÈÉ•Á±äèœ°(€€ŸbÇb¼ƒbÏbŸb£fèœè€AÉ•Ù¥½ÕÌÉ•Á±äèœ°(€€ŸbŸfb«b ƒbÇb¼ƒbŸfbbÏb«bŸbÀœè€]É¥Ñ”„É•Á±äœ°(€€Ÿb—bÇbÏbŸfƒbŸfbÇb¼œè€M•¹É•Á±äœ°(€€Ÿfbœƒb«f#b³b¼ƒbÇbÏbŸb›fƒb¿bçf¸œè€9¼ÍÕÁÁ½ÉÐµ•ÍÍ…•Ì¸œ°(€€ŸbfbÓb˜ƒbŸb»b«b£bŸbÄƒbŸb»b«f+bŸbÄƒffƒfb«bçb¿b¼ƒbf ƒb×b´ƒf#b»bßbb0ƒb¯fƒbbÛfƒbŸfbbÏb›fb¤ƒf#bŸfbÓbÇf¸œè€É•…Ñ”„µÕ±Ñ¥Á±”µ¡½¥”½ÈÑÉÕ”½™…±Í”•á…´°…‘ÅÕ•ÍÑ¥½¹Ì°Ñ¡•¸ÁÕ‰±¥Í ¥Ð¸œ°(€€Ÿb—fbÓbŸb„ƒfbÏf#b¿b¤ƒbŸb»b«b£bŸbÄœè€É•…Ñ”•á…´‘É…™Ðœ°(€€ŸbŸbÏfƒbŸfbŸb»b«b£bŸbÄœè€á…´Ñ¥Ñ±”œ°(€€Ÿfb¯bŸfèƒbŸb»b«b£bŸbÄƒbŸff#b·b¿b¤ƒbŸfbf#ff$œè€á…µÁ±”èU¹¥Ð€Ä•á…´œ°(€€Ÿb«fƒb—fbÓbŸb„ƒfbÏf#b¿b¤ƒbŸfbŸb»b«b£bŸbÄ¸ƒbbÛfƒbŸfbbÏb›fb¤ƒb¯fƒbŸfbÓbÇf¸œè€á…´‘É…™ÐÉ•…Ñ•¸‘ÅÕ•ÍÑ¥½¹Ì°Ñ¡•¸ÁÕ‰±¥Í ¥Ð¸œ°(€€Ÿb—bÛbŸfb¤ƒbbÏb›fb¤œè€‘ÅÕ•ÍÑ¥½¹Ìœ°(€€Ÿb—bÛbŸfb¤ƒbÏb“bŸfœè€‘ÅÕ•ÍÑ¥½¸œ°(€€ŸfbÔƒbŸfbÏb“bŸfœè€EÕ•ÍÑ¥½¸œ°(€€Ÿff#bäƒbŸfbÏb“bŸfœè€EÕ•ÍÑ¥½¸ÑåÁ”œ°(€€ŸbŸb»b«f+bŸbÄƒffƒfb«bçb¿b¼œè€5Õ±Ñ¥Á±”¡½¥”œ°(€€Ÿb×b´ƒbf ƒb»bßbŒœè€QÉÕ”½È™…±Í”œ°(€€Ÿb×b´œè€QÉÕ”œ°(€€Ÿb»bßbŒœè€…±Í”œ°(€€ŸbŸfb»f+bŸbÄœè€=ÁÑ¥½¸œ°(€€ŸbŸfb—b³bŸb£b¤ƒbŸfb×b·f+b·b¤œè€½ÉÉ•Ð…¹ÍÝ•Èœ°(€€ŸbŸfb»f+bŸbÄƒbŸffb·b¿b¼œè€M•±•Ñ••á…´œ°(€€ŸbŸfbçfbŸfb¤œè€A½¥¹ÑÌœ°(€€Ÿb·fbàƒbŸfbÏb“bŸfœè€M…Ù”ÅÕ•ÍÑ¥½¸œ°(€€ŸbŸfb«b ƒbŸfb»f+bŸbÇbŸb¨ƒbŸfbbÇb£bçb¤ƒf#b·b¿b¼ƒbŸfb—b³bŸb£b¤ƒbŸfb×b·f+b·b¤¸œè€¹Ñ•È…±°™½ÕÈ½ÁÑ¥½¹Ì…¹Í•±•ÐÑ¡”½ÉÉ•Ð…¹ÍÝ•È¸œ°(€€ŸbbÛfƒbÏb“bŸff/bœƒf#bŸb·b¿f/bœƒbçff$ƒbŸfbffƒfb£fƒfbÓbÄƒbŸfbŸb»b«b£bŸbÄ¸œè€‘…Ð±•…ÍÐ½¹”ÅÕ•ÍÑ¥½¸‰•™½É”ÁÕ‰±¥Í¡¥¹œ¸œ°(€€Ÿb«fb¨ƒb—bÛbŸfb¤ƒbŸfbÏb“bŸfƒf#bŸfb—b³bŸb£b¤ƒbŸfb×b·f+b·b¤¸œè€EÕ•ÍÑ¥½¸…¹½ÉÉ•Ð…¹ÍÝ•È…‘‘•¸œ°(€€ŸfbÓbÄƒffbßfbŸb œè€AÕ‰±¥Í ™½ÈÍÑÕ‘•¹ÑÌœ°(€€Ÿb—f+fbŸfƒbŸffbÓbÄœè€U¹ÁÕ‰±¥Í œ°(€€ŸffbÓf#bÄœè€AÕ‰±¥Í¡•œ°(€€ŸfbÏf#b¿b¤œè€É…™Ðœ°(€€Ÿb«fƒfbÓbÄƒbŸfbŸb»b«b£bŸbÄƒffbßfbŸb ƒbŸfffbçfGff+f¸œè€á…´ÁÕ‰±¥Í¡•™½È…Ñ¥Ù”ÍÑÕ‘•¹ÑÌ¸œ°(€€Ÿb«fƒb—b»fbŸb„ƒbŸfbŸb»b«b£bŸbÄƒbçfƒbŸfbßfbŸb ¸œè€á…´¡¥‘‘•¸™É½´ÍÑÕ‘•¹ÑÌ¸œ°(€€Ÿfbœƒb«f#b³b¼ƒbŸb»b«b£bŸbÇbŸb¨ƒb£bçb¼¸œè€9¼•á…µÌå•Ð¸œ°(€€Ÿfbœƒb«f#b³b¼ƒbŸb»b«b£bŸbÇbŸb¨ƒb«bßbŸb£fƒbŸfb£b·b¬¸œè€9¼•á…µÌµ…Ñ å½ÕÈÍ•…É ¸œ°(€€Ÿfbœƒb«f#b³b¼ƒbŸb»b«b£bŸbÇbŸb¨ƒffbÓf#bÇb¤ƒfff#bŸb¿fƒbŸfffbçfGfb¤ƒb·bŸff+f/bœ¸œè€Q¡•É”…É”¹¼ÁÕ‰±¥Í¡••á…µÌ™½Èå½ÕÈ…Ñ¥Ù”½ÕÉÍ•Ì¸œ°(€€ŸbŸb£b·b¬ƒbçfƒbŸb»b«b£bŸbÄƒb£bŸfbŸbÏfœè€M•…É •á…µÌ‰ä¹…µ”œ°(€€ŸbŸb»b«b£bŸbÇbŸb¨ƒbŸfff#bŸb¼ƒbŸfffbçfGfb¤ƒfb¿f+f¸ƒb«f?b×b·b´ƒbbÏb›fb¤ƒbŸfbŸb»b«f+bŸbÄƒffƒfb«bçb¿b¼ƒf#bŸfb×b´ƒf#bŸfb»bßbŒƒb«ffbŸb›f+f/bœ¸œè€á…µÌ™½Èå½ÕÈ…Ñ¥Ù”½ÕÉÍ•Ì¸5Õ±Ñ¥Á±”µ¡½¥”…¹ÑÉÕ”½™…±Í”ÅÕ•ÍÑ¥½¹Ì…É”É…‘•…ÕÑ½µ…Ñ¥…±±ä¸œ°(€€ŸbŸb£b¿bŒƒbŸfbŸb»b«b£bŸbÄœè€MÑ…ÉÐ•á…´œ°(€€ŸbŸfbçf#b¿b¤ƒffbŸb»b«b£bŸbÇbŸb¨œè€	…¬Ñ¼•á…µÌœ°(€€Ÿb«b¿bÇf+b ƒf#fbÇbŸb³bçb¤œè€AÉ…Ñ¥”…¹É•Ù¥•Üœ°(€€Ÿbb³b ƒbçfƒb³ff+bäƒbŸfbbÏb›fb¤ƒb¯fƒbbÇbÏfƒbŸfbŸb»b«b£bŸbÄ¸œè€¹ÍÝ•È•Ù•ÉäÅÕ•ÍÑ¥½¸°Ñ¡•¸ÍÕ‰µ¥Ðå½ÕÈ•á…´¸œ°(€€Ÿb—bÇbÏbŸfƒbŸfbŸb»b«b£bŸbÄœè€MÕ‰µ¥Ð•á…´œ°(€€Ÿb³bŸbÇf4ƒbŸfb«b×b·f+b·Š˜œè€É…‘¥¹ŸŠ˜œ°(€€Ÿb«fƒb«bÏff+fƒbŸfbŸb»b«b£bŸbÄœè€á…´ÍÕ‰µ¥ÑÑ•œ°(€€Ÿb«fƒb—bÇbÏbŸfƒbŸfb—b³bŸb£bŸb¨¸œè€e½ÕÈ…¹ÍÝ•ÉÌ¡…Ù”‰••¸ÍÕ‰µ¥ÑÑ•¸œ°(€€ŸfbÃbœƒbŸfbŸb»b«b£bŸbÄƒfbœƒf+b·b«f#f(ƒbbÏb›fb¤ƒb£bçb¼¸œè€Q¡¥Ì•á…´¡…Ì¹¼ÅÕ•ÍÑ¥½¹Ìå•Ð¸œ°(€€Ÿfbœƒb«f#b³b¼ƒfffbŸb¨ƒb«bßbŸb£fƒbŸfb£b·b¬¸œè€9¼™¥±•Ìµ…Ñ å½ÕÈÍ•…É ¸œ°(€€ŸbŸffb«b ƒf#bŸfffb»b×bŸb¨ƒbŸfb«f(ƒbbÛbŸffbœƒbŸfbbÏb«bŸbÀƒffff#bŸb¼ƒbŸffbÓb«bÇfƒb£fbœ¸œè€	½½­Ì…¹¹½Ñ•Ì…‘‘•‰äå½ÕÈÑ•…¡•È™½Èå½ÕÈ•¹É½±±•½ÕÉÍ”¸œ°(€€ŸbŸbÇfbäƒfb«bŸb Aƒbf ƒffb»b×f/bœƒbf ƒffff/bœƒb«bçff+ff+f/bœƒff+bãfbÄƒffbßfbŸb ƒbŸfffbçfGff+fƒb£bŸffbŸb¿b¤¸œè€UÁ±½…„A‰½½¬°¹½Ñ•Ì°½È±•…É¹¥¹œÉ•Í½ÕÉ”™½È…Ñ¥Ù”ÍÑÕ‘•¹ÑÌ¸œ°(€€ŸbŸbÏfƒbŸffb«bŸb ƒbf ƒbŸffffœè€	½½¬½È™¥±”¹…µ”œ°(€€Ÿfb¯bŸfèƒfb«bŸb ƒbŸfb—fb³ff+bËf(ƒŠPƒbŸffb×fƒbŸfbf#fœè€á…µÁ±”è¹±¥Í ‰½½¬ƒŠPM•µ•ÍÑ•È€Äœ°(€€Ÿf#b×fƒfb»b«b×bÄœè€M¡½ÉÐ‘•ÍÉ¥ÁÑ¥½¸œ°(€€ŸbŸffffœè€¥±”œ°(€€Aƒbf A½Ý•ÉA½¥¹Ðƒbf ƒb×f#bÇb¤ƒ
+Üƒb·b«f$€ÈÔ5œè€A°A½Ý•ÉA½¥¹Ð°½È¥µ…”ƒ
+ÜÕÀÑ¼€ÈÔ5œ°(€€ŸbÇfbäƒb—ff$ƒbŸfffb«b£b¤œè€UÁ±½…Ñ¼±¥‰É…Éäœ°(€€Ÿb³bŸbÇf4ƒbŸfbÇfbçŠ˜œè€UÁ±½…‘¥¹ŸŠ˜œ°(€€Ÿb«fƒbÇfbäƒbŸffffƒf#b—bÛbŸfb«fƒb—ff$ƒffb«b£b¤ƒbŸfbßfbŸb ¸œè€¥±”ÕÁ±½…‘•Ñ¼Ñ¡”ÍÑÕ‘•¹Ð±¥‰É…Éä¸œ°(€€Ÿb·b³fƒbŸffffƒf+b³b ƒbfbœƒf+b«b³bŸf#bÈ€ÈÔ5¸œè€Q¡”™¥±”µÕÍÐ‰”€ÈÔ5½ÈÍµ…±±•È¸œ°(€€Ÿffƒb«f?bÇfbäƒfffbŸb¨ƒffffb«b£b¤ƒb£bçb¼¸œè€9¼™¥±•Ì¡…Ù”‰••¸…‘‘•Ñ¼Ñ¡”±¥‰É…Éäå•Ð¸œ°(€€Ÿfbœƒb«f#b³b¼ƒfffbŸb¨ƒfb«bŸb·b¤¸ƒbÏb«bãfbÄƒbŸffb«b ƒb£bçb¼ƒb«fbçf+fƒbŸbÓb«bÇbŸffƒf#b—bÛbŸfb«fbœƒffƒbŸfbbÏb«bŸbÀ¸œè€9¼™¥±•Ì…É”…Ù…¥±…‰±”å•Ð¸	½½­Ì…ÁÁ•…È¡•É”…™Ñ•Èå½ÕÈÍÕ‰ÍÉ¥ÁÑ¥½¸¥Ì…Ñ¥Ù…Ñ•…¹å½ÕÈÑ•…¡•È…‘‘ÌÑ¡•´¸œ°(€€Ÿfb«b´ƒbŸffffœè€=Á•¸™¥±”œ°(€€Ÿb·bÃfƒbŸffffœè€•±•Ñ”™¥±”œ°(€€Ÿb«fƒb·bÃfƒbŸffffƒffƒffb«b£b¤ƒbŸfbßfbŸb ¸œè€¥±”É•µ½Ù•™É½´Ñ¡”ÍÑÕ‘•¹Ð±¥‰É…Éä¸œ°(€€Ÿb«fƒb·bÃfƒbŸfbŸb»b«b£bŸbÄƒf#bbÏb›fb«fƒf#fb«bŸb›b³f¸œè€á…´°ÅÕ•ÍÑ¥½¹Ì°…¹É•ÍÕ±ÑÌ‘•±•Ñ•¸œ°(€€Ÿff#bŸffb¤ƒf#b«fbçf+fœè€ÁÁÉ½Ù”…¹…Ñ¥Ù…Ñ”œ°(€€ŸbÇfbØƒbŸfbßfb œè€I•©•ÐÉ•ÅÕ•ÍÐœ°(€€ŸbçbÇbØƒb×f#bÇb¤ƒbŸff#b×fœè€Y¥•ÜÉ••¥ÁÐœ°(€€Ÿfbœƒb«f#b³b¼ƒf#b×fbŸb¨ƒb£bŸfb«bãbŸbÄƒbŸffbÇbŸb³bçb¤¸œè€9¼É••¥ÁÑÌÝ…¥Ñ¥¹œ™½ÈÉ•Ù¥•Ü¸œ°(€€Ÿb«fb¨ƒbŸfff#bŸffb¤ƒf#b«fbçf+fƒbŸbÓb«bÇbŸfƒbŸfbßbŸfb ¸œè€ÁÁÉ½Ù•…¹…Ñ¥Ù…Ñ•Ñ¡”ÍÑÕ‘•¹ÐÍÕ‰ÍÉ¥ÁÑ¥½¸¸œ°(€€Ÿb«fƒbÇfbØƒbßfb ƒbŸfb¿fbä¸œè€A…åµ•¹ÐÉ•ÅÕ•ÍÐÉ•©•Ñ•¸œ°(€€Ÿb³bŸbÇf4ƒb«b·b¿f+b¬ƒbßfb ƒbŸfb¿fbçŠ˜œè€UÁ‘…Ñ¥¹œÁ…åµ•¹ÐÉ•ÅÕ•ÍÓŠ˜œ°(€€Ÿb³bŸbÇf4ƒbŸfb·fbãŠ˜œè€M…Ù¥¹ŸŠ˜œ°(€€Ÿb·fbàƒf#fb«bŸb£bçb¤œè€M…Ù”…¹½¹Ñ¥¹Õ”œ°(€€Ÿf+bÇb³f$ƒbŸfbŸfb«bãbŸbÇŠ˜œè€A±•…Í”Ý…¥ÓŠ˜œ°(€€Ÿb³bŸbÇf4ƒb—bÇbÏbŸfƒbŸfbßfb£Š˜œè€MÕ‰µ¥ÑÑ¥¹œÉ•ÅÕ•ÍÓŠ˜œ°(€€Ÿb³bŸbÇf4ƒbŸfb«b·f#f+fƒb—ff$½½±—Š˜œè€I•‘¥É•Ñ¥¹œÑ¼½½±—Š˜œ°(€€Ÿb«bçbÃfGbÄœè€½Õ±¹½Ðœ°(€€Ÿb«bçbÃfGbÇb¨œè€½Õ±¹½Ðœ°(€€Ÿb»bßbŒƒbëf+bÄƒfbçbÇf#fœè€U¹­¹½Ý¸•ÉÉ½Èœ°(€€ŸbŸb»b«bŸbÇf(ƒbŸfb£bŸfb¤ƒbŸfffbŸbÏb£b¤œè€¡½½Í”„Á±…¸œ°(€€Ÿb«b·b«bŸb°ƒfbÏbŸbçb¿b§b|ƒb«f#bŸb×fƒfbäƒbŸfbbÏb«bŸbÀœè€9••¡•±Àü½¹Ñ…Ðå½ÕÈÑ•…¡•Èœ°(€€ŸbŸfb«fb¨ƒfb¿b¤ƒbŸfbŸbÓb«bÇbŸfœè€MÕ‰ÍÉ¥ÁÑ¥½¸•áÁ¥É•œ°(€€ŸbŸbÓb«bÇbŸffƒbŸfbÓfbÇf(ƒbŸfb«ff$œè€e½ÕÈµ½¹Ñ¡±äÍÕ‰ÍÉ¥ÁÑ¥½¸¡…Ì•áÁ¥É•œ°(€€Ÿb«b³b¿f+b¼ƒbŸfbŸbÓb«bÇbŸfœè€I•¹•ÜÍÕ‰ÍÉ¥ÁÑ¥½¸œ°(€€Ÿb«b³b¿f+b¼ƒbŸfbŸbÓb«bÇbŸfƒbŸfbÓfbÇf(œè€I•¹•Üµ½¹Ñ¡±äÍÕ‰ÍÉ¥ÁÑ¥½¸œ°(€€Ÿb«f#ffGfƒbŸff#b×f#fƒb—ff$ƒbŸfb¿bÇf#bÌƒf#bŸfbŸb»b«b£bŸbÇbŸb¨ƒf#bŸfffb«b£b¤¸ƒb³b¿fGb¼ƒbŸbÓb«bÇbŸffƒbŸfbÓfbÇf(ƒf#bbÇbÏfƒbŸff#b×fb0ƒf#f+fbçfGfƒbŸfbbÏb«bŸbÀƒb¿b»f#ffƒb£bçb¼ƒbŸffbÇbŸb³bçb¤¸œè€•ÍÌÑ¼±•ÍÍ½¹Ì°•á…µÌ°…¹Ñ¡”±¥‰É…Éä¡…ÌÁ…ÕÍ•¸I•¹•Üå½ÕÈµ½¹Ñ¡±äÍÕ‰ÍÉ¥ÁÑ¥½¸…¹ÕÁ±½…Ñ¡”É••¥ÁÐ¸e½ÕÈÑ•…¡•ÈÝ¥±°É•ÍÑ½É”…•ÍÌ…™Ñ•ÈÉ•Ù¥•Ü¸œ°(€€Ÿf#b×f#fƒfffb·b«f#f$ƒbŸffb¿ff#bäƒffb¿b¤ƒbÓfbÄƒffƒb«bŸbÇf+b¸ƒbŸfff#bŸffb¤œè€•ÍÌÑ¼Á…¥½¹Ñ•¹Ð™½È½¹”µ½¹Ñ ™É½´…ÁÁÉ½Ù…°œ°(€€ŸbbÇbÏfƒbÇbÏbŸfb¤ƒffbbÏb«bŸbÀ¸œè€M•¹å½ÕÈÑ•…¡•È„µ•ÍÍ…”¸œ°(€€Ÿb¿bÇf#bÌƒffbãfb¤ƒffbŸb¿b¤ƒbŸffbëb¤ƒbŸfb—fb³ff+bËf+b¤ƒb·bÏb ƒbŸffffbŸb°ƒbŸfffbÏbßf+ff+b0ƒfbäƒfb«bŸb£bçb¤ƒbŸfbßbŸfb ƒf#bŸfb«b·bŸfbŸb¨ƒf#fbÇbŸb³bçb¤¸œè€=É…¹¥é•¹±¥Í ±•ÍÍ½¹Ì‰…Í•½¸Ñ¡”A…±•ÍÑ¥¹¥…¸ÕÉÉ¥Õ±Õ´°Ý¥Ñ ÍÑÕ‘•¹ÐÍÕÁÁ½ÉÐ°•á…µÌ°…¹É•Ù¥•Ü¸œ°(€€ŸbŸffb·fbãb¤œè€]…±±•Ðœ°(€€ŸbÇffœè€9Õµ‰•Èœ°(€€ŸfbŸffb¤œè€Õ±°œ°(€€ŸbŸff+f#fœè€Ñ½‘…äœ°(€€Ÿb£bçb¼œè€¥¸œ°(€€Ÿbf+bŸfœè€‘…åÌœ°(€€ŸbŸbÏfƒbŸffb¿bÇbÏb¤œè€M¡½½°¹…µ”œ°(€€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfb¿bÇf#bÌèœè€½Õ±¹½Ð±½…±•ÍÍ½¹Ìèœ°(€€Ÿb«bçbÃfGbÇb¨ƒb—bÛbŸfb¤ƒbŸfb¿bÇbÌèœè€½Õ±¹½Ð…‘±•ÍÍ½¸èœ°(€€Ÿb«bçbÃfGbÄƒb·bÃfƒbŸfb¿bÇbÌèœè€½Õ±¹½Ð‘•±•Ñ”±•ÍÍ½¸èœ°(€€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbßfb£bŸb¨ƒbŸfb¿fbäèœè€½Õ±¹½Ð±½…Á…åµ•¹ÐÉ•ÅÕ•ÍÑÌèœ°(€€Ÿb«bçbÃfGbÄƒb·fbàƒb£f+bŸfbŸb«fèœè€½Õ±¹½ÐÍ…Ù”å½ÕÈ‘•Ñ…¥±Ìèœ°(€€Ÿb«bçbÃfGbÄƒfb«b´ƒbŸff#b×fèœè€½Õ±¹½Ð½Á•¸Ñ¡”É••¥ÁÐèœ°(€€Ÿb«bçbÃfGbÄƒb£b¿b„ƒb«bÏb³f+fƒbŸfb¿b»f#fƒbçb£bÄ½½±”èœè€½Õ±¹½ÐÍÑ…ÉÐ½½±”Í¥¸µ¥¸èœ°(€€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfbßfbŸb èœè€½Õ±¹½Ð±½…ÍÑÕ‘•¹ÑÌèœ°(€€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfbŸb»b«b£bŸbÇbŸb¨èœè€½Õ±¹½Ð±½…•á…µÌèœ°(€€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfbbÏb›fb¤èœè€½Õ±¹½Ð±½…ÅÕ•ÍÑ¥½¹Ìèœ°(€€Ÿb«bçbÃfGbÄƒb«b·ff+fƒfffbŸb¨ƒbŸfffb«b£b¤èœè€½Õ±¹½Ð±½…±¥‰É…Éä™¥±•Ìèœ°(€€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfffb«b£b¤èœè€½Õ±¹½Ð±½…Ñ¡”±¥‰É…Éäèœ°(€€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfbŸb»b«b£bŸbÄèœè€½Õ±¹½Ð±½…Ñ¡”•á…´èœ°(€€Ÿb«bçbÃfGbÄƒb·bÃfƒbŸfbŸb»b«b£bŸbÄèœè€½Õ±¹½Ð‘•±•Ñ”Ñ¡”•á…´èœ°(€€Ÿb«bçbÃfGbÄƒb—bÛbŸfb¤ƒbŸfbÏb“bŸfèœè€½Õ±¹½Ð…‘Ñ¡”ÅÕ•ÍÑ¥½¸èœ°(€€Ÿb«bçbÃfGbÄƒbÇfbäƒbŸffb«bŸb ƒbf ƒbŸffffèœè€½Õ±¹½ÐÕÁ±½…Ñ¡”‰½½¬½È™¥±”èœ°(€€Ÿb«bçbÃfGbÄƒb·bÃfƒbŸffffèœè€½Õ±¹½Ð‘•±•Ñ”Ñ¡”™¥±”èœ°(€€Ÿb«bçbÃfGbÄƒb«b·b¿f+b¬ƒbŸfbŸb»b«b£bŸbÄèœè€½Õ±¹½ÐÕÁ‘…Ñ”Ñ¡”•á…´èœ°(€€Ÿb«bçbÃfGbÄƒb«b·b¿f+b¬ƒbŸfb·bÏbŸb èœè€½Õ±¹½ÐÕÁ‘…Ñ”Ñ¡”…½Õ¹Ðèœ°(€€Ÿb«bçbÃfGbÄƒb—bÇbÏbŸfƒbŸfb—b³bŸb£bŸb¨èœè€½Õ±¹½ÐÍÕ‰µ¥Ðå½ÕÈ…¹ÍÝ•ÉÌèœ°(€€Ÿb«bçbÃfGbÄƒfb«b´ƒbŸffffèœè€½Õ±¹½Ð½Á•¸Ñ¡”™¥±”èœ°(€€ŸbŸfbŸb»b«b£bŸbÄƒbŸffb·b¿b¼œè€M•±•Ñ••á…´œ°(€€ŸbŸb»b«bÄƒbŸffbŸb¿b¤œè€¡½½Í”„ÍÕ‰©•Ðœ°(€€ŸbŸbÏfƒbŸfbßbŸfb œè€MÑÕ‘•¹Ð¹…µ”œ°(€€ŸfbŸb«fƒb—bÛbŸff(œè€‘‘¥Ñ¥½¹…°Á¡½¹”œ°(€€Ÿf#bŸb«bÏbŸb œè€]¡…ÑÍÁÀœ°(€€Ÿb«fƒb—bÇbÏbŸfƒbÇbÏbŸfb¤ƒbŸbÏb«bçbŸb¿b¤ƒfffb¤ƒbŸffbÇf#bÄ¸œè€A…ÍÍÝ½ÉÉ•Í•Ð•µ…¥°Í•¹Ð¸œ°(€€Ÿb«fƒb—fbÓbŸb„ƒbŸfb·bÏbŸb ¸ƒbŸfb·bÔƒb£bÇf+b¿fƒfb«bff+b¿fb0ƒb¯fƒbÏb³fGfƒbŸfb¿b»f#f¸œè€½Õ¹ÐÉ•…Ñ•¸¡•¬å½ÕÈ•µ…¥°Ñ¼Ù•É¥™ä¥Ð°Ñ¡•¸±½œ¥¸¸œ°(€€Ÿb«bçb¿f+fƒbŸfbŸbÏfœè€‘¥Ð¹…µ”œ°(€€Ÿb·fbàƒbŸfbŸbÏfœè€M…Ù”¹…µ”œ°(€€Ÿb—fbëbŸb„œè€…¹•°œ°(€€Ÿb«bëf+f+bÄƒfffb¤ƒbŸffbÇf#bÄœè€¡…¹”Á…ÍÍÝ½Éœ°(€€Ÿfffb¤ƒbŸffbÇf#bÄƒbŸfb³b¿f+b¿b¤œè€9•ÜÁ…ÍÍÝ½Éœ°(€€Ÿb·bÃfƒb·bÏbŸb£f(ƒffbŸb›f+f/bœœè€A•Éµ…¹•¹Ñ±ä‘•±•Ñ”µä…½Õ¹Ðœ°(€€Ÿbb¿b»fƒfffb¤ƒbŸffbÇf#bÄƒbŸfb·bŸff+b¤¸ƒb£bçb¼ƒbŸfb«b·ffƒbŸfb«bãbÄ€ÌÀƒb¯bŸff+b¤ƒb¯fƒbffGb¼ƒbŸfb·bÃf¸œè€¹Ñ•Èå½ÕÈÕÉÉ•¹ÐÁ…ÍÍÝ½É¸™Ñ•ÈÙ•É¥™¥…Ñ¥½¸°Ý…¥Ð€ÌÀÍ•½¹‘Ì‰•™½É”½¹™¥Éµ¥¹œ‘•±•Ñ¥½¸¸œ°(€€Ÿfffb¤ƒbŸffbÇf#bÄƒbŸfb·bŸff+b¤œè€ÕÉÉ•¹ÐÁ…ÍÍÝ½Éœ°(€€ŸbŸfb«b·ffƒf#b£b¿b„ƒbŸfbçb¼ƒbŸfb«fbŸbËff(œè€Y•É¥™ä…¹ÍÑ…ÉÐ½Õ¹Ñ‘½Ý¸œ°(€€ŸbŸfb«ff$ƒbŸfbŸfb«bãbŸbÄ¸ƒf+ffffƒbŸfb‹fƒb«bff+b¼ƒbŸfb·bÃf¸œè€Q¡”Ý…¥Ð¥Ì½Ù•È¸e½Ô…¸¹½Ü½¹™¥É´‘•±•Ñ¥½¸¸œ°(€€Ÿb«bff+b¼ƒb·bÃfƒbŸfb·bÏbŸb œè€½¹™¥É´…½Õ¹Ð‘•±•Ñ¥½¸œ°(€€Ÿb³bŸbÇf4ƒb·bÃfƒbŸfb·bÏbŸb£Š˜œè€•±•Ñ¥¹œ…½Õ¹ÓŠ˜œ°(€€Ÿb³bŸbÇf4ƒb·bÃfƒbŸfb·bÏbŸb ƒbŸfb·bŸff+Š˜œè€•±•Ñ¥¹œÕÉÉ•¹Ð…½Õ¹ÓŠ˜œ°(€€Ÿb·bÃfƒbŸfb·bÏbŸb œè€•±•Ñ”…½Õ¹Ðœ°(€€Ÿb«b·b¿f+b¼ƒbŸfffƒff(ƒbŸffb«bŸb›b°œè€M•±•Ð…±°É•ÍÕ±ÑÌœ°(€€Ÿb«b·b¿f+b¼ƒffb·bÃfœè€M•±•Ð™½È‘•±•Ñ¥½¸œ°(€€Ÿb·bÃfƒbŸffb·b¿b¼œè€•±•Ñ”Í•±•Ñ•œ°(€€ŸbŸffb«b£ff(œè€I•µ…¥¹¥¹œœ°(€€Ÿb·bÏbŸb œè€…½Õ¹ÑÌœ°(€€ŸbÏf+b«fƒb·bÃfƒb·bÏbŸb£bŸb¨ƒffbŸb›f+f/bŸb0ƒf#bŸb·b¿f/bœƒb«ff ƒbŸfb‹b»bÇb0ƒfbäƒbŸfb«bãbŸbÄ€ÌÀƒb¯bŸff+b¤ƒfb£fƒffƒb·bÃf¸ƒfb«bŸb£bçb§b|œè€…½Õ¹ÑÌÝ¥±°‰”Á•Éµ…¹•¹Ñ±ä‘•±•Ñ•½¹”‰ä½¹”°Ý¥Ñ „€ÌÀµÍ•½¹Ý…¥Ð‰•™½É”•… ‘•±•Ñ¥½¸¸½¹Ñ¥¹Õ”üœ°(€€Ÿb«fƒb·bÃfƒb·bÏbŸb ƒbßbŸfb ¸œè€MÑÕ‘•¹Ð…½Õ¹Ð‘•±•Ñ•¸œ°(€€ŸbŸfbŸbÏfƒbŸffbŸffœè€Õ±°¹…µ”œ°(€€Ÿb£f+bŸfbŸb¨ƒbŸfb·bÏbŸb œè€½Õ¹Ð‘•Ñ…¥±Ìœ°(€€Ÿb«fƒb·fbàƒbŸfbŸbÏf¸œè€9…µ”Í…Ù•¸œ°(€€Ÿb«bçbÃfGbÄƒb·bÃfƒbŸfb·bÏbŸb èœè€½Õ±¹½Ð‘•±•Ñ”…½Õ¹Ðèœ°(€€Ÿb«bçbÃfGbÄƒb·fbàƒbŸfbŸbÏfèœè€½Õ±¹½ÐÍ…Ù”¹…µ”èœ°(€€Ÿb«bçbÃfGbÄƒb«bëf+f+bÄƒfffb¤ƒbŸffbÇf#bÄèœè€½Õ±¹½Ð¡…¹”Á…ÍÍÝ½Éèœ°(€€Ÿb«bçbÃfGbÄƒb·bÃfƒbŸfb·bÏbŸb œè€½Õ±¹½Ð‘•±•Ñ”…½Õ¹Ðœ°(€€Ÿfbœƒf+b«f#fbÄƒb£bÇf+b¼ƒb—ffb«bÇf#ff(ƒfb—bçbŸb¿b¤ƒbŸfb«b·ff¸œè€9¼•µ…¥°…‘‘É•ÍÌ¥Ì…Ù…¥±…‰±”™½ÈÁ…ÍÍÝ½ÉÙ•É¥™¥…Ñ¥½¸¸œ°(€€Ÿfffb¤ƒbŸffbÇf#bÄƒbëf+bÄƒb×b·f+b·b¤¸œè€%¹½ÉÉ•ÐÁ…ÍÍÝ½É¸œ°(€€Ÿb·bÃfƒb·bÏbŸb ƒbßbŸfb ƒffbŸb›f+f/bŸb|ƒbÏf+b£b¿bŒƒbŸfb«bãbŸbÄ€ÌÀƒb¯bŸff+b¤¸œè€A•Éµ…¹•¹Ñ±ä‘•±•Ñ”Ñ¡¥ÌÍÑÕ‘•¹Ð…½Õ¹Ðü€ÌÀµÍ•½¹½Õ¹Ñ‘½Ý¸Ý¥±°ÍÑ…ÉÐ¸œ°(€€Ÿ
+Üƒf#bŸb«bÏbŸb œè€Ÿ
+Ü]¡…ÑÍÁÀœ°(€€Ÿbb¿b»fƒb£bÇf+b¼ƒbŸfb·bÏbŸb œè€¹Ñ•Èå½ÕÈ…½Õ¹Ð•µ…¥°œ°(€€ŸbŸb»b«bÄƒfbëb¤ƒbŸfffb×b¤¸œè€¡½½Í”å½ÕÈÁ±…Ñ™½É´±…¹Õ…”¸œ°(€€ŸbŸbÏfb´ƒb£bŸfff#bŸfbÀƒbŸfffb£b¯fb¤ƒffb«b´ƒb×f#bÇb¤ƒbŸff#b×f¸œè€±±½ÜÁ½ÀµÕÁÌÑ¼Ù¥•ÜÑ¡”É••¥ÁÐ¸œ°(€€ŸbŸbÓb«bÇbŸfƒffbçfGfœè€Ñ¥Ù”ÍÕ‰ÍÉ¥ÁÑ¥½¸œ°(€€ŸbŸbÓb«bÇfƒff(ƒbŸfb£bŸfb¤œè€MÕ‰ÍÉ¥‰”Ñ¼Ñ¡¥ÌÁ±…¸œ°(€€ŸbŸfb£ffœè€	…¹¬œ°(€€ŸbŸfb«b·ffƒffƒbŸfbŸbÓb«bÇbŸfƒbŸfb·bŸff(œè€¡•­¥¹œå½ÕÈ…Ñ¥Ù”ÍÕ‰ÍÉ¥ÁÑ¥½¸œ°(€€ŸbŸfb«b·ffƒffƒbŸffffœè€¡•­¥¹œÑ¡”™¥±”œ°(€€ŸbŸfb¿bÇf#bÌƒb£bŸfb«bãbŸbÇfœè€e½ÕÈ±•ÍÍ½¹Ì…É”Ý…¥Ñ¥¹œœ°(€€ŸbŸfbÓbŸfbçf(œè€°µM¡…™¥”œ°(€€ŸbŸfbçf#b¿b¤ƒfffbŸb¿b¤œè€	…¬Ñ¼Ñ¡”½ÕÉÍ”œ°(€€Ÿb«bçfffƒffbãfœè€MÑ…ä½¸ÑÉ…¬œ°(€€Ÿb«fƒb—bÇbÏbŸfƒbŸfbÇb¼¸œè€I•Á±äÍ•¹Ð¸œ°(€€Ÿb«fƒb·bÃfƒbŸfb¿bÇbÌƒffƒbŸfffb×b¤¸ƒbŸfff+b¿f+f ƒbŸfbb×ff(ƒfbœƒbËbŸfƒff(	Õ¹¹äMÑÉ•…´¸œè€1•ÍÍ½¸É•µ½Ù•™É½´Ñ¡”Á±…Ñ™½É´¸Q¡”½É¥¥¹…°Ù¥‘•¼É•µ…¥¹Ì¥¸	Õ¹¹äMÑÉ•…´¸œ°(€€Ÿb«fƒb·fbàƒb£f+bŸfbŸb¨ƒbŸfb¿fbäƒf#bŸfbbÏbçbŸbÄ¸œè€A…åµ•¹Ð‘•Ñ…¥±Ì…¹ÁÉ¥•ÌÍ…Ù•¸œ°(€€Ÿb«fb¨ƒb—bÛbŸfb¤ƒbŸfb¿bÇbÌ¸œè€1•ÍÍ½¸…‘‘•¸œ°(€€Ÿb¿bÇbÌƒfb·ff(œè€AÉ½Ñ•Ñ•±•ÍÍ½¸œ°(€€Ÿb¿ff+fb¤ƒ
+Üœè€µ¥¸ƒ
+Üœ°(€€ŸbÇfbØœè€I•©•Ðœ°(€€ŸbÏb³fGfƒf#bŸb»b«bÄƒbŸfb£bŸfb¤œè€M¥¸ÕÀ…¹¡½½Í”„Á±…¸œ°(€€ŸbÛffƒbŸfbŸbÓb«bÇbŸfœè€%¹±Õ‘•Ý¥Ñ ÍÕ‰ÍÉ¥ÁÑ¥½¸œ°(€€ŸbßbŸfb œè€ÍÑÕ‘•¹Ðœ°(€€ŸbßbŸfb ƒbŸfb«f#b³f+ff(œè€Q…Ý©¥¡¤ÍÑÕ‘•¹Ðœ°(€€ŸfbŸb¿b¤ƒbŸfb—fb³ff+bËf(œè€¹±¥Í ½ÕÉÍ”œ°(€€ŸfbÇfbÈƒbŸfb¿bçfœè€!•±À•¹Ñ•Èœ°(€€ŸfbÏbœƒbŸfb»f+bÇb0œè€½½•Ù•¹¥¹œ°œ°(€€ŸfbçbŸf+fb¤ƒfb³bŸff+b¤œè€É•”ÁÉ•Ù¥•Üœ°(€€Ÿf#bÛbäƒbŸffbçbŸf+fb¤ƒ
+ÜƒfbçfGfMÕÁ…‰…Í”ƒfb«bÓbëf+fƒbŸfb·bÏbŸb£bŸb¨ƒf#bŸfb¿fbä¸œè€AÉ•Ù¥•Üµ½‘”ƒ
+Ü½¹¹•ÐMÕÁ…‰…Í”Ñ¼•¹…‰±”…½Õ¹ÑÌ…¹Á…åµ•¹ÑÌ¸œ°(€€ŸbßbŸfb ƒb£b¿f#fƒbŸbÏfœè€MÑÕ‘•¹ÐÝ¥Ñ¡½ÕÐ„¹…µ”œ°(€€ŸbçfbŸfb¤œè€Á½¥¹ÑÌœ°(€€Ÿfffœè€™¥±”œ°(€€Ÿfffƒb«bçff+ff(œè€1•…É¹¥¹œÉ•Í½ÕÉ”œ°(€€Ÿff#bŸbÇb¿fƒbŸfb¿bÇbŸbÏf+b¤œè€e½ÕÈ±•…É¹¥¹œÉ•Í½ÕÉ•Ìœ°(€€Ÿ
+Üƒbb³b ƒbçfƒb³ff+bäƒbŸfbbÏb›fb¤ƒb¯fƒbbÇbÏfƒbŸfbŸb»b«b£bŸbÄ¸œè€Ÿ
+Ü¹ÍÝ•È…±°ÅÕ•ÍÑ¥½¹Ì°Ñ¡•¸ÍÕ‰µ¥Ðå½ÕÈ•á…´¸œ°(€€ŸbŸb£b·b¬ƒbçfƒfb«bŸb ƒbf ƒfffœè€M•…É ‰½½­Ì½È™¥±•Ìœ°(€€ŸbŸbÏfb´ƒb£bŸfff#bŸfbÀƒbŸfffb£b¯fb¤ƒffb«b´ƒbŸffff¸œè€±±½ÜÁ½ÀµÕÁÌÑ¼½Á•¸Ñ¡”™¥±”¸œ°(€€Ÿb³bŸbÇf4ƒb·bÃfƒbŸfbŸb»b«b£bŸbÇŠ˜œè€•±•Ñ¥¹œ•á…·Š˜œ°(€€ŸbÏb“bŸfƒ
+Üœè€EÕ•ÍÑ¥½¸ƒ
+Üœ°(€€ŸŠ@ƒbŸfbçf#b¿b¤ƒffbŸb»b«b£bŸbÇbŸb¨œè€ŸŠ@	…¬Ñ¼•á…µÌœ°(€€ŸbŸfb—bçfbŸfbŸb¨œè€¹¹½Õ¹•µ•¹ÑÌœ°(€€Ÿb‹b»bÄƒbŸfb«b·b¿f+b¯bŸb¨œè€1…Ñ•ÍÐÕÁ‘…Ñ•Ìœ°(€€ŸbŸfb—bÓbçbŸbÇbŸb¨œè€9½Ñ¥™¥…Ñ¥½¹Ìœ°(€€ŸbŸfb¿bÇf#bÌƒf#bŸfbŸb»b«b£bŸbÇbŸb¨ƒf#bŸffffbŸb¨ƒf#bŸfb—bçfbŸfbŸb¨ƒbŸfb³b¿f+b¿b¤œè€9•Ü±•ÍÍ½¹Ì°•á…µÌ°™¥±•Ì°…¹…¹¹½Õ¹•µ•¹ÑÌœ°(€€Ÿb«fƒbÇfbäƒb¿bÇbÌƒb³b¿f+b¼œè€¹•Ü±•ÍÍ½¸Ý…ÌÕÁ±½…‘•œ°(€€Ÿb«fƒfbÓbÄƒbŸb»b«b£bŸbÄƒb³b¿f+b¼œè€¹•Ü•á…´Ý…ÌÁÕ‰±¥Í¡•œ°(€€Ÿb«fb¨ƒb—bÛbŸfb¤ƒfb«bŸb ƒbf ƒfffƒb¿bÇbŸbÏf(œè€¹•Ü‰½½¬½ÈÍÑÕ‘ä™¥±”Ý…Ì…‘‘•œ°(€€Ÿb—bçfbŸfƒb³b¿f+b¼ƒffƒbŸfbbÏb«bŸbÀœè€¹•Ü…¹¹½Õ¹•µ•¹Ð™É½´å½ÕÈÑ•…¡•Èœ°(€€ŸbŸfbÓbÄƒb«fb£f+ff/bœƒf+bãfbÄƒffbßfbŸb ƒff(ƒff#b·b¤ƒbŸfbßbŸfb ƒf#fbŸb›fb¤ƒbŸfb—bÓbçbŸbÇbŸb¨¸œè€A½ÍÐ…¸ÕÁ‘…Ñ”™½ÈÍÑÕ‘•¹ÑÌ½¸Ñ¡•¥È‘…Í¡‰½…É…¹¹½Ñ¥™¥…Ñ¥½¸±¥ÍÐ¸œ°(€€Ÿbçff#bŸfƒbŸfb—bçfbŸfœè€¹¹½Õ¹•µ•¹ÐÑ¥Ñ±”œ°(€€ŸfbÔƒbŸfb—bçfbŸfœè€¹¹½Õ¹•µ•¹ÐÑ•áÐœ°(€€Ÿfb¯bŸfèƒff#bçb¼ƒbŸfb·b×b¤ƒbŸfb³b¿f+b¿b¤œè€á…µÁ±”èQ¥µ”½˜Ñ¡”¹•áÐ±•ÍÍ½¸œ°(€€ŸbŸfb«b ƒbŸfb«fbŸb×f+fƒbŸfb«f(ƒb«bÇf+b¼ƒb—b£fbŸbèƒbŸfbßfbŸb ƒb£fbœœè€]É¥Ñ”Ñ¡”‘•Ñ…¥±Ìå½ÔÝ…¹ÐÍÑÕ‘•¹ÑÌÑ¼­¹½Üœ°(€€ŸfbÓbÄƒbŸfb—bçfbŸfœè€AÕ‰±¥Í …¹¹½Õ¹•µ•¹Ðœ°(€€Ÿb³bŸbÇf4ƒbŸffbÓbÇŠ˜œè€AÕ‰±¥Í¡¥¹ŸŠ˜œ°(€€Ÿb«fƒfbÓbÄƒbŸfb—bçfbŸfƒffbßfbŸb ¸œè€¹¹½Õ¹•µ•¹ÐÁÕ‰±¥Í¡•™½ÈÍÑÕ‘•¹ÑÌ¸œ°(€€Ÿb·bÃfƒbŸfb—bçfbŸfœè€•±•Ñ”…¹¹½Õ¹•µ•¹Ðœ°(€€Ÿfbœƒb«f#b³b¼ƒb—bçfbŸfbŸb¨ƒffbÓf#bÇb¤¸œè€9¼…¹¹½Õ¹•µ•¹ÑÌ¡…Ù”‰••¸ÁÕ‰±¥Í¡•¸œ°(€€Ÿfbœƒb«f#b³b¼ƒb«b·b¿f+b¯bŸb¨ƒb³b¿f+b¿b¤ƒb·bŸff+f/bœ¸œè€Q¡•É”…É”¹¼¹•ÜÕÁ‘…Ñ•ÌÉ¥¡Ð¹½Ü¸œ°(€€Ÿb³bŸbÇf4ƒb«b·ff+fƒbŸfb—bÓbçbŸbÇbŸb«Š˜œè€1½…‘¥¹œ¹½Ñ¥™¥…Ñ¥½¹ÏŠ˜œ°(€€Ÿbçb¿b¼ƒbŸfb—bçfbŸfbŸb¨œè€¹¹½Õ¹•µ•¹ÑÌœ°(€€Ÿfbœƒff(ƒb—bçfbŸfbŸb¨ƒb³b¿f+b¿b¤ƒb·bŸff+f/bœ¸ƒbÇbŸb³bäƒfbÃbœƒbŸffbÏfƒfbf(ƒb«b·b¿f+b¬ƒffƒbŸfbbÏb«bŸbÀ¸œè€Q¡•É”…É”¹¼…¹¹½Õ¹•µ•¹ÑÌÉ¥¡Ð¹½Ü¸¡•¬¡•É”™½ÈÕÁ‘…Ñ•Ì™É½´å½ÕÈÑ•…¡•È¸œ°(€€ŸbŸfb«bÏb³f+fƒbëf+bÄƒfb«bŸb´ƒb·bŸff+f/bœœè€¹É½±±µ•¹Ð¥ÌÕ¹…Ù…¥±…‰±”É¥¡Ð¹½Üœ°(€€Ÿfbœƒb«f#b³b¼ƒfbŸb¿b¤ƒffbÓf#bÇb¤ƒb×bŸfb·b¤ƒfb£b¿b„ƒbßfb ƒbŸfb¿fbä¸ƒb·b¿fGb¬ƒbŸfb×fb·b¤ƒbf ƒb«f#bŸb×fƒfbäƒbŸfbbÏb«bŸbÀ¸œè€Q¡•É”¥Ì¹¼ÁÕ‰±¥Í¡•½ÕÉÍ”…Ù…¥±…‰±”™½ÈÁ…åµ•¹Ð¸I•™É•Í Ñ¡”Á…”½È½¹Ñ…Ðå½ÕÈÑ•…¡•È¸œ°(€€Ÿb³bŸbÇf4ƒb«b·ff+fƒbŸffbŸb¿b§Š˜œè€1½…‘¥¹œ½ÕÉÍ—Š˜œ°(€€Ÿb³bŸbÇf4ƒfb«b´ƒb×fb·b¤ƒbŸfbŸbÓb«bÇbŸfƒbŸfb×b·f+b·b§Š˜œè€=Á•¹¥¹œÑ¡”½ÉÉ•ÐÍÕ‰ÍÉ¥ÁÑ¥½¸Á…—Š˜œ°(€€ŸbŸffbŸb¿b¤ƒbëf+bÄƒfb«bŸb·b¤ƒffbŸbÓb«bÇbŸfƒb·bŸff+f/bœœè€Q¡¥Ì½ÕÉÍ”¥Ì¹½Ð½Á•¸™½È•¹É½±±µ•¹Ðœ°)ô()½¹ÍÐ•¹±¥Í¡Q½É…‰¥Œ€ô¹•Ü5…ÀñÍÑÉ¥¹œ°ÍÑÉ¥¹œø ¤)™½È€¡½¹ÍÐm…É…‰¥Œ°•¹±¥Í¡t½˜=‰©•Ð¹•¹ÑÉ¥•Ì¡ÑÉ…¹Í±…Ñ¥½¹Ì¤¤ì(€¥˜€ …•¹±¥Í¡Q½É…‰¥Œ¹¡…Ì¡•¹±¥Í ¤¤•¹±¥Í¡Q½É…‰¥Œ¹Í•Ð¡•¹±¥Í °…É…‰¥Œ¤)ô()™Õ¹Ñ¥½¸ÑÉ…¹Í±…Ñ•å¹…µ¥Œ¡Ù…±Õ”èÍÑÉ¥¹œ°±…¹Õ…”è1…¹Õ…”¤èÍÑÉ¥¹œðÕ¹‘•™¥¹•ì(€¥˜€¡±…¹Õ…”€ôôô€•¸œ¤ì(€€€½¹ÍÐ‘å¹…µ¥AÉ•™¥á•ÌèÉÉ…äñmÍÑÉ¥¹œ°ÍÑÉ¥¹tø€ôl(€€€€€lŸb«bçbÃfGbÄƒb«b·ff+fƒbŸfb¿bÇf#bÌèœ°€½Õ±¹½Ð±½…±•ÍÍ½¹Ìèt°(€€€€€lŸb«bçbÃfGbÇb¨ƒb—bÛbŸfb¤ƒbŸfb¿bÇbÌèœ°€½Õ±¹½Ð…‘±•ÍÍ½¸èt°(€€€€€lŸb«bçbÃfGbÄƒb·bÃfƒbŸfb¿bÇbÌèœ°€½Õ±¹½Ð‘•±•Ñ”±•ÍÍ½¸èt°(€€€€€lŸb«bçbÃfGbÄƒb«b·ff+fƒbßfb£bŸb¨ƒbŸfb¿fbäèœ°€½Õ±¹½Ð±½…Á…åµ•¹ÐÉ•ÅÕ•ÍÑÌèt°(€€€€€lŸb«bçbÃfGbÄƒb·fbàƒb£f+bŸfbŸb«fèœ°€½Õ±¹½ÐÍ…Ù”å½ÕÈ‘•Ñ…¥±Ìèt°(€€€€€lŸb«bçbÃfGbÄƒfb«b´ƒbŸff#b×fèœ°€½Õ±¹½Ð½Á•¸Ñ¡”É••¥ÁÐèt°(€€€€€lŸb«bçbÃfGbÄƒb£b¿b„ƒb«bÏb³f+fƒbŸfb¿b»f#fƒbçb£bÄ½½±”èœ°€½Õ±¹½ÐÍÑ…ÉÐ½½±”Í¥¸µ¥¸èt°(€€€€€lŸb«bçbÃfGbÄƒb«b·b¿f+b¬ƒbŸfbßfb èœ°€½Õ±¹½ÐÕÁ‘…Ñ”Ñ¡”É•ÅÕ•ÍÐèt°(€€€€€lŸb«bçbÃfGbÄƒb«b·b¿f+b¬ƒbŸfb·bÏbŸb èœ°€½Õ±¹½ÐÕÁ‘…Ñ”Ñ¡”…½Õ¹Ðèt°(€€€€€lŸb«bçbÃfGbÄƒb«b·ff+fƒbŸfbßfbŸb èœ°€½Õ±¹½Ð±½…ÍÑÕ‘•¹ÑÌèt°(€€€€€lŸb«bçbÃfGbÄƒb—bÛbŸfb¤ƒbŸfbÏb“bŸfèœ°€½Õ±¹½Ð…‘Ñ¡”ÅÕ•ÍÑ¥½¸èt°(€€€€€lŸb«bçbÃfGbÄƒbÇfbäƒbŸffb«bŸb ƒbf ƒbŸffffèœ°€½Õ±¹½ÐÕÁ±½…Ñ¡”‰½½¬½È™¥±”èt°(€€€€€lŸb«bçbÃfGbÄƒb·bÃfƒbŸfbŸb»b«b£bŸbÄèœ°€½Õ±¹½Ð‘•±•Ñ”Ñ¡”•á…´èt°(€€€€€lŸb«bçbÃfGbÄƒb«b·ff+fƒbŸfbŸb»b«b£bŸbÇbŸb¨èœ°€½Õ±¹½Ð±½…•á…µÌèt°(€€€€€lŸb«bçbÃfGbÄƒb«b·ff+fƒbŸfbbÏb›fb¤èœ°€½Õ±¹½Ð±½…ÅÕ•ÍÑ¥½¹Ìèt°(€€€€€lŸb«bçbÃfGbÄƒb«b·ff+fƒfffbŸb¨ƒbŸfffb«b£b¤èœ°€½Õ±¹½Ð±½…±¥‰É…Éä™¥±•Ìèt°(€€€€€lŸb«bçbÃfGbÄƒb«b·ff+fƒbŸfffb«b£b¤èœ°€½Õ±¹½Ð±½…Ñ¡”±¥‰É…Éäèt°(€€€€€lŸb«bçbÃfGbÄƒb«b·ff+fƒbŸfbŸb»b«b£bŸbÄèœ°€½Õ±¹½Ð±½…Ñ¡”•á…´èt°(€€€€€lŸb«bçbÃfGbÄƒb·bÃfƒbŸffffèœ°€½Õ±¹½Ð‘•±•Ñ”Ñ¡”™¥±”èt°(€€€€€lŸb«bçbÃfGbÄƒb«b·b¿f+b¬ƒbŸfbŸb»b«b£bŸbÄèœ°€½Õ±¹½ÐÕÁ‘…Ñ”Ñ¡”•á…´èt°(€€€€€lŸb«bçbÃfGbÄƒb—bÇbÏbŸfƒbŸfb—b³bŸb£bŸb¨èœ°€½Õ±¹½ÐÍÕ‰µ¥Ðå½ÕÈ…¹ÍÝ•ÉÌèt°(€€€€€lŸb«bçbÃfGbÄƒfb«b´ƒbŸffffèœ°€½Õ±¹½Ð½Á•¸Ñ¡”™¥±”èt°(€€€t(€€€™½È€¡½¹ÍÐmÁÉ•™¥à°É•Á±…•µ•¹Ñt½˜‘å¹…µ¥AÉ•™¥á•Ì¤¥˜€¡Ù…±Õ”¹ÍÑ…ÉÑÍ]¥Ñ ¡ÁÉ•™¥à¤¤É•ÑÕÉ¸É•Á±…•µ•¹Ð€¬Ù…±Õ”¹Í±¥”¡ÁÉ•™¥à¹±•¹Ñ ¤(€€€½¹ÍÐ½¹™¥Éµ1•ÍÍ½¸€ôÙ…±Õ”¹µ…Ñ  ½{b·bÃfƒbŸfb¿bÇbÌƒ
+¬ ¸¬§
+ìƒffƒbŸfffb×b§b|¼¤(€€€¥˜€¡½¹™¥Éµ1•ÍÍ½¸¤É•ÑÕÉ¸•±•Ñ”±•ÍÍ½¸ƒŠp‘í½¹™¥Éµ1•ÍÍ½¹lÅu÷Št™É½´Ñ¡”Á±…Ñ™½É´üÍÍ½¥…Ñ•ÍÑÕ‘•¹ÐÁÉ½É•ÍÌ…¹™¥±•ÌÝ¥±°…±Í¼‰”É•µ½Ù•¸Q¡”½É¥¥¹…°Ù¥‘•¼Ý¥±°É•µ…¥¸¥¸	Õ¹¹äMÑÉ•…´¹€(€€€½¹ÍÐ½¹™¥Éµá…´€ôÙ…±Õ”¹µ…Ñ  ½{b·bÃfƒbŸfbŸb»b«b£bŸbÄƒ
+¬ ¸¬§
+ïb|¼¤(€€€¥˜€¡½¹™¥Éµá…´¤É•ÑÕÉ¸•±•Ñ”•á…´ƒŠp‘í½¹™¥Éµá…µlÅu÷Štü%ÑÌÅÕ•ÍÑ¥½¹Ì…¹…ÑÑ•µÁÐÉ•ÍÕ±ÑÌÝ¥±°…±Í¼‰”‘•±•Ñ•¹€(€€€½¹ÍÐ½¹™¥Éµ¥±”€ôÙ…±Õ”¹µ…Ñ  ½{b·bÃfƒbŸffffƒ
+¬ ¸¬§
+ïb|¼¤(€€€¥˜€¡½¹™¥Éµ¥±”¤É•ÑÕÉ¸•±•Ñ”™¥±”ƒŠp‘í½¹™¥Éµ¥±•lÅu÷Štý€(€ô(€¥˜€¡±…¹Õ…”€ôôô€…Èœ¤ì(€€€½¹ÍÐ‘å¹…µ¥AÉ•™¥á•ÌèÉÉ…äñmÍÑÉ¥¹œ°ÍÑÉ¥¹tø€ôl(€€€€€l½Õ±¹½Ð±½…±•ÍÍ½¹Ìèœ°€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfb¿bÇf#bÌèt°(€€€€€l½Õ±¹½Ð…‘±•ÍÍ½¸èœ°€Ÿb«bçbÃfGbÇb¨ƒb—bÛbŸfb¤ƒbŸfb¿bÇbÌèt°(€€€€€l½Õ±¹½Ð‘•±•Ñ”±•ÍÍ½¸èœ°€Ÿb«bçbÃfGbÄƒb·bÃfƒbŸfb¿bÇbÌèt°(€€€€€l½Õ±¹½Ð±½…Á…åµ•¹ÐÉ•ÅÕ•ÍÑÌèœ°€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbßfb£bŸb¨ƒbŸfb¿fbäèt°(€€€€€l½Õ±¹½ÐÍ…Ù”å½ÕÈ‘•Ñ…¥±Ìèœ°€Ÿb«bçbÃfGbÄƒb·fbàƒb£f+bŸfbŸb«fèt°(€€€€€l½Õ±¹½Ð½Á•¸Ñ¡”É••¥ÁÐèœ°€Ÿb«bçbÃfGbÄƒfb«b´ƒbŸff#b×fèt°(€€€€€l½Õ±¹½ÐÍÑ…ÉÐ½½±”Í¥¸µ¥¸èœ°€Ÿb«bçbÃfGbÄƒb£b¿b„ƒb«bÏb³f+fƒbŸfb¿b»f#fƒbçb£bÄ½½±”èt°(€€€€€l½Õ±¹½ÐÕÁ‘…Ñ”Ñ¡”É•ÅÕ•ÍÐèœ°€Ÿb«bçbÃfGbÄƒb«b·b¿f+b¬ƒbŸfbßfb èt°(€€€€€l½Õ±¹½ÐÕÁ‘…Ñ”Ñ¡”…½Õ¹Ðèœ°€Ÿb«bçbÃfGbÄƒb«b·b¿f+b¬ƒbŸfb·bÏbŸb èt°(€€€€€l½Õ±¹½Ð±½…ÍÑÕ‘•¹ÑÌèœ°€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfbßfbŸb èt°(€€€€€l½Õ±¹½Ð…‘Ñ¡”ÅÕ•ÍÑ¥½¸èœ°€Ÿb«bçbÃfGbÄƒb—bÛbŸfb¤ƒbŸfbÏb“bŸfèt°(€€€€€l½Õ±¹½ÐÕÁ±½…Ñ¡”‰½½¬½È™¥±”èœ°€Ÿb«bçbÃfGbÄƒbÇfbäƒbŸffb«bŸb ƒbf ƒbŸffffèt°(€€€€€l½Õ±¹½Ð‘•±•Ñ”Ñ¡”•á…´èœ°€Ÿb«bçbÃfGbÄƒb·bÃfƒbŸfbŸb»b«b£bŸbÄèt°(€€€€€l½Õ±¹½Ð±½…•á…µÌèœ°€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfbŸb»b«b£bŸbÇbŸb¨èt°(€€€€€l½Õ±¹½Ð±½…ÅÕ•ÍÑ¥½¹Ìèœ°€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfbbÏb›fb¤èt°(€€€€€l½Õ±¹½Ð±½…±¥‰É…Éä™¥±•Ìèœ°€Ÿb«bçbÃfGbÄƒb«b·ff+fƒfffbŸb¨ƒbŸfffb«b£b¤èt°(€€€€€l½Õ±¹½Ð±½…Ñ¡”±¥‰É…Éäèœ°€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfffb«b£b¤èt°(€€€€€l½Õ±¹½Ð±½…Ñ¡”•á…´èœ°€Ÿb«bçbÃfGbÄƒb«b·ff+fƒbŸfbŸb»b«b£bŸbÄèt°(€€€€€l½Õ±¹½Ð‘•±•Ñ”Ñ¡”™¥±”èœ°€Ÿb«bçbÃfGbÄƒb·bÃfƒbŸffffèt°(€€€€€l½Õ±¹½ÐÕÁ‘…Ñ”Ñ¡”•á…´èœ°€Ÿb«bçbÃfGbÄƒb«b·b¿f+b¬ƒbŸfbŸb»b«b£bŸbÄèt°(€€€€€l½Õ±¹½ÐÍÕ‰µ¥Ðå½ÕÈ…¹ÍÝ•ÉÌèœ°€Ÿb«bçbÃfGbÄƒb—bÇbÏbŸfƒbŸfb—b³bŸb£bŸb¨èt°(€€€€€l½Õ±¹½Ð½Á•¸Ñ¡”™¥±”èœ°€Ÿb«bçbÃfGbÄƒfb«b´ƒbŸffffèt°(€€€t(€€€™½È€¡½¹ÍÐmÁÉ•™¥à°É•Á±…•µ•¹Ñt½˜‘å¹…µ¥AÉ•™¥á•Ì¤¥˜€¡Ù…±Õ”¹ÍÑ…ÉÑÍ]¥Ñ ¡ÁÉ•™¥à¤¤É•ÑÕÉ¸É•Á±…•µ•¹Ð€¬Ù…±Õ”¹Í±¥”¡ÁÉ•™¥à¹±•¹Ñ ¤(€ô(€É•ÑÕÉ¸Õ¹‘•™¥¹•)ô()•áÁ½ÉÐ™Õ¹Ñ¥½¸ÑÉ…¹Í±…Ñ•Q•áÐ¡Ù…±Õ”èÍÑÉ¥¹œ°±…¹Õ…”è1…¹Õ…”¤èÍÑÉ¥¹œì(€½¹ÍÐ±•…‘¥¹œ€ôÙ…±Õ”¹µ…Ñ  ½yqÌ¨¼¤ü¹lÁt€üü€œœ(€½¹ÍÐÑÉ…¥±¥¹œ€ôÙ…±Õ”¹µ…Ñ  ½qÌ¨¼¤ü¹lÁt€üü€œœ(€½¹ÍÐ­•ä€ôÙ…±Õ”¹ÑÉ¥´ ¤(€¥˜€ …­•ä¤É•ÑÕÉ¸Ù…±Õ”(€½¹ÍÐÑÉ…¹Í±…Ñ•€ô±…¹Õ…”€ôôô€•¸œ(€€€€üÑÉ…¹Í±…Ñ¥½¹Ím­•åt€üüÑÉ…¹Í±…Ñ•å¹…µ¥Œ¡­•ä°±…¹Õ…”¤(€€€€è•¹±¥Í¡Q½É…‰¥Œ¹•Ð¡­•ä¤€üüÑÉ…¹Í±…Ñ•å¹…µ¥Œ¡­•ä°±…¹Õ…”¤(€É•ÑÕÉ¸ÑÉ…¹Í±…Ñ•€ü€‘í±•…‘¥¹ô‘íÑÉ…¹Í±…Ñ•‘ô‘íÑÉ…¥±¥¹õ€€èÙ…±Õ”)ô()™Õ¹Ñ¥½¸ÑÉ…¹Í±…Ñ•ÑÑÉ¥‰ÕÑ•Ì¡•±•µ•¹Ðè±•µ•¹Ð°±…¹Õ…”è1…¹Õ…”¤ì(€™½È€¡½¹ÍÐ…ÑÑÉ¥‰ÕÑ”½˜lÁ±…•¡½±‘•Èœ°€Ñ¥Ñ±”œ°€…É¥„µ±…‰•°t¤ì(€€€½¹ÍÐÙ…±Õ”€ô•±•µ•¹Ð¹•ÑÑÑÉ¥‰ÕÑ”¡…ÑÑÉ¥‰ÕÑ”¤(€€€¥˜€ …Ù…±Õ”¤½¹Ñ¥¹Õ”(€€€½¹ÍÐÑÉ…¹Í±…Ñ•€ôÑÉ…¹Í±…Ñ•Q•áÐ¡Ù…±Õ”°±…¹Õ…”¤(€€€¥˜€¡ÑÉ…¹Í±…Ñ•€„ôôÙ…±Õ”¤•±•µ•¹Ð¹Í•ÑÑÑÉ¥‰ÕÑ”¡…ÑÑÉ¥‰ÕÑ”°ÑÉ…¹Í±…Ñ•¤(€ô)ô()™Õ¹Ñ¥½¸ÑÉ…¹Í±…Ñ•9½‘”¡¹½‘”è9½‘”°±…¹Õ…”è1…¹Õ…”¤ì(€¥˜€¡¹½‘”¹¹½‘•QåÁ”€ôôô9½‘”¹QaQ}9=¤ì(€€€½¹ÍÐÙ…±Õ”€ô¹½‘”¹¹½‘•Y…±Õ”€üü€œœ(€€€½¹ÍÐÑÉ…¹Í±…Ñ•€ôÑÉ…¹Í±…Ñ•Q•áÐ¡Ù…±Õ”°±…¹Õ…”¤(€€€¥˜€¡ÑÉ…¹Í±…Ñ•€„ôôÙ…±Õ”¤¹½‘”¹¹½‘•Y…±Õ”€ôÑÉ…¹Í±…Ñ•(€€€É•ÑÕÉ¸(€ô(€¥˜€ „¡¹½‘”¥¹ÍÑ…¹•½˜±•µ•¹Ð¤ñð¹½‘”¹±½Í•ÍÐ m‘…Ñ„µ¹¼µÑÉ…¹Í±…Ñ•tœ¤¤É•ÑÕÉ¸(€ÑÉ…¹Í±…Ñ•ÑÑÉ¥‰ÕÑ•Ì¡¹½‘”°±…¹Õ…”¤(€™½È€¡½¹ÍÐ¡¥±½˜ÉÉ…ä¹™É½´¡¹½‘”¹¡¥±‘9½‘•Ì¤¤ÑÉ…¹Í±…Ñ•9½‘”¡¡¥±°±…¹Õ…”¤)ô()•áÁ½ÉÐ™Õ¹Ñ¥½¸±½…±¥é•½´¡É½½Ðè9½‘”°±…¹Õ…”è1…¹Õ…”¤ì(€ÑÉ…¹Í±…Ñ•9½‘”¡É½½Ð°±…¹Õ…”¤)ô()•áÁ½ÉÐ™Õ¹Ñ¥½¸™½Éµ…Ñ1½…±” ¤èÍÑÉ¥¹œì(€É•ÑÕÉ¸‘½Õµ•¹Ð¹‘½Õµ•¹Ñ±•µ•¹Ð¹±…¹œ€ôôô€•¸œ€ü€•¸µALœ€è€…ÈµALœ)ô
