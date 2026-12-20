@@ -1,1 +1,140 @@
-YªçŠx³¬uç%j·Â+ar‰ì¶ë•ë_¢ºŞjË"‚v›•ëÚ®&›•ëj¹âğjÇ^rV«yÜ"¶(Ën±é^µú+­æ¬²('i¹^½ªâi¹^°´´1•ĞÑ•…¡•ÉÌÍ•Ğ¡½Üµ…¹äÍÕ•ÍÍ™Õ°Í¥¸µ¥¹Ì„ÍÑÕ‘•¹Ğµ…äÕÍ”‰•™½É”„É•Í•Ğ¸(´´=¹±äÑ¡”¹•İ•ÍĞÍ•ÍÍ¥½¸É•µ…¥¹ÌÙ…±¥ìÉ•™É•Í¡¥¹œÑ¡…ĞÍ…µ”Í•ÍÍ¥½¸¥Ì™É•”¸()É•…Ñ”Ñ…‰±”¥˜¹½Ğ•á¥ÍÑÌÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌ€ (€ÍÑÕ‘•¹Ñ}¥ÕÕ¥ÁÉ¥µ…Éä­•äÉ•™•É•¹•ÌÁÕ‰±¥Œ¹ÁÉ½™¥±•Ì¡¥¤½¸‘•±•Ñ”…Í…‘”°(€±½¥¹}±¥µ¥Ğ¥¹Ñ••È¹½Ğ¹Õ±°‘•™…Õ±Ğ€Ä¡•¬€¡±½¥¹}±¥µ¥Ğ‰•Ñİ••¸€Ä…¹€ÈÀ¤°(€ÕÍ•‘}±½¥¹Ì¥¹Ñ••È¹½Ğ¹Õ±°‘•™…Õ±Ğ€À¡•¬€¡ÕÍ•‘}±½¥¹Ì€øô€À¤°(€ÕÁ‘…Ñ•‘}…ĞÑ¥µ•ÍÑ…µÁÑè¹½Ğ¹Õ±°‘•™…Õ±Ğ¹½Ü ¤(¤ì()¥¹Í•ÉĞ¥¹Ñ¼ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌ€¡ÍÑÕ‘•¹Ñ}¥°±½¥¹}±¥µ¥Ğ°ÕÍ•‘}±½¥¹Ì¤)Í•±•ĞÀ¹¥°€Ä°…Í”İ¡•¸¹Í•ÍÍ¥½¹}¥¥Ì¹Õ±°Ñ¡•¸€À•±Í”€Ä•¹)™É½´ÁÕ‰±¥Œ¹ÁÉ½™¥±•ÌÀ)±•™Ğ©½¥¸ÁÕ‰±¥Œ¹‘•Ù¥•}É•¥ÍÑÉ…Ñ¥½¹Ì½¸¹ÍÑÕ‘•¹Ñ}¥€ôÀ¹¥)İ¡•É”À¹É½±”€ô€ÍÑÕ‘•¹Ğœ)½¸½¹™±¥Ğ€¡ÍÑÕ‘•¹Ñ}¥¤‘¼¹½Ñ¡¥¹œì()…±Ñ•ÈÑ…‰±”ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌ•¹…‰±”É½Ü±•Ù•°Í•ÕÉ¥Ñäì)‘É½ÀÁ½±¥ä¥˜•á¥ÍÑÌ€‰Ñ•…¡•ÉÌÙ¥•ÜÍÑÕ‘•¹Ğ±½¥¸…•ÍÌˆ½¸ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌì)É•…Ñ”Á½±¥ä€‰Ñ•…¡•ÉÌÙ¥•ÜÍÑÕ‘•¹Ğ±½¥¸…•ÍÌˆ(€½¸ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌ™½ÈÍ•±•ĞÑ¼…ÕÑ¡•¹Ñ¥…Ñ•(€ÕÍ¥¹œ€¡ÁÕ‰±¥Œ¹¥Í}Ñ•…¡•È ¤¤ì)É•Ù½­”…±°½¸ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌ™É½´…¹½¸°…ÕÑ¡•¹Ñ¥…Ñ•ì)É…¹ĞÍ•±•Ğ½¸ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌÑ¼…ÕÑ¡•¹Ñ¥…Ñ•ì()É•…Ñ”½ÈÉ•Á±…”™Õ¹Ñ¥½¸ÁÕ‰±¥Œ¹±…¥µ}ÍÑÕ‘•¹Ñ}‘•Ù¥”¡Á}‘•Ù¥•}¡…Í Ñ•áĞ¤)É•ÑÕÉ¹ÌÑ•áĞ)±…¹Õ…”Á±ÁÍÅ°Í•ÕÉ¥Ñä‘•™¥¹•ÈÍ•ĞÍ•…É¡}Á…Ñ €ôÁÕ‰±¥Œ°…ÕÑ …Ì€)‘•±…É”(€Ù}ÕÍ•É}¥ÕÕ¥€èô…ÕÑ ¹Õ¥ ¤ì(€Ù}Í•ÍÍ¥½¹}¥ÕÕ¥€èô¹Õ±±¥˜¡…ÕÑ ¹©İĞ ¤€´øø€Í•ÍÍ¥½¹}¥œ°€œœ¤èéÕÕ¥ì(€Ù}É½±”Ñ•áĞì(€Ù}É•¥ÍÑ•É•‘}¡…Í Ñ•áĞì(€Ù}É•¥ÍÑ•É•‘}Í•ÍÍ¥½¸ÕÕ¥ì(€Ù}±½¥¹}±¥µ¥Ğ¥¹Ñ••Èì(€Ù}ÕÍ•‘}±½¥¹Ì¥¹Ñ••Èì)‰•¥¸(€¥˜Ù}ÕÍ•É}¥¥Ì¹Õ±°Ñ¡•¸(€€€É…¥Í”•á•ÁÑ¥½¸€M¥¸¥¸É•ÅÕ¥É•œÕÍ¥¹œ•ÉÉ½‘”€ô€œÈàÀÀÀœì(€•¹¥˜ì(€¥˜Á}‘•Ù¥•}¡…Í ¥Ì¹Õ±°½È±•¹Ñ ¡Á}‘•Ù¥•}¡…Í ¤€ğ€ÈÀ½È±•¹Ñ ¡Á}‘•Ù¥•}¡…Í ¤€ø€ÈÀÀÑ¡•¸(€€€É…¥Í”•á•ÁÑ¥½¸€%¹Ù…±¥‘•Ù¥”¥‘•¹Ñ¥™¥•ÈœÕÍ¥¹œ•ÉÉ½‘”€ô€œÈÈÀÈÌœì(€•¹¥˜ì(€¥˜Ù}Í•ÍÍ¥½¹}¥¥Ì¹Õ±°Ñ¡•¸(€€€É…¥Í”•á•ÁÑ¥½¸€½Õ±¹½ĞÙ•É¥™äÑ¡¥ÌÍ¥¸µ¥¸Í•ÍÍ¥½¸¸A±•…Í”Í¥¸¥¸……¥¸¸œÕÍ¥¹œ•ÉÉ½‘”€ô€œĞÈÔÀÄœì(€•¹¥˜ì((€Í•±•ĞÉ½±”¥¹Ñ¼Ù}É½±”™É½´ÁÕ‰±¥Œ¹ÁÉ½™¥±•Ìİ¡•É”¥€ôÙ}ÕÍ•É}¥ì(€¥˜Ù}É½±”¥Ì¹Õ±°Ñ¡•¸(€€€É…¥Í”•á•ÁÑ¥½¸€MÑÕ‘•¹ĞÁÉ½™¥±”¹½Ğ™½Õ¹œÕÍ¥¹œ•ÉÉ½‘”€ô€@ÀÀÀÈœì(€•±Í¥˜Ù}É½±”¥¸€ Ñ•…¡•Èœ°€…‘µ¥¸œ¤Ñ¡•¸(€€€É•ÑÕÉ¸Ù}É½±”ì(€•±Í¥˜Ù}É½±”€ğø€ÍÑÕ‘•¹ĞœÑ¡•¸(€€€É…¥Í”•á•ÁÑ¥½¸€U¹ÍÕÁÁ½ÉÑ•…½Õ¹ĞÑåÁ”œÕÍ¥¹œ•ÉÉ½‘”€ô€œĞÈÔÀÄœì(€•¹¥˜ì((€¥¹Í•ÉĞ¥¹Ñ¼ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌ¡ÍÑÕ‘•¹Ñ}¥¤Ù…±Õ•Ì€¡Ù}ÕÍ•É}¥¤(€½¸½¹™±¥Ğ€¡ÍÑÕ‘•¹Ñ}¥¤‘¼¹½Ñ¡¥¹œì(€Í•±•Ğ±½¥¹}±¥µ¥Ğ°ÕÍ•‘}±½¥¹Ì¥¹Ñ¼Ù}±½¥¹}±¥µ¥Ğ°Ù}ÕÍ•‘}±½¥¹Ì(€™É½´ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌİ¡•É”ÍÑÕ‘•¹Ñ}¥€ôÙ}ÕÍ•É}¥™½ÈÕÁ‘…Ñ”ì((€Í•±•Ğ‘•Ù¥•}¡…Í °Í•ÍÍ¥½¹}¥¥¹Ñ¼Ù}É•¥ÍÑ•É•‘}¡…Í °Ù}É•¥ÍÑ•É•‘}Í•ÍÍ¥½¸(€™É½´ÁÕ‰±¥Œ¹‘•Ù¥•}É•¥ÍÑÉ…Ñ¥½¹Ìİ¡•É”ÍÑÕ‘•¹Ñ}¥€ôÙ}ÕÍ•É}¥™½ÈÕÁ‘…Ñ”ì((€¥˜¹½Ğ™½Õ¹Ñ¡•¸(€€€¥˜Ù}ÕÍ•‘}±½¥¹Ì€øôÙ}±½¥¹}±¥µ¥ĞÑ¡•¸(€€€€€É…¥Í”•á•ÁÑ¥½¸€ŸbŸfb«fb¨ƒfbÇbŸb¨ƒb«bÏb³f+fƒbŸfb¿b»f#fƒbŸffbÏff#b·b¤¸ƒb«f#bŸb×fƒfbäƒbŸfbbÏb«bŸbÀƒffb«b´ƒbŸfb·bÏbŸb ƒfb³b¿b¿f/bœ¸œÕÍ¥¹œ•ÉÉ½‘”€ô€œĞÈÔÀÄœì(€€€•¹¥˜ì(€€€¥¹Í•ÉĞ¥¹Ñ¼ÁÕ‰±¥Œ¹‘•Ù¥•}É•¥ÍÑÉ…Ñ¥½¹Ì¡ÍÑÕ‘•¹Ñ}¥°‘•Ù¥•}¡…Í °Í•ÍÍ¥½¹}¥¤(€€€Ù…±Õ•Ì€¡Ù}ÕÍ•É}¥°Á}‘•Ù¥•}¡…Í °Ù}Í•ÍÍ¥½¹}¥¤ì(€€€ÕÁ‘…Ñ”ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌÍ•ĞÕÍ•‘}±½¥¹Ì€ôÕÍ•‘}±½¥¹Ì€¬€Ä°ÕÁ‘…Ñ•‘}…Ğ€ô¹½Ü ¤(€€€İ¡•É”ÍÑÕ‘•¹Ñ}¥€ôÙ}ÕÍ•É}¥ì(€€€É•ÑÕÉ¸€ÍÑÕ‘•¹Ğœì(€•¹¥˜ì((€¥˜Ù}É•¥ÍÑ•É•‘}Í•ÍÍ¥½¸€ôÙ}Í•ÍÍ¥½¹}¥Ñ¡•¸(€€€¥˜Ù}É•¥ÍÑ•É•‘}¡…Í ¥Ì‘¥ÍÑ¥¹Ğ™É½´Á}‘•Ù¥•}¡…Í Ñ¡•¸(€€€€€É…¥Í”•á•ÁÑ¥½¸€ŸfbÃbœƒbŸfb·bÏbŸb ƒfbÇb«b£bÜƒb£fb«b×fb´ƒb‹b»bÄ¸ƒb«f#bŸb×fƒfbäƒbŸfbbÏb«bŸbÀƒfb—bçbŸb¿b¤ƒbŸfbÏfbŸb´ƒb£b«bÏb³f+fƒbŸfb¿b»f#f¸œÕÍ¥¹œ•ÉÉ½‘”€ô€œĞÈÔÀÄœì(€€€•¹¥˜ì(€€€É•ÑÕÉ¸€ÍÑÕ‘•¹Ğœì(€•¹¥˜ì((€¥˜Ù}ÕÍ•‘}±½¥¹Ì€øôÙ}±½¥¹}±¥µ¥ĞÑ¡•¸(€€€É…¥Í”•á•ÁÑ¥½¸€ŸbŸfb«fb¨ƒfbÇbŸb¨ƒb«bÏb³f+fƒbŸfb¿b»f#fƒbŸffbÏff#b·b¤¸ƒb«f#bŸb×fƒfbäƒbŸfbbÏb«bŸbÀƒffb«b´ƒbŸfb·bÏbŸb ƒfb³b¿b¿f/bœ¸œÕÍ¥¹œ•ÉÉ½‘”€ô€œĞÈÔÀÄœì(€•¹¥˜ì((€ÕÁ‘…Ñ”ÁÕ‰±¥Œ¹‘•Ù¥•}É•¥ÍÑÉ…Ñ¥½¹Ì(€Í•Ğ‘•Ù¥•}¡…Í €ôÁ}‘•Ù¥•}¡…Í °Í•ÍÍ¥½¹}¥€ôÙ}Í•ÍÍ¥½¹}¥°É•¥ÍÑ•É•‘}…Ğ€ô¹½Ü ¤(€İ¡•É”ÍÑÕ‘•¹Ñ}¥€ôÙ}ÕÍ•É}¥ì(€ÕÁ‘…Ñ”ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌÍ•ĞÕÍ•‘}±½¥¹Ì€ôÕÍ•‘}±½¥¹Ì€¬€Ä°ÕÁ‘…Ñ•‘}…Ğ€ô¹½Ü ¤(€İ¡•É”ÍÑÕ‘•¹Ñ}¥€ôÙ}ÕÍ•É}¥ì(€É•ÑÕÉ¸€ÍÑÕ‘•¹Ğœì)•¹ì(ì()É•…Ñ”½ÈÉ•Á±…”™Õ¹Ñ¥½¸ÁÕ‰±¥Œ¹Ñ•…¡•É}Í•Ñ}ÍÑÕ‘•¹Ñ}±½¥¹}±¥µ¥Ğ¡Á}ÍÑÕ‘•¹Ñ}¥ÕÕ¥°Á}±½¥¹}±¥µ¥Ğ¥¹Ñ••È¤)É•ÑÕÉ¹Ì‰½½±•…¸)±…¹Õ…”Á±ÁÍÅ°Í•ÕÉ¥Ñä‘•™¥¹•ÈÍ•ĞÍ•…É¡}Á…Ñ €ôÁÕ‰±¥Œ°…ÕÑ …Ì€)‰•¥¸(€¥˜…ÕÑ ¹Õ¥ ¤¥Ì¹Õ±°½È¹½ĞÁÕ‰±¥Œ¹¥Í}Ñ•…¡•È ¤Ñ¡•¸(€€€É…¥Í”•á•ÁÑ¥½¸€Q•…¡•È…•ÍÌÉ•ÅÕ¥É•œÕÍ¥¹œ•ÉÉ½‘”€ô€œĞÈÔÀÄœì(€•¹¥˜ì(€¥˜Á}±½¥¹}±¥µ¥Ğ¥Ì¹Õ±°½ÈÁ}±½¥¹}±¥µ¥Ğ€ğ€Ä½ÈÁ}±½¥¹}±¥µ¥Ğ€ø€ÈÀÑ¡•¸(€€€É…¥Í”•á•ÁÑ¥½¸€1½¥¸±¥µ¥ĞµÕÍĞ‰”‰•Ñİ••¸€Ä…¹€ÈÀœÕÍ¥¹œ•ÉÉ½‘”€ô€œÈÈÀÈÌœì(€•¹¥˜ì(€¥˜¹½Ğ•á¥ÍÑÌ€¡Í•±•Ğ€Ä™É½´ÁÕ‰±¥Œ¹ÁÉ½™¥±•Ìİ¡•É”¥€ôÁ}ÍÑÕ‘•¹Ñ}¥…¹É½±”€ô€ÍÑÕ‘•¹Ğœ¤Ñ¡•¸(€€€É…¥Í”•á•ÁÑ¥½¸€MÑÕ‘•¹Ğ¹½Ğ™½Õ¹œÕÍ¥¹œ•ÉÉ½‘”€ô€@ÀÀÀÈœì(€•¹¥˜ì(€¥¹Í•ÉĞ¥¹Ñ¼ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌ¡ÍÑÕ‘•¹Ñ}¥°±½¥¹}±¥µ¥Ğ¤(€Ù…±Õ•Ì€¡Á}ÍÑÕ‘•¹Ñ}¥°Á}±½¥¹}±¥µ¥Ğ¤(€½¸½¹™±¥Ğ€¡ÍÑÕ‘•¹Ñ}¥¤‘¼ÕÁ‘…Ñ”(€Í•Ğ±½¥¹}±¥µ¥Ğ€ô•á±Õ‘•¹±½¥¹}±¥µ¥Ğ°ÕÁ‘…Ñ•‘}…Ğ€ô¹½Ü ¤ì(€É•ÑÕÉ¸ÑÉÕ”ì)•¹ì(ì()É•…Ñ”½ÈÉ•Á±…”™Õ¹Ñ¥½¸ÁÕ‰±¥Œ¹Ñ•…¡•É}É•Í•Ñ}ÍÑÕ‘•¹Ñ}‘•Ù¥”¡Á}ÍÑÕ‘•¹Ñ}¥ÕÕ¥¤)É•ÑÕÉ¹Ì‰½½±•…¸)±…¹Õ…”Á±ÁÍÅ°Í•ÕÉ¥Ñä‘•™¥¹•ÈÍ•ĞÍ•…É¡}Á…Ñ €ôÁÕ‰±¥Œ°…ÕÑ …Ì€)‰•¥¸(€¥˜…ÕÑ ¹Õ¥ ¤¥Ì¹Õ±°½È¹½ĞÁÕ‰±¥Œ¹¥Í}Ñ•…¡•È ¤Ñ¡•¸(€€€É…¥Í”•á•ÁÑ¥½¸€Q•…¡•È…•ÍÌÉ•ÅÕ¥É•œÕÍ¥¹œ•ÉÉ½‘”€ô€œĞÈÔÀÄœì(€•¹¥˜ì(€¥˜¹½Ğ•á¥ÍÑÌ€¡Í•±•Ğ€Ä™É½´ÁÕ‰±¥Œ¹ÁÉ½™¥±•Ìİ¡•É”¥€ôÁ}ÍÑÕ‘•¹Ñ}¥…¹É½±”€ô€ÍÑÕ‘•¹Ğœ¤Ñ¡•¸(€€€É…¥Í”•á•ÁÑ¥½¸€MÑÕ‘•¹Ğ¹½Ğ™½Õ¹œÕÍ¥¹œ•ÉÉ½‘”€ô€@ÀÀÀÈœì(€•¹¥˜ì(€‘•±•Ñ”™É½´ÁÕ‰±¥Œ¹‘•Ù¥•}É•¥ÍÑÉ…Ñ¥½¹Ìİ¡•É”ÍÑÕ‘•¹Ñ}¥€ôÁ}ÍÑÕ‘•¹Ñ}¥ì(€¥¹Í•ÉĞ¥¹Ñ¼ÁÕ‰±¥Œ¹ÍÑÕ‘•¹Ñ}±½¥¹}…•ÍÌ¡ÍÑÕ‘•¹Ñ}¥°ÕÍ•‘}±½¥¹Ì¤(€Ù…±Õ•Ì€¡Á}ÍÑÕ‘•¹Ñ}¥°€À¤(€½¸½¹™±¥Ğ€¡ÍÑÕ‘•¹Ñ}¥¤‘¼ÕÁ‘…Ñ”Í•ĞÕÍ•‘}±½¥¹Ì€ô€À°ÕÁ‘…Ñ•‘}…Ğ€ô¹½Ü ¤ì(€É•ÑÕÉ¸ÑÉÕ”ì)•¹ì(ì()É•Ù½­”…±°½¸™Õ¹Ñ¥½¸ÁÕ‰±¥Œ¹±…¥µ}ÍÑÕ‘•¹Ñ}‘•Ù¥”¡Ñ•áĞ¤™É½´ÁÕ‰±¥Œ°…¹½¸ì)É•Ù½­”…±°½¸™Õ¹Ñ¥½¸ÁÕ‰±¥Œ¹Ñ•…¡•É}Í•Ñ}ÍÑÕ‘•¹Ñ}±½¥¹}±¥µ¥Ğ¡ÕÕ¥°¥¹Ñ••È¤™É½´ÁÕ‰±¥Œ°…¹½¸ì)É•Ù½­”…±°½¸™Õ¹Ñ¥½¸ÁÕ‰±¥Œ¹Ñ•…¡•É}É•Í•Ñ}ÍÑÕ‘•¹Ñ}‘•Ù¥”¡ÕÕ¥¤™É½´ÁÕ‰±¥Œ°…¹½¸ì)É…¹Ğ•á•ÕÑ”½¸™Õ¹Ñ¥½¸ÁÕ‰±¥Œ¹±…¥µ}ÍÑÕ‘•¹Ñ}‘•Ù¥”¡Ñ•áĞ¤Ñ¼…ÕÑ¡•¹Ñ¥…Ñ•ì)É…¹Ğ•á•ÕÑ”½¸™Õ¹Ñ¥½¸ÁÕ‰±¥Œ¹Ñ•…¡•É}Í•Ñ}ÍÑÕ‘•¹Ñ}±½¥¹}±¥µ¥Ğ¡ÕÕ¥°¥¹Ñ••È¤Ñ¼…ÕÑ¡•¹Ñ¥…Ñ•ì)É…¹Ğ•á•ÕÑ”½¸™Õ¹Ñ¥½¸ÁÕ‰±¥Œ¹Ñ•…¡•É}É•Í•Ñ}ÍÑÕ‘•¹Ñ}‘•Ù¥”¡ÕÕ¥¤Ñ¼…ÕÑ¡•¹Ñ¥…Ñ•ì
+-- Let teachers set how many successful sign-ins a student may use before a reset.
+-- Only the newest session remains valid; refreshing that same session is free.
+
+create table if not exists public.student_login_access (
+  student_id uuid primary key references public.profiles(id) on delete cascade,
+  login_limit integer not null default 1 check (login_limit between 1 and 20),
+  used_logins integer not null default 0 check (used_logins >= 0),
+  updated_at timestamptz not null default now()
+);
+
+insert into public.student_login_access (student_id, login_limit, used_logins)
+select p.id, 1, case when d.session_id is null then 0 else 1 end
+from public.profiles p
+left join public.device_registrations d on d.student_id = p.id
+where p.role = 'student'
+on conflict (student_id) do nothing;
+
+alter table public.student_login_access enable row level security;
+drop policy if exists "teachers view student login access" on public.student_login_access;
+create policy "teachers view student login access"
+  on public.student_login_access for select to authenticated
+  using (public.is_teacher());
+revoke all on public.student_login_access from anon, authenticated;
+grant select on public.student_login_access to authenticated;
+
+create or replace function public.claim_student_device(p_device_hash text)
+returns text
+language plpgsql security definer set search_path = public, auth as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_session_id uuid := nullif(auth.jwt() ->> 'session_id', '')::uuid;
+  v_role text;
+  v_registered_hash text;
+  v_registered_session uuid;
+  v_login_limit integer;
+  v_used_logins integer;
+begin
+  if v_user_id is null then
+    raise exception 'Sign in required' using errcode = '28000';
+  end if;
+  if p_device_hash is null or length(p_device_hash) < 20 or length(p_device_hash) > 200 then
+    raise exception 'Invalid device identifier' using errcode = '22023';
+  end if;
+  if v_session_id is null then
+    raise exception 'Could not verify this sign-in session. Please sign in again.' using errcode = '42501';
+  end if;
+
+  select role into v_role from public.profiles where id = v_user_id;
+  if v_role is null then
+    raise exception 'Student profile not found' using errcode = 'P0002';
+  elsif v_role in ('teacher', 'admin') then
+    return v_role;
+  elsif v_role <> 'student' then
+    raise exception 'Unsupported account type' using errcode = '42501';
+  end if;
+
+  insert into public.student_login_access(student_id) values (v_user_id)
+  on conflict (student_id) do nothing;
+  select login_limit, used_logins into v_login_limit, v_used_logins
+  from public.student_login_access where student_id = v_user_id for update;
+
+  select device_hash, session_id into v_registered_hash, v_registered_session
+  from public.device_registrations where student_id = v_user_id for update;
+
+  if not found then
+    if v_used_logins >= v_login_limit then
+      raise exception 'Ø§Ù†ØªÙ‡Øª Ù…Ø±Ø§Øª ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø§Ù„Ù…Ø³Ù…ÙˆØ­Ø©. ØªÙˆØ§ØµÙ„ Ù…Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø° Ù„ÙØªØ­ Ø§Ù„Ø­Ø³Ø§Ø¨ Ù…Ø¬Ø¯Ø¯Ù‹Ø§.' using errcode = '42501';
+    end if;
+    insert into public.device_registrations(student_id, device_hash, session_id)
+    values (v_user_id, p_device_hash, v_session_id);
+    update public.student_login_access set used_logins = used_logins + 1, updated_at = now()
+    where student_id = v_user_id;
+    return 'student';
+  end if;
+
+  if v_registered_session = v_session_id then
+    if v_registered_hash is distinct from p_device_hash then
+      raise exception 'Ù‡Ø°Ø§ Ø§Ù„Ø­Ø³Ø§Ø¨ Ù…Ø±ØªØ¨Ø· Ø¨Ù…ØªØµÙØ­ Ø¢Ø®Ø±. ØªÙˆØ§ØµÙ„ Ù…Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø° Ù„Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ø³Ù…Ø§Ø­ Ø¨ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„.' using errcode = '42501';
+    end if;
+    return 'student';
+  end if;
+
+  if v_used_logins >= v_login_limit then
+    raise exception 'Ø§Ù†ØªÙ‡Øª Ù…Ø±Ø§Øª ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø§Ù„Ù…Ø³Ù…ÙˆØ­Ø©. ØªÙˆØ§ØµÙ„ Ù…Ø¹ Ø§Ù„Ø£Ø³ØªØ§Ø° Ù„ÙØªØ­ Ø§Ù„Ø­Ø³Ø§Ø¨ Ù…Ø¬Ø¯Ø¯Ù‹Ø§.' using errcode = '42501';
+  end if;
+
+  update public.device_registrations
+  set device_hash = p_device_hash, session_id = v_session_id, registered_at = now()
+  where student_id = v_user_id;
+  update public.student_login_access set used_logins = used_logins + 1, updated_at = now()
+  where student_id = v_user_id;
+  return 'student';
+end;
+$$;
+
+create or replace function public.teacher_set_student_login_limit(p_student_id uuid, p_login_limit integer)
+returns boolean
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  if auth.uid() is null or not public.is_teacher() then
+    raise exception 'Teacher access required' using errcode = '42501';
+  end if;
+  if p_login_limit is null or p_login_limit < 1 or p_login_limit > 20 then
+    raise exception 'Login limit must be between 1 and 20' using errcode = '22023';
+  end if;
+  if not exists (select 1 from public.profiles where id = p_student_id and role = 'student') then
+    raise exception 'Student not found' using errcode = 'P0002';
+  end if;
+  insert into public.student_login_access(student_id, login_limit)
+  values (p_student_id, p_login_limit)
+  on conflict (student_id) do update
+  set login_limit = excluded.login_limit, updated_at = now();
+  return true;
+end;
+$$;
+
+create or replace function public.teacher_reset_student_device(p_student_id uuid)
+returns boolean
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  if auth.uid() is null or not public.is_teacher() then
+    raise exception 'Teacher access required' using errcode = '42501';
+  end if;
+  if not exists (select 1 from public.profiles where id = p_student_id and role = 'student') then
+    raise exception 'Student not found' using errcode = 'P0002';
+  end if;
+  delete from public.device_registrations where student_id = p_student_id;
+  insert into public.student_login_access(student_id, used_logins)
+  values (p_student_id, 0)
+  on conflict (student_id) do update set used_logins = 0, updated_at = now();
+  return true;
+end;
+$$;
+
+revoke all on function public.claim_student_device(text) from public, anon;
+revoke all on function public.teacher_set_student_login_limit(uuid, integer) from public, anon;
+revoke all on function public.teacher_reset_student_device(uuid) from public, anon;
+grant execute on function public.claim_student_device(text) to authenticated;
+grant execute on function public.teacher_set_student_login_limit(uuid, integer) to authenticated;
+grant execute on function public.teacher_reset_student_device(uuid) to authenticated;

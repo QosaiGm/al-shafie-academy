@@ -1,1 +1,9 @@
-YªçŠx³¬uç%j·Â+ar‰ì¶ë•ë_¢ºŞjË"‚v›•ëÚ®&›•ëj¹âğjÇ^rV«yÜ"¶(Ën±é^µú+­æ¬²('i¹^½ªâi¹^±ÁÉ½©•Ñ}¥€ô€‰ÁÉ…Í™­½İ•±‰‰Ñ™±•áŒˆ()m™Õ¹Ñ¥½¹Ì¹‰Õ¹¹äµÁ±…å‰…­t(ŒQ¡”™Õ¹Ñ¥½¸Ù…±¥‘…Ñ•ÌÁ…¥É•ÅÕ•ÍÑÌ¥ÑÍ•±˜Í¼ÁÕ‰±¥ŒÁÉ•Ù¥•Ü±•ÍÍ½¹Ì…¸‰”Á±…å•…¹½¹åµ½ÕÍ±ä¸)Ù•É¥™å}©İĞ€ô™…±Í”()m™Õ¹Ñ¥½¹Ì¹‰Õ¹¹äµÕÁ±½…‘t(ŒQ¡”™Õ¹Ñ¥½¸…ÕÑ¡•¹Ñ¥…Ñ•ÌÑ¡”…±±•È…¹¡•­ÌÑ•…¡•È½…‘µ¥¸É½±”‰•™½É”É•ÑÕÉ¹¥¹œ„Í¥¹•ÕÁ±½…¸)Ù•É¥™å}©İĞ€ôÑÉÕ”
+project_id = "prcasfkowelbbtfclexc"
+
+[functions.bunny-playback]
+# The function validates paid requests itself so public preview lessons can be played anonymously.
+verify_jwt = false
+
+[functions.bunny-upload]
+# The function authenticates the caller and checks teacher/admin role before returning a signed upload.
+verify_jwt = true
