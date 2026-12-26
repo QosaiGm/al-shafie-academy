@@ -23,7 +23,7 @@ Deno.serve(async req => {
   if (typeof lesson_id !== 'string') return json({ error: 'Invalid lesson identifier' }, 400)
 
   const { data: lesson } = await db.from('lessons')
-    .select('id,course_id,semester,bunny_video_id,status,is_preview')
+    .select('id,course_id,semester,academic_branch,bunny_video_id,status,is_preview')
     .eq('id', lesson_id).maybeSingle()
   if (!lesson || lesson.status !== 'published' || !lesson.bunny_video_id) return json({ error: 'Lesson unavailable' }, 404)
   const videoId = lesson.bunny_video_id.trim()
@@ -43,20 +43,25 @@ Deno.serve(async req => {
   // still require a real, approved student session and active enrollment.
   if (!lesson.is_preview) {
     if (!user) return json({ error: 'سجّل الدخول واشترك لمشاهدة هذا الدرس.' }, 401)
-    const [{ data: profile }, { data: subscription }, { data: device }] = await Promise.all([
-      db.from('profiles').select('role,status').eq('id', user.id).maybeSingle(),
-      db.from('semester_subscriptions').select('status,installments_paid,grace_until').eq('student_id', user.id).eq('course_id', lesson.course_id).eq('semester', lesson.semester).maybeSingle(),
+    const [{ data: profile }, { data: subscriptions }, { data: device }] = await Promise.all([
+      db.from('profiles').select('role,status,academic_branch').eq('id', user.id).maybeSingle(),
+      db.from('semester_subscriptions').select('status,installments_paid,installment_count,academic_branch,grace_until').eq('student_id', user.id).eq('course_id', lesson.course_id).eq('semester', lesson.semester),
       db.from('device_registrations').select('session_id').eq('student_id', user.id).maybeSingle(),
     ])
     if (!profile) return json({ error: 'Student profile not found.' }, 403)
     if (!['teacher', 'admin'].includes(profile.role)) {
       if (!device?.session_id || device.session_id !== sessionIdFromAuthorization(authorization)) return json({ error: 'تواصل مع الأستاذ لإعادة السماح بتسجيل الدخول.' }, 403)
       if (profile.status !== 'approved') return json({ error: 'حسابك بانتظار موافقة الأستاذ.' }, 403)
+      const branch = ['literary', 'arts', 'أدبي', 'ادبي'].includes((profile.academic_branch ?? '').trim().toLocaleLowerCase()) ? 'literary' : 'scientific'
+      if (lesson.academic_branch && lesson.academic_branch !== 'all' && lesson.academic_branch !== branch) return json({ error: 'هذا الدرس مخصص للفرع الآخر.' }, 403)
+      const subscription = subscriptions?.find(row => row.academic_branch === branch)
       if (!subscription) return json({ error: 'سجّل واشترك في هذا الفصل لمشاهدة الدرس.' }, 403)
-      const fullyPaid = subscription.status === 'completed' && subscription.installments_paid === 3
+      if (subscription.academic_branch !== branch) return json({ error: 'لا يوجد اشتراك لهذا الفرع.' }, 403)
+      const installmentCount = Number(subscription.installment_count ?? 3)
+      const fullyPaid = subscription.status === 'completed' && subscription.installments_paid === installmentCount
       const withinGrace = subscription.status === 'active' && subscription.installments_paid > 0 && subscription.grace_until && Date.parse(subscription.grace_until) >= Date.now()
-      const { data: submittedInstallment } = !fullyPaid && subscription.installments_paid < 3 && subscription.grace_until
-        ? await db.from('payment_submissions').select('id').eq('student_id', user.id).eq('course_id', lesson.course_id).eq('study_plan', lesson.semester).eq('installment_number', subscription.installments_paid + 1).eq('status', 'submitted').lte('created_at', subscription.grace_until).limit(1).maybeSingle()
+      const { data: submittedInstallment } = !fullyPaid && subscription.installments_paid < installmentCount && subscription.grace_until
+        ? await db.from('payment_submissions').select('id').eq('student_id', user.id).eq('course_id', lesson.course_id).eq('study_plan', lesson.semester).eq('academic_branch', branch).eq('installment_number', subscription.installments_paid + 1).eq('status', 'submitted').lte('created_at', subscription.grace_until).limit(1).maybeSingle()
         : { data: null }
       if (!fullyPaid && !withinGrace && !submittedInstallment) return json({ error: 'توقف الوصول لهذا الفصل لانتهاء مهلة القسط. أرسل الوصل وانتظر مراجعة الأستاذ.' }, 403)
     }
@@ -78,3 +83,4 @@ async function sha256Hex(value: string) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
   return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('')
 }
+
