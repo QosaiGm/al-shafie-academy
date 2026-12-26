@@ -9,20 +9,26 @@ Deno.serve(async req=>{
  const url=Deno.env.get('SUPABASE_URL')!,admin=createClient(url,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!),caller=createClient(url,Deno.env.get('SUPABASE_ANON_KEY')!,{global:{headers:{Authorization:authorization}}})
  const {data:{user},error:authError}=await caller.auth.getUser();if(authError||!user)return json({error:'Invalid session'},401)
  const {exam_id,answers}=await req.json();if(typeof exam_id!=='string'||!answers||typeof answers!=='object'||Array.isArray(answers))return json({error:'Invalid submission'},400)
- const {data:exam}=await admin.from('exams').select('id,course_id,semester,published').eq('id',exam_id).single();if(!exam?.published)return json({error:'Exam is unavailable'},404)
- const {data:profile}=await admin.from('profiles').select('role,status').eq('id',user.id).single()
+ const {data:exam}=await admin.from('exams').select('id,course_id,semester,academic_branch,open_access,published').eq('id',exam_id).single();if(!exam?.published)return json({error:'Exam is unavailable'},404)
+ const {data:profile}=await admin.from('profiles').select('role,status,academic_branch').eq('id',user.id).single()
+ if(!profile)return json({error:'Student profile not found'},403)
  if(!['teacher','admin'].includes(profile?.role??'')){
   const {data:device}=await admin.from('device_registrations').select('session_id').eq('student_id',user.id).maybeSingle()
   if(!device?.session_id||device.session_id!==sessionIdFromAuthorization(authorization))return json({error:'Teacher reset required before signing in again'},403)
-  if(profile?.status!=='approved')return json({error:'Account approval required'},403)
-  const {data:subscription}=await admin.from('semester_subscriptions').select('status,installments_paid,grace_until').eq('student_id',user.id).eq('course_id',exam.course_id).eq('semester',exam.semester).maybeSingle()
-  if(!subscription)return json({error:'Active semester subscription required'},403)
-  const fullyPaid=subscription.status==='completed'&&subscription.installments_paid===3
-  const withinGrace=subscription.status==='active'&&subscription.installments_paid>0&&subscription.grace_until&&Date.parse(subscription.grace_until)>=Date.now()
-  const {data:submittedInstallment}=!fullyPaid&&subscription.installments_paid<3&&subscription.grace_until
-   ?await admin.from('payment_submissions').select('id').eq('student_id',user.id).eq('course_id',exam.course_id).eq('study_plan',exam.semester).eq('installment_number',subscription.installments_paid+1).eq('status','submitted').lte('created_at',subscription.grace_until).limit(1).maybeSingle()
-   :{data:null}
-  if(!fullyPaid&&!withinGrace&&!submittedInstallment)return json({error:'Semester access paused after the installment grace period'},403)
+  if(profile?.status==='suspended'||(!exam.open_access&&profile?.status!=='approved'))return json({error:'Account approval required'},403)
+  const branch=['literary','arts','أدبي','ادبي'].includes((profile.academic_branch??'').trim().toLocaleLowerCase())?'literary':'scientific'
+  if(exam.academic_branch&&exam.academic_branch!=='all'&&exam.academic_branch!==branch)return json({error:'This exam is for the other academic branch'},403)
+  if(!exam.open_access){
+   const {data:subscription}=await admin.from('semester_subscriptions').select('status,installments_paid,installment_count,academic_branch,grace_until').eq('student_id',user.id).eq('course_id',exam.course_id).eq('semester',exam.semester).eq('academic_branch',branch).maybeSingle()
+   if(!subscription)return json({error:'Active semester subscription required'},403)
+   const installmentCount=Number(subscription.installment_count??3)
+   const fullyPaid=subscription.status==='completed'&&subscription.installments_paid===installmentCount
+   const withinGrace=subscription.status==='active'&&subscription.installments_paid>0&&subscription.grace_until&&Date.parse(subscription.grace_until)>=Date.now()
+   const {data:submittedInstallment}=!fullyPaid&&subscription.installments_paid<installmentCount&&subscription.grace_until
+    ?await admin.from('payment_submissions').select('id').eq('student_id',user.id).eq('course_id',exam.course_id).eq('study_plan',exam.semester).eq('academic_branch',branch).eq('installment_number',subscription.installments_paid+1).eq('status','submitted').lte('created_at',subscription.grace_until).limit(1).maybeSingle()
+    :{data:null}
+   if(!fullyPaid&&!withinGrace&&!submittedInstallment)return json({error:'Semester access paused after the installment grace period'},403)
+  }
  }
  const {data:questions,error}=await admin.from('exam_questions').select('id,marks,question_type,question_options(option_text)').eq('exam_id',exam_id)
  if(error||!questions?.length)return json({error:'Exam has no questions'},400)
@@ -42,3 +48,4 @@ Deno.serve(async req=>{
  if(saved.error){await admin.from('exam_attempts').delete().eq('id',attempt.id);return json({error:'Could not save exam answers'},500)}
  return json({attempt_id:attempt.id,score:attempt.score,submitted_at:attempt.submitted_at})
 })
+
