@@ -143,4 +143,43 @@ html,body,#root{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
   .course-art-copy h1{font-size:clamp(20px,7vw,30px)}
   .install-app-button span{display:none}
 }
+/* Balanced revision checkout and teacher dashboard grids. */
+.revision-plan-list{display:grid;gap:14px;margin-top:18px}
+.revision-plan-card{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:14px;padding:18px 20px;border:1px solid #dce9ec;border-radius:16px;background:linear-gradient(145deg,#fff,#f8fbfc);box-shadow:0 8px 24px #173d4208}
+.revision-plan-card>.revision-plan-icon{display:grid;place-items:center;width:44px;height:44px;margin:0;border-radius:14px;background:#e8f5f6;color:#078f98}
+.revision-plan-body{display:grid;gap:10px;min-width:0}
+.revision-plan-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;min-width:0}
+.revision-plan-heading>div{display:grid;gap:5px;min-width:0}
+.revision-plan-heading b{font-size:15px;color:#173b43}
+.revision-plan-heading small,.revision-plan-window{color:#71898b;font-size:11px;line-height:1.6}
+.revision-plan-price{flex:none;padding:8px 12px;border:1px solid #d7e9eb;border-radius:999px;background:#f0f8f8;color:#087f88;font-size:12px;white-space:nowrap}
+.revision-plan-body>p{margin:0;color:#526e72;font-size:12px;line-height:1.75;white-space:pre-wrap}
+.revision-plan-action{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin-top:2px}
+.revision-receipt-field{display:grid;gap:6px;min-width:0;color:#31595e;font-size:11px;font-weight:700}
+.revision-receipt-field input{width:100%;min-width:0;min-height:42px;padding:6px 8px;border:1px solid #d5e5e7;border-radius:10px;background:#fff;color:#46666b;font:inherit;font-size:11px;box-sizing:border-box}
+.revision-receipt-field input::file-selector-button{min-height:28px;margin-inline-end:9px;padding:5px 10px;border:0;border-radius:7px;background:#e8f5f6;color:#087f88;font:inherit;font-weight:700;cursor:pointer}
+.revision-receipt-field>small{overflow:hidden;color:#71898b;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.revision-plan-action>.button{min-height:42px;align-self:end;white-space:nowrap}
+.revision-plan-status{width:fit-content;padding:9px 13px;border-radius:10px;font-size:11px;font-weight:700}
+.revision-plan-status.active{background:#e9f6ec;color:#31784a}
+.revision-plan-status.pending{background:#eaf5f6;color:#087f88}
+.teacher-dashboard{width:min(100%,1360px);margin-inline:auto}
+.teacher-dashboard-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.teacher-tab{width:100%;min-height:58px;box-sizing:border-box}
+.teacher-dashboard-content>.admin-section{width:100%;padding:clamp(16px,2vw,24px);box-sizing:border-box}
+.teacher-dashboard-content .teacher-section-head{align-items:center;flex-wrap:wrap}
+.teacher-dashboard-content .course-form{align-items:end;gap:14px}
+.teacher-dashboard-content .course-form>label{min-width:0}
+.teacher-dashboard-content .exam-admin-row{align-items:center;flex-wrap:wrap}
+.teacher-dashboard-content .exam-admin-row>div{flex:1 1 300px;min-width:0}
+html[data-theme="dark"] .revision-plan-card{border-color:#2b4246;background:#18282b;color:#e5eeee}
+html[data-theme="dark"] .revision-plan-heading b{color:#e5eeee}
+html[data-theme="dark"] .revision-plan-heading small,html[data-theme="dark"] .revision-plan-window,html[data-theme="dark"] .revision-plan-body>p,html[data-theme="dark"] .revision-receipt-field>small{color:#b5c9ca}
+html[data-theme="dark"] .revision-plan-price,html[data-theme="dark"] .revision-plan-status.pending{border-color:#385255;background:#20383b;color:#77d5d8}
+html[data-theme="dark"] .revision-plan-status.active{background:#203a2d;color:#9ce2b1}
+html[data-theme="dark"] .revision-receipt-field{color:#d4e3e4}
+html[data-theme="dark"] .revision-receipt-field input{border-color:#385255;background:#101c1e;color:#e5eeee}
+html[data-theme="dark"] .revision-receipt-field input::file-selector-button{background:#20383b;color:#77d5d8}
+@media(max-width:760px){.teacher-dashboard-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.teacher-tab{min-height:52px;padding:10px}.teacher-dashboard-content>.admin-section{padding:15px}.revision-plan-card{padding:14px}.revision-plan-action{grid-template-columns:minmax(0,1fr)}.revision-plan-action>.button{justify-self:start}}
+@media(max-width:420px){.revision-plan-card{grid-template-columns:38px minmax(0,1fr);gap:10px;padding:12px}.revision-plan-card>.revision-plan-icon{width:36px;height:36px}.revision-plan-heading{flex-direction:column;gap:8px}.revision-plan-action>.button{width:100%}.teacher-dashboard-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.teacher-tab{min-height:48px;padding:8px;font-size:10px}}
 
