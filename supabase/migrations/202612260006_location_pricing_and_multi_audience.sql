@@ -19,19 +19,23 @@ alter table public.revision_plans add column if not exists target_audiences text
 update public.lessons set target_audiences=case academic_branch
   when 'scientific' then array['scientific_inside_gaza','scientific_outside_gaza']::text[]
   when 'literary' then array['literary_inside_gaza','literary_outside_gaza']::text[]
-  else array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[] end;
+  else array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[] end
+where target_audiences=array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[];
 update public.exams set target_audiences=case academic_branch
   when 'scientific' then array['scientific_inside_gaza','scientific_outside_gaza']::text[]
   when 'literary' then array['literary_inside_gaza','literary_outside_gaza']::text[]
-  else array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[] end;
+  else array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[] end
+where target_audiences=array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[];
 update public.course_library_resources set target_audiences=case academic_branch
   when 'scientific' then array['scientific_inside_gaza','scientific_outside_gaza']::text[]
   when 'literary' then array['literary_inside_gaza','literary_outside_gaza']::text[]
-  else array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[] end;
+  else array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[] end
+where target_audiences=array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[];
 update public.revision_plans set target_audiences=case academic_branch
   when 'scientific' then array['scientific_inside_gaza','scientific_outside_gaza']::text[]
   when 'literary' then array['literary_inside_gaza','literary_outside_gaza']::text[]
-  else array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[] end;
+  else array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[] end
+where target_audiences=array['scientific_inside_gaza','scientific_outside_gaza','literary_inside_gaza','literary_outside_gaza']::text[];
 
 alter table public.platform_settings add column if not exists semester_pricing jsonb not null default '{}'::jsonb;
 update public.platform_settings ps set semester_pricing=jsonb_build_object(
@@ -83,11 +87,12 @@ grant execute on function public.matches_student_branch_audience(text[]) to auth
 
 drop policy if exists "lessons readable with access" on public.lessons;
 drop policy if exists "authenticated lessons preview or active" on public.lessons;
+drop policy if exists "authenticated lessons preview or audience access" on public.lessons;
 create policy "authenticated lessons preview or audience access" on public.lessons for select to authenticated
 using(status='published' and (public.is_teacher_or_admin() or (is_preview and public.matches_student_branch_audience(target_audiences)) or public.has_content_access(course_id,semester,target_audiences)));
 
 drop policy if exists "resources readable with lesson access" on public.lesson_resources;
-drop policy if exists "resources readable with lesson access" on public.lesson_resources;
+drop policy if exists "resources readable with audience access" on public.lesson_resources;
 create policy "resources readable with audience access" on public.lesson_resources for select to authenticated
 using(public.is_teacher_or_admin() or exists(select 1 from public.lessons l where l.id=lesson_id and public.has_content_access(l.course_id,l.semester,l.target_audiences)));
 
