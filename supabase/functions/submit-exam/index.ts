@@ -23,7 +23,11 @@ Deno.serve(async req=>{
    const {data:subscription}=await admin.from('semester_subscriptions').select('status,installments_paid,installment_count,academic_branch,study_location,grace_until').eq('student_id',user.id).eq('course_id',exam.course_id).eq('semester',exam.semester).eq('academic_branch',branch).maybeSingle()
    if(!subscription)return json({error:'Active semester subscription required'},403)
    studentLocation=subscription.study_location
-   const allowed=targets.length?(studentLocation?targets.includes(`${branch}_${studentLocation}`):targets.some(value=>value.startsWith(`${branch}_`)):(!exam.academic_branch||exam.academic_branch==='all'||exam.academic_branch===branch)
+   const allowed=targets.length
+    ? (studentLocation
+      ? targets.includes(`${branch}_${studentLocation}`)
+      : targets.some(value=>value.startsWith(`${branch}_`)))
+    : (!exam.academic_branch||exam.academic_branch==='all'||exam.academic_branch===branch)
    if(!allowed)return json({error:'This exam is not assigned to your student group'},403)
   }else if(targets.length){
    // Open-access exams do not require payment; location is unknown until a subscription is chosen.
